@@ -28,10 +28,10 @@ Without these, Vite dep-scan warns and TypeScript cannot resolve the workspace p
 
 ### Lint / typecheck / build / test
 
-- Prefer per-package typecheck after libs are built:
+- Root `pnpm run typecheck` builds both libraries (`build:libs`) and then typechecks every package.
+- Per-package typecheck after libs are built:
   - `pnpm --filter @sverg84/kkds-react run typecheck`
   - `pnpm --filter @workspace/kkds-site run typecheck`
-- Root `pnpm run typecheck` currently fails: `tsconfig.json` references missing `./lib/db` (no such package in the repo).
 - There is no ESLint config and no automated test suite in this repo. Use typecheck + Vite build/dev (site) and `build:lib` (DS) as the verification path.
 - Production builds: `pnpm --filter @workspace/kkds-site run build`; library: `pnpm --filter @sverg84/kkds-react run build:lib`.
 
