@@ -1,8 +1,8 @@
 # @sverg84/kkds-react
 
-> **Pre-release — `0.1.0`** This package is published for internal use and early
-> feedback. The public API is not yet stable. Expect breaking changes before
-> `1.0.0`.
+> **Pre-1.0.** This package is published for early adoption and feedback. The
+> public API is not yet stable. Expect breaking changes before `1.0.0`. See
+> [CHANGELOG.md](CHANGELOG.md) for the current version.
 
 KitchenKin Design System — components, tokens, and styles for the web.
 
@@ -21,7 +21,8 @@ pnpm add @sverg84/kkds-react
 
 ### Peer dependencies
 
-React 18 or 19 is required and must be provided by the consuming application.
+React 19 (`react` and `react-dom` `>=19.0.0`) is required and must be provided
+by the consuming application.
 
 ```sh
 npm install react@^19 react-dom@^19
@@ -186,7 +187,7 @@ These are the primary exports KKDS is designed around:
 | `RecipeSearchBar`    | **Yes** | Search input with clear button         |
 | `RecipeCardSkeleton` | No*     | Loading skeleton matching `RecipeCard` |
 
-\* Stateless/presentational; imports Radix primitives that carry their own
+\* Stateless/presentational; built on Base UI primitives that carry their own
 `"use client"`. Because the single bundle is marked `"use client"`, all
 components are treated as client modules. A future version may split the bundle
 to restore per-component RSC granularity.
