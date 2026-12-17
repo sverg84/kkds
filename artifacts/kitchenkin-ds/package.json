@@ -25,7 +25,8 @@
   "files": [
     "dist",
     "tokens.json",
-    "README.md"
+    "README.md",
+    "LICENSE"
   ],
   "sideEffects": [
     "./dist/styles.css"
