@@ -67,15 +67,14 @@ export function LoadingEmptyPattern() {
         <div className="space-y-3">
           <p className="text-xs text-muted-foreground">
             <strong className="text-foreground">Loading state.</strong>{" "}
-            RecipeCardSkeleton count matches the page size (6). Wrap in{" "}
+            RecipeCardSkeleton count matches the page size (6). It is its
+            own polite{" "}
             <code className="rounded bg-muted px-1 py-0.5">
-              aria-busy="true"
+              role="status"
             </code>{" "}
-            for accessibility.
+            region, so no extra wrapper is needed.
           </p>
-          <div aria-busy="true" aria-label="Loading recipes">
-            <RecipeCardSkeleton count={6} />
-          </div>
+          <RecipeCardSkeleton count={6} />
         </div>
       )}
 

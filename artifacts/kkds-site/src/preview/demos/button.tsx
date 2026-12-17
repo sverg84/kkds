@@ -1,4 +1,4 @@
-import { ArrowRight, Loader2, Mail } from 'lucide-react';
+import { ArrowRight, Mail } from 'lucide-react';
 import { Button } from '@sverg84/kkds-react';
 import { Row } from '../parts';
 
@@ -31,8 +31,8 @@ export function ButtonDemo() {
       </Row>
       <Row label="States">
         <Button disabled>Disabled</Button>
-        <Button disabled>
-          <Loader2 className="animate-spin" /> Loading
+        <Button loading loadingText="Saving…">
+          Save recipe
         </Button>
       </Row>
     </div>

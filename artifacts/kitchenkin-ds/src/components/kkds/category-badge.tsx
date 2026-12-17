@@ -1,4 +1,5 @@
 import { Badge } from '../ui/badge';
+import { categoryLabel } from '@sverg84/kkds-common';
 import { cn } from '../../lib/utils';
 
 export interface CategoryBadgeProps {
@@ -12,14 +13,13 @@ export interface CategoryBadgeProps {
 
 /**
  * Normalises a raw KitchenKin tag string to a human-readable label.
- * "GLUTEN_FREE" → "Gluten Free", "italian" → "Italian"
+ * "GLUTEN_FREE" → "Gluten Free", "italian" → "Italian", "OnePot" → "One Pot".
+ * Known categories use their canonical `RECIPE_CATEGORIES` label.
  *
  * Shared by CategoryBadge and AllergenBadge for generalized tag vocabulary.
  */
 export function formatTagLabel(tag: string): string {
-  return tag
-    .replace(/_/g, ' ')
-    .replace(/\b\w/g, (c) => c.toUpperCase());
+  return categoryLabel(tag);
 }
 
 /**
@@ -42,7 +42,7 @@ export function formatTagLabel(tag: string): string {
 export function CategoryBadge({ label, className }: CategoryBadgeProps) {
   return (
     <Badge variant="secondary" className={cn(className)}>
-      {formatTagLabel(label)}
+      {categoryLabel(label)}
     </Badge>
   );
 }

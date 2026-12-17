@@ -3,12 +3,21 @@
 /**
  * Field — form-field composition primitives.
  *
- * Use FieldLabel for native label association (`htmlFor`). Use FieldTitle for
- * non-label headings inside horizontal fields (e.g. beside Switch). FieldError
- * accepts either `children` or an `errors` array of `{ message?: string }`.
+ * Wrap the control in `FieldControl` (or spread `useFieldControlProps()`) and
+ * Field wires the accessibility for you: `FieldLabel` gets `htmlFor`, and the
+ * control gets `aria-describedby` (pointing at `FieldDescription` and a
+ * non-empty `FieldError`) plus `aria-invalid` when the Field is `invalid`.
+ * Explicit `id` / `htmlFor` / `aria-*` props still win.
+ *
+ * Use FieldTitle for non-label headings inside horizontal fields (e.g. beside
+ * Switch). FieldError accepts either `children` or an `errors` array of
+ * `{ message?: string }`.
  */
 
+import * as React from "react"
 import { useMemo } from "react"
+import { mergeProps } from "@base-ui/react/merge-props"
+import { useRender } from "@base-ui/react/use-render"
 import { cva, type VariantProps } from "class-variance-authority"
 
 import { cn } from "#lib/utils"
@@ -60,7 +69,7 @@ function FieldGroup({ className, ...props }: React.ComponentProps<"div">) {
 }
 
 const fieldVariants = cva(
-  "group/field flex w-full gap-3 data-[invalid=true]:text-destructive",
+  "group/field flex w-full gap-3 data-[invalid=true]:text-destructive-text",
   {
     variants: {
       orientation: {
@@ -77,20 +86,134 @@ const fieldVariants = cva(
   }
 )
 
+interface FieldContextValue {
+  descriptionId: string
+  errorId: string
+  defaultControlId: string
+  controlId: string | undefined
+  setControlId: (id: string | undefined) => void
+  hasDescription: boolean
+  setHasDescription: (value: boolean) => void
+  hasError: boolean
+  setHasError: (value: boolean) => void
+  invalid: boolean
+}
+
+const FieldContext = React.createContext<FieldContextValue | null>(null)
+
+/** Returns the enclosing Field's wiring, or `null` outside a Field. */
+function useFieldContext() {
+  return React.useContext(FieldContext)
+}
+
 function Field({
   className,
   orientation = "vertical",
+  invalid,
   ...props
-}: React.ComponentProps<"div"> & VariantProps<typeof fieldVariants>) {
-  return (
-    <div
-      role="group"
-      data-slot="field"
-      data-orientation={orientation}
-      className={cn(fieldVariants({ orientation }), className)}
-      {...props}
-    />
+}: React.ComponentProps<"div"> &
+  VariantProps<typeof fieldVariants> & {
+    /**
+     * Marks the field invalid: sets `data-invalid` for styling and
+     * `aria-invalid` on the wired control. `data-invalid="true"` is still
+     * honoured for backward compatibility.
+     */
+    invalid?: boolean
+  }) {
+  const baseId = React.useId()
+  const [controlId, setControlId] = React.useState<string | undefined>()
+  const [hasDescription, setHasDescription] = React.useState(false)
+  const [hasError, setHasError] = React.useState(false)
+  const dataInvalid = (props as { "data-invalid"?: unknown })["data-invalid"]
+  const isInvalid =
+    invalid ?? (dataInvalid === true || dataInvalid === "true")
+
+  const context = useMemo<FieldContextValue>(
+    () => ({
+      descriptionId: `${baseId}-description`,
+      errorId: `${baseId}-error`,
+      defaultControlId: `${baseId}-control`,
+      controlId,
+      setControlId,
+      hasDescription,
+      setHasDescription,
+      hasError,
+      setHasError,
+      invalid: isInvalid,
+    }),
+    [baseId, controlId, hasDescription, hasError, isInvalid]
   )
+
+  return (
+    <FieldContext.Provider value={context}>
+      <div
+        data-slot="field"
+        data-orientation={orientation}
+        data-invalid={isInvalid || undefined}
+        className={cn(fieldVariants({ orientation }), className)}
+        {...props}
+      />
+    </FieldContext.Provider>
+  )
+}
+
+type FieldControlAriaProps = {
+  id?: string
+  "aria-describedby"?: string
+  "aria-invalid"?: React.AriaAttributes["aria-invalid"]
+}
+
+/**
+ * Returns `id`, `aria-describedby`, and `aria-invalid` for the enclosing
+ * Field's control, merged with any explicit values you pass. Use it when the
+ * control cannot be wrapped in `FieldControl`. Outside a Field it returns the
+ * props unchanged.
+ */
+function useFieldControlProps<T extends FieldControlAriaProps>(props: T): T {
+  const field = useFieldContext()
+  const id = props.id ?? field?.defaultControlId
+  const setControlId = field?.setControlId
+
+  React.useEffect(() => {
+    if (!setControlId) return
+    setControlId(id)
+    return () => setControlId(undefined)
+  }, [setControlId, id])
+
+  if (!field) return props
+
+  const describedBy = [
+    props["aria-describedby"],
+    field.hasDescription ? field.descriptionId : undefined,
+    field.hasError ? field.errorId : undefined,
+  ]
+    .filter(Boolean)
+    .join(" ")
+
+  return {
+    ...props,
+    id,
+    "aria-describedby": describedBy || undefined,
+    "aria-invalid": props["aria-invalid"] ?? (field.invalid || undefined),
+  }
+}
+
+/**
+ * FieldControl — slot that wires a control into its Field.
+ *
+ * Renders an `<input>` by default; pass `render={<Textarea />}`,
+ * `render={<Input />}`, or any element that accepts `id` and `aria-*` props.
+ */
+function FieldControl({
+  render,
+  ...props
+}: useRender.ComponentProps<"input">) {
+  const wired = useFieldControlProps(props)
+  return useRender({
+    defaultTagName: "input",
+    render,
+    props: mergeProps<"input">({ "data-slot": "field-control" } as object, wired),
+  })
 }
 
 function FieldContent({ className, ...props }: React.ComponentProps<"div">) {
@@ -108,11 +231,14 @@ function FieldContent({ className, ...props }: React.ComponentProps<"div">) {
 
 function FieldLabel({
   className,
+  htmlFor,
   ...props
 }: React.ComponentProps<typeof Label>) {
+  const field = useFieldContext()
   return (
     <Label
       data-slot="field-label"
+      htmlFor={htmlFor ?? field?.controlId}
       className={cn(
         "group/field-label peer/field-label flex w-fit gap-2 leading-snug group-data-[disabled=true]/field:opacity-50 has-data-checked:border-primary/30 has-data-checked:bg-primary/5 has-[>[data-slot=field]]:rounded-md has-[>[data-slot=field]]:border *:data-[slot=field]:p-3 dark:has-data-checked:border-primary/20 dark:has-data-checked:bg-primary/10",
         "has-[>[data-slot=field]]:w-full has-[>[data-slot=field]]:flex-col",
@@ -136,14 +262,28 @@ function FieldTitle({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
-function FieldDescription({ className, ...props }: React.ComponentProps<"p">) {
+function FieldDescription({
+  className,
+  id,
+  ...props
+}: React.ComponentProps<"p">) {
+  const field = useFieldContext()
+  const setHasDescription = field?.setHasDescription
+
+  React.useEffect(() => {
+    if (!setHasDescription) return
+    setHasDescription(true)
+    return () => setHasDescription(false)
+  }, [setHasDescription])
+
   return (
     <p
+      id={id ?? field?.descriptionId}
       data-slot="field-description"
       className={cn(
         "text-left text-sm leading-normal font-normal text-muted-foreground group-has-data-horizontal/field:text-balance [[data-variant=legend]+&]:-mt-1.5",
         "last:mt-0 nth-last-2:-mt-1",
-        "[&>a]:underline [&>a]:underline-offset-4 [&>a:hover]:text-primary",
+        "[&>a]:underline [&>a]:underline-offset-4 [&>a:hover]:text-primary-text",
         className
       )}
       {...props}
@@ -181,10 +321,19 @@ function FieldSeparator({
   )
 }
 
+/**
+ * FieldError — validation message for the enclosing Field.
+ *
+ * Inside a Field it stays mounted as an empty, visually hidden polite live
+ * region, so messages that appear later are announced without interrupting
+ * (and server-rendered errors do not fire like `role="alert"` would). Keep it
+ * rendered and toggle its content rather than mounting it conditionally.
+ */
 function FieldError({
   className,
   children,
   errors,
+  id,
   ...props
 }: React.ComponentProps<"div"> & {
   errors?: Array<{ message?: string } | undefined>
@@ -216,15 +365,30 @@ function FieldError({
     )
   }, [children, errors])
 
-  if (!content) {
+  const field = useFieldContext()
+  const setHasError = field?.setHasError
+  const hasContent = Boolean(content)
+
+  React.useEffect(() => {
+    if (!setHasError) return
+    setHasError(hasContent)
+    return () => setHasError(false)
+  }, [setHasError, hasContent])
+
+  if (!hasContent && !field) {
     return null
   }
 
   return (
     <div
-      role="alert"
+      id={id ?? field?.errorId}
+      aria-live="polite"
       data-slot="field-error"
-      className={cn("text-sm font-normal text-destructive", className)}
+      className={cn(
+        "text-sm font-normal text-destructive-text",
+        !hasContent && "sr-only",
+        className
+      )}
       {...props}
     >
       {content}
@@ -234,6 +398,9 @@ function FieldError({
 
 export {
   Field,
+  FieldControl,
+  useFieldControlProps,
+  useFieldContext,
   FieldLabel,
   FieldDescription,
   FieldError,

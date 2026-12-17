@@ -10,6 +10,7 @@ const SAMPLE_RECIPES = [
     imageUrl:
       "https://images.unsplash.com/photo-1612874742237-6526221588e3?w=640&h=360&fit=crop",
     tags: ["Italian", "Dinner", "QUICK"],
+    allergens: ["Dairy", "Eggs", "Wheat"],
     prepTime: "10 min",
     cookTime: "20 min",
     action: <FavoriteButton />,
@@ -54,7 +55,7 @@ export function RecipeCardDemo() {
           "Related-recipe references that only need a title and thumbnail",
         ]}
         composition="Always render in a responsive grid: grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3. Provide href (or renderLink) to make the card navigable. Pass favorites through action so they stay a separate interactive element from the link surface. Pair with RecipeCardSkeleton count={n} using the identical grid class."
-        accessibility="When href/renderLink is provided the card exposes a single navigation surface labelled by the title. Keep action controls outside that surface — nested interactive elements fail WCAG 2.1."
+        accessibility="When href/renderLink is provided the card exposes a single navigation surface labelled by the title (aria-labelledby when id is set, otherwise visually hidden 'View recipe: …' text). The photo is decorative (alt='') because the title already names the card. Set headingLevel to match the page outline: 2 directly under the page h1, 3 (default) under a section h2. Allergens render in a list named 'Contains'. Keep action controls outside the link surface — nested interactive elements fail WCAG 2.1."
         example={`<RecipeCard
   title={recipe.title}
   description={recipe.description}

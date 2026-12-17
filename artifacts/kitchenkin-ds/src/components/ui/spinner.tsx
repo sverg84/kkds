@@ -9,27 +9,40 @@ const spinnerSizeClass = {
 
 export type SpinnerSize = keyof typeof spinnerSizeClass;
 
+export type SpinnerProps = React.ComponentProps<"svg"> & {
+  size?: SpinnerSize;
+  /** Accessible name announced to assistive tech. Ignored when `decorative`. */
+  label?: string;
+  /**
+   * Hide the spinner from assistive tech entirely. Use when the surrounding
+   * control already communicates the busy state (e.g. `Button loading`, which
+   * sets `aria-busy` and keeps its own label) so the name is not doubled.
+   */
+  decorative?: boolean;
+};
+
 /**
  * Spinner — indeterminate loading indicator.
  *
- * Uses `role="status"` with an accessible `label` (default `"Loading"`).
+ * Renders a `role="status"` wrapper with visually hidden `label` text
+ * (default `"Loading"`) so screen readers announce it politely; the icon itself
+ * is `aria-hidden`. Pass `decorative` inside controls that already convey the
+ * busy state. `className` and SVG props apply to the icon.
+ *
  * Prefer `size` over ad-hoc width/height classes unless a one-off scale is needed.
  */
 function Spinner({
   className,
   size = "default",
   label = "Loading",
+  decorative = false,
   ...props
-}: React.ComponentProps<"svg"> & {
-  size?: SpinnerSize;
-  /** Accessible name announced to assistive tech. */
-  label?: string;
-}) {
-  return (
+}: SpinnerProps) {
+  const icon = (
     <Loader2Icon
-      data-slot="spinner"
-      role="status"
-      aria-label={label}
+      data-slot={decorative ? "spinner" : "spinner-icon"}
+      aria-hidden="true"
+      focusable="false"
       className={cn(
         "animate-spin motion-reduce:animate-none",
         spinnerSizeClass[size],
@@ -37,6 +50,15 @@ function Spinner({
       )}
       {...props}
     />
+  );
+
+  if (decorative) return icon;
+
+  return (
+    <span data-slot="spinner" role="status" className="inline-flex">
+      {icon}
+      <span className="sr-only">{label}</span>
+    </span>
   );
 }
 

@@ -4,15 +4,36 @@ import * as React from 'react';
 import { RecipeSearchBar } from '@sverg84/kkds-react';
 import { DocBlock, Stack } from '../../parts';
 
+const DEMO_TITLES = [
+  'Pasta Carbonara',
+  'Mango Avocado Salad',
+  'Chicken Tikka Masala',
+  'Lemon Herb Chicken',
+];
+
 function ControlledDemo() {
   const [value, setValue] = React.useState('');
+  const [submitted, setSubmitted] = React.useState('');
+  const matches = DEMO_TITLES.filter((t) =>
+    t.toLowerCase().includes(value.trim().toLowerCase()),
+  ).length;
+  const statusMessage = value
+    ? `${matches} ${matches === 1 ? 'recipe' : 'recipes'} found`
+    : '';
   return (
     <div className="space-y-2">
       <RecipeSearchBar
         value={value}
         onValueChange={setValue}
+        onSubmit={setSubmitted}
+        statusMessage={statusMessage}
         placeholder="Search recipes…"
       />
+      {submitted && (
+        <p className="text-xs text-muted-foreground">
+          Submitted: <span className="font-medium text-foreground">{submitted}</span>
+        </p>
+      )}
       {value && (
         <p className="text-xs text-muted-foreground">
           Searching for: <span className="font-medium text-foreground">{value}</span>
@@ -38,11 +59,12 @@ export function RecipeSearchBarDemo() {
           'Multi-field filter forms where search is one of many inputs and should not dominate',
         ]}
         composition="Control via React state or URL search params. Connect onClear to reset both the input value and any active query state (results, pagination). The clear button appears automatically when value is truthy."
-        accessibility="Uses type='search' with aria-label (default 'Search recipes', overridable via ariaLabel). Clearing returns focus to the input. Pair with a live region (aria-live='polite') that announces result counts: '12 recipes found' or 'No results for chicken pasta'."
+        accessibility="Uses type='search' with aria-label (default 'Search recipes', overridable via ariaLabel). Escape clears; the clear button returns focus to the input. Pass onSubmit to get a role='search' landmark with Enter-to-submit, and statusMessage ('12 recipes found', 'No results for chicken pasta') to announce results through the built-in polite live region."
         example={`<RecipeSearchBar
   value={query}
   onValueChange={setQuery}
-  onClear={() => setQuery('')}
+  onSubmit={(q) => router.push(\`/?q=\${q}\`)}
+  statusMessage={\`\${count} recipes found\`}
   placeholder="Search recipes, ingredients, or cuisines…"
 />`}
       />

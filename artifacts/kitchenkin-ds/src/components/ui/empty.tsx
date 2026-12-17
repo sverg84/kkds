@@ -1,3 +1,5 @@
+import { mergeProps } from "@base-ui/react/merge-props";
+import { useRender } from "@base-ui/react/use-render";
 import { cva, type VariantProps } from "class-variance-authority";
 
 import { cn } from "#lib/utils";
@@ -63,15 +65,25 @@ function EmptyMedia({
   );
 }
 
-/** Primary empty-state heading. */
-function EmptyTitle({ className, ...props }: React.ComponentProps<"div">) {
-  return (
-    <div
-      data-slot="empty-title"
-      className={cn("text-lg font-medium tracking-tight", className)}
-      {...props}
-    />
-  );
+/**
+ * Primary empty-state title. Renders a `<div>` by default; pass
+ * `render={<h2 />}` (matching the page outline) when the empty state replaces
+ * a section's content, so screen-reader users can find it by heading.
+ */
+function EmptyTitle({
+  className,
+  render,
+  ...props
+}: useRender.ComponentProps<"div">) {
+  return useRender({
+    defaultTagName: "div",
+    render,
+    props: mergeProps<"div">(
+      { className: cn("text-lg font-medium tracking-tight", className) },
+      props,
+    ),
+    state: { slot: "empty-title" },
+  });
 }
 
 /** Supporting copy; renders a semantic paragraph. */
@@ -80,7 +92,7 @@ function EmptyDescription({ className, ...props }: React.ComponentProps<"p">) {
     <p
       data-slot="empty-description"
       className={cn(
-        "text-sm/relaxed text-muted-foreground [&>a]:underline [&>a]:underline-offset-4 [&>a:hover]:text-primary",
+        "text-sm/relaxed text-muted-foreground [&>a]:underline [&>a]:underline-offset-4 [&>a:hover]:text-primary-text",
         className,
       )}
       {...props}

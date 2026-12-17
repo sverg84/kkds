@@ -59,6 +59,8 @@ export interface RecipeCardSkeletonProps {
    *   recipe list layout.
    */
   count?: number;
+  /** Text announced to screen readers while loading. Defaults to `"Loading recipes"`. */
+  label?: string;
   className?: string;
 }
 
@@ -78,35 +80,44 @@ export interface RecipeCardSkeletonProps {
  * **Layout:** `count > 1` renders the standard KitchenKin responsive grid
  * (`1 col → 2 col → 3 col`). Override with `className` for custom layouts.
  *
- * **Accessibility:** Roots expose `aria-busy="true"` and
- * `aria-label="Loading recipes"` so assistive tech announces the loading state.
+ * **Accessibility:** The root is a polite `role="status"` region containing
+ * visually hidden `label` text (default "Loading recipes"); the placeholder
+ * shapes are `aria-hidden` so they are not read as empty content.
  *
  * **RSC compatible:** Yes.
  */
 export function RecipeCardSkeleton({
   count = 1,
+  label = "Loading recipes",
   className,
 }: RecipeCardSkeletonProps) {
+  const status = <span className="sr-only">{label}</span>;
+
   if (count === 1) {
     return (
-      <div aria-busy="true" aria-label="Loading recipes">
-        <RecipeCardSkeletonItem className={className} />
+      <div role="status" data-slot="recipe-card-skeleton">
+        {status}
+        <div aria-hidden="true">
+          <RecipeCardSkeletonItem className={className} />
+        </div>
       </div>
     );
   }
 
   return (
-    <div
-      aria-busy="true"
-      aria-label="Loading recipes"
-      className={cn(
-        'grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3',
-        className,
-      )}
-    >
-      {Array.from({ length: count }, (_, i) => (
-        <RecipeCardSkeletonItem key={i} />
-      ))}
+    <div role="status" data-slot="recipe-card-skeleton">
+      {status}
+      <div
+        aria-hidden="true"
+        className={cn(
+          "grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3",
+          className,
+        )}
+      >
+        {Array.from({ length: count }, (_, i) => (
+          <RecipeCardSkeletonItem key={i} />
+        ))}
+      </div>
     </div>
   );
 }

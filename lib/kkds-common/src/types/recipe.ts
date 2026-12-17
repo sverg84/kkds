@@ -63,6 +63,7 @@ export function categoryLabel(category: string): string {
   const known = RECIPE_CATEGORIES[category];
   if (known) return known;
   return category
+    .replace(/([a-z])([A-Z])/g, '$1 $2')
     .toLowerCase()
     .replace(/_/g, ' ')
     .replace(/\b\w/g, (c) => c.toUpperCase());
