@@ -78,8 +78,9 @@ Mobile support is enabled, not forced. The quality of the web implementation is 
              └─────────────────────────────────────────────┘
 
              ┌─────────────────────────────────────────────┐
-             │            KitchenKin Web App                │
-             │      depends on @sverg84/kkds-react          │
+             │       KitchenKin Web App (planned)           │
+             │  will depend on @sverg84/kkds-react; today   │
+             │  it still uses its own shadcn components     │
              └─────────────────────────────────────────────┘
 
              ┌─────────────────────────────────────────────┐
