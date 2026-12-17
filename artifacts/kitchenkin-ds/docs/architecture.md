@@ -34,7 +34,7 @@ Mobile support is enabled, not forced. The quality of the web implementation is 
 │                  (colors · typography · spacing · radius · motion)           │
 │                                                                              │
 │  src/motion.ts          — semantic motion intents                            │
-│  src/types/allergens.ts — AllergenTag, ALLERGEN_META                        │
+│  src/types/allergens.ts — AllergenTag, DietaryTag, ALLERGEN/DIETARY_META    │
 │  src/types/recipe.ts    — RecipeSummary, RecipeDetail, RecipeAuthor, …       │
 │  src/types/components.ts— platform-neutral component contracts               │
 │                                                                              │
@@ -101,7 +101,7 @@ Mobile support is enabled, not forced. The quality of the web implementation is 
 | Token source of truth | `tokens.json` (DTCG) |
 | Portable token object | `src/generated/tokens.ts` (generated) |
 | Semantic motion tokens | `src/motion.ts` |
-| Allergen domain model | `src/types/allergens.ts` |
+| Allergen + dietary domain model | `src/types/allergens.ts` |
 | Recipe domain model | `src/types/recipe.ts` |
 | Component contracts | `src/types/components.ts` |
 

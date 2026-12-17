@@ -5,7 +5,7 @@
  * These types describe the data layer; rendering is left to platform packages.
  */
 
-import type { AllergenTag } from './allergens';
+import type { AllergenTag, DietaryTag } from './allergens';
 
 // ─── Primitive recipe vocabulary ──────────────────────────────────────────────
 
@@ -86,18 +86,34 @@ export interface RecipeSummary {
   prepTime?: string | null;
   /** Cooking time as a human-readable string, e.g. `"30 min"`. */
   cookTime?: string | null;
-  /** Category and dietary constraint labels. Mix of RecipeCategory and AllergenTag values. */
-  tags?: (RecipeCategory | AllergenTag)[];
+  /** Category and dietary labels. Mix of RecipeCategory and DietaryTag values. */
+  tags?: (RecipeCategory | DietaryTag)[];
+  /** Allergens the recipe contains, e.g. `["DAIRY", "TREE_NUTS"]`. */
+  allergens?: AllergenTag[];
 }
 
 // ─── Recipe detail (full recipe view) ─────────────────────────────────────────
 
 /** A single measured ingredient. */
 export interface RecipeIngredient {
+  /** Stable id, when the data layer has one (used as a React key / row id). */
+  id?: string;
   name: string;
-  quantity: string;
+  /**
+   * Amount as written, e.g. `"2"`, `"1/2"`, `"2 1/2"`. Either `quantity` or
+   * its alias `amount` (KitchenKin's field name) may be supplied; use
+   * `ingredientQuantity()` to read whichever is present.
+   */
+  quantity?: string | null;
+  /** Alias of `quantity`. */
+  amount?: string | null;
   unit?: string | null;
   note?: string | null;
+}
+
+/** Returns the ingredient's amount from `quantity` or its `amount` alias. */
+export function ingredientQuantity(ingredient: RecipeIngredient): string | null {
+  return ingredient.quantity ?? ingredient.amount ?? null;
 }
 
 /** A single recipe instruction step. */
@@ -108,10 +124,24 @@ export interface RecipeStep {
   tip?: string | null;
 }
 
+/** A step as some data layers store it: a full `RecipeStep` or a plain string. */
+export type RecipeStepInput = RecipeStep | string;
+
+/**
+ * Normalises steps to `RecipeStep[]`. Plain strings (KitchenKin's
+ * `instructions: string[]`) are numbered by position, starting at 1.
+ */
+export function normalizeRecipeSteps(steps: readonly RecipeStepInput[]): RecipeStep[] {
+  return steps.map((step, index) =>
+    typeof step === 'string' ? { step: index + 1, instruction: step } : step,
+  );
+}
+
 /** A recipe author / creator profile. */
 export interface RecipeAuthor {
   id: string;
-  displayName: string;
+  /** Display name. `null` when the user has not set one (render a fallback). */
+  displayName: string | null;
   /** Absolute URL to the author's avatar photograph. */
   avatarUrl?: string | null;
   /** Short author bio or subtitle, e.g. `"Home baker · 42 recipes"`. */
@@ -122,7 +152,7 @@ export interface RecipeAuthor {
 export interface RecipeDetail extends RecipeSummary {
   author?: RecipeAuthor | null;
   ingredients: RecipeIngredient[];
-  steps: RecipeStep[];
+  steps: RecipeStepInput[];
   servings?: number | null;
   totalTime?: string | null;
   /** Number of times the recipe has been saved to favorites. */

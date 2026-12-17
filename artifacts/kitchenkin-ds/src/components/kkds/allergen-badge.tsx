@@ -1,42 +1,56 @@
+import { TriangleAlert } from 'lucide-react';
+import { allergenLabel, allergenMeta } from '@sverg84/kkds-common';
 import { Badge } from '../ui/badge';
 import { cn } from '../../lib/utils';
-import { formatTagLabel } from './category-badge';
 
 export interface AllergenBadgeProps {
   /**
-   * Raw allergen string, e.g. `"GLUTEN"`, `"DAIRY"`, `"TREE_NUTS"`.
-   * Automatically title-cased and underscore-converted for display.
+   * Allergen the recipe contains, e.g. `"DAIRY"`, `"TREE_NUTS"`, or
+   * KitchenKin's `"TreeNuts"`. Any casing is normalised for display
+   * (`"TreeNuts"` → "Tree nuts").
    */
-  label: string;
+  tag?: string;
+  /** @deprecated Use `tag`. Kept for backward compatibility. */
+  label?: string;
   className?: string;
 }
 
 /**
  * AllergenBadge
  *
- * A muted outline Badge encoding a dietary constraint or allergen warning —
- * Gluten, Dairy, Tree Nuts, Eggs, Soy, etc. Uses the KKDS outline variant so
- * that allergen labels are visually distinct from category tags: informational
- * rather than descriptive, cautionary rather than celebratory.
+ * An outline badge with a warning icon marking an allergen the recipe
+ * *contains* — Dairy, Eggs, Tree nuts, and so on. The icon plus the outline
+ * treatment keep it distinct from `CategoryBadge` (filled) and `DietaryBadge`
+ * (leaf icon) without relying on colour alone.
  *
- * **When to use:** Dietary restriction and allergen information on recipe
- * detail pages and any surface where food safety information is relevant.
+ * **When to use:** Allergen information on recipe cards and detail pages.
+ * Prefer `AllergenList`, which groups badges under a "Contains" heading.
  *
- * **When not to use:** Recipe categories or cuisine types — use `CategoryBadge`
- * for those. Do not use AllergenBadge for decorative labelling.
+ * **When not to use:** "Free from" or diet labels (Vegan, Gluten free) — use
+ * `DietaryBadge`. Categories or cuisines — use `CategoryBadge`.
  *
- * **Accessibility:** Allergen badges should be grouped under a heading such as
- * "Contains" or "Allergens" so screen reader users understand their context.
+ * **Accessibility:** Text is full-contrast foreground; the icon is decorative.
+ * Known allergens expose their description as a `title` tooltip. Badges need a
+ * group name such as "Contains" for screen-reader context — `AllergenList`
+ * provides it.
  *
  * **RSC compatible:** Yes.
  */
-export function AllergenBadge({ label, className }: AllergenBadgeProps) {
+export function AllergenBadge({ tag, label, className }: AllergenBadgeProps) {
+  const raw = tag ?? label ?? '';
+
   return (
     <Badge
       variant="outline"
-      className={cn('text-muted-foreground', className)}
+      data-slot="allergen-badge"
+      title={allergenMeta(raw)?.description}
+      className={cn('gap-1 text-foreground', className)}
     >
-      {formatTagLabel(label)}
+      <TriangleAlert
+        aria-hidden="true"
+        className="size-3 shrink-0 text-destructive-text"
+      />
+      {allergenLabel(raw)}
     </Badge>
   );
 }

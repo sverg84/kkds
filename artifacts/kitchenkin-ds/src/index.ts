@@ -4,7 +4,7 @@
  * ─── KKDS Semantic Components (Layer 3) ──────────────────────────────────────
  * Domain-specific building blocks for KitchenKin UIs. These are the primary
  * reason to install this package.
- *   AllergenBadge, CategoryBadge, RecipeAuthor, RecipeCard,
+ *   AllergenBadge, AllergenList, CategoryBadge, DietaryBadge, RecipeAuthor, RecipeCard,
  *   RecipeCardSkeleton, RecipeImage, RecipeMetadata, RecipeSearchBar
  *
  * ─── KKDS Custom Primitives (Layer 2) ────────────────────────────────────────
@@ -43,19 +43,25 @@
  *   motion, Motion, MotionSpec
  *
  * ─── Domain types and constants (from @sverg84/kkds-common) ──────────────────
- *   AllergenTag, AllergenTagMeta, ALLERGEN_META, allergenLabel
+ *   AllergenTag, AllergenTagMeta, ALLERGEN_META, allergenLabel, allergenMeta
+ *   DietaryTag, DietaryTagMeta, DIETARY_META, dietaryLabel, dietaryMeta,
+ *     isDietaryTag, normalizeTagKey
  *   RecipeCategory, RECIPE_CATEGORIES, categoryLabel
- *   RecipeSummary, RecipeDetail, RecipeAuthorProfile, RecipeIngredient, RecipeStep
+ *   RecipeSummary, RecipeDetail, RecipeAuthorProfile, RecipeIngredient, RecipeStep,
+ *     RecipeStepInput, ingredientQuantity, normalizeRecipeSteps
  *
  * ─── Platform-neutral component contracts (from @sverg84/kkds-common) ────────
  *   RecipeCardContract, RecipeImageContract, RecipeMetadataContract,
  *   RecipeAuthorContract, RecipeSearchBarContract,
- *   AllergenBadgeContract, CategoryBadgeContract, EmptyContract, SpinnerContract
+ *   AllergenBadgeContract, AllergenListContract, CategoryBadgeContract,
+ *   DietaryBadgeContract, EmptyContract, SpinnerContract
  */
 
 // ── Layer 3: KKDS semantic components ────────────────────────────────────────
 export * from "./components/kkds/allergen-badge";
+export * from "./components/kkds/allergen-list";
 export * from "./components/kkds/category-badge";
+export * from "./components/kkds/dietary-badge";
 export * from "./components/kkds/recipe-author";
 export * from "./components/kkds/recipe-card";
 export * from "./components/kkds/recipe-card-skeleton";
@@ -108,12 +114,22 @@ export type { Motion, MotionSpec } from "@sverg84/kkds-common";
 export {
   ALLERGEN_META,
   allergenLabel,
+  allergenMeta,
+  DIETARY_META,
+  dietaryLabel,
+  dietaryMeta,
+  isDietaryTag,
+  normalizeTagKey,
   RECIPE_CATEGORIES,
   categoryLabel,
+  ingredientQuantity,
+  normalizeRecipeSteps,
 } from "@sverg84/kkds-common";
 export type {
   AllergenTag,
   AllergenTagMeta,
+  DietaryTag,
+  DietaryTagMeta,
   RecipeCategory,
   RecipeSummary,
   RecipeDetail,
@@ -121,6 +137,7 @@ export type {
   RecipeAuthor as RecipeAuthorProfile,
   RecipeIngredient,
   RecipeStep,
+  RecipeStepInput,
 } from "@sverg84/kkds-common";
 
 // ── Platform-neutral component contracts ──────────────────────────────────────
@@ -131,7 +148,9 @@ export type {
   RecipeAuthorContract,
   RecipeSearchBarContract,
   AllergenBadgeContract,
+  AllergenListContract,
   CategoryBadgeContract,
+  DietaryBadgeContract,
   EmptyContract,
   SpinnerContract,
 } from "@sverg84/kkds-common";

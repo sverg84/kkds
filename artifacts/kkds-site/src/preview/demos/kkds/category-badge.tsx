@@ -3,24 +3,25 @@ import { DocBlock, Row, Stack } from '../../parts';
 
 const MEAL_TYPES = ['Breakfast', 'Lunch', 'Dinner', 'Dessert', 'Snack', 'Brunch'];
 const CUISINES = ['Italian', 'Mexican', 'Japanese', 'Indian', 'French', 'Greek'];
-const DIETS = ['Vegetarian', 'VEGAN', 'GLUTEN_FREE', 'DAIRY_FREE', 'KETO', 'PALEO'];
+const NORMALISED = ['MIDDLE_EASTERN', 'OnePot', 'Weeknight', 'sheet_pan'];
 
 export function CategoryBadgeDemo() {
   return (
     <div className="space-y-6">
       <DocBlock
-        purpose="Warm secondary badge for recipe categories, meal types, and cuisines. The built-in formatTagLabel normaliser converts database enum values (SCREAMING_SNAKE_CASE) to Title Case — pass raw API values directly without pre-processing."
+        purpose="Warm secondary badge for recipe categories, meal types, and cuisines. Labels come from categoryLabel, which converts database values (SCREAMING_SNAKE_CASE, camelCase) to Title Case — pass raw API values directly without pre-processing."
         whenToUse={[
           'Recipe card tag row below the title',
           'Recipe detail page category section',
           'Filter chip lists for browsing by category or cuisine',
         ]}
         whenNotToUse={[
-          'Allergen or dietary-restriction labelling — use AllergenBadge (outline treatment signals safety significance)',
+          'Allergens — use AllergenBadge / AllergenList',
+          'Diet or free-from labels (Vegan, Gluten free) — use DietaryBadge',
           'Status indicators (active, draft, published)',
           'Navigation chips or tabs',
         ]}
-        composition="Render a flex-wrap row of badges. Pass database enum values directly — normalisation is built in. Never mix with AllergenBadge in the same badge row; the visual distinction between warm-secondary and outline carries semantic meaning."
+        composition="Render a flex-wrap row of badges. Pass database enum values directly — normalisation is built in. Route dietary values to DietaryBadge with isDietaryTag(tag); keep allergens in their own AllergenList."
         accessibility="Badges are presentational. The containing section should have a visible or visually-hidden heading ('Categories') so screen reader users have context for the labels."
         example={`<div className="flex flex-wrap gap-1">
   {recipe.tags.map(tag => (
@@ -42,9 +43,9 @@ export function CategoryBadgeDemo() {
           ))}
         </Row>
 
-        <Stack label="Auto-normalised strings (underscore → Title Case)">
+        <Stack label="Auto-normalised strings (snake_case / camelCase → Title Case)">
           <Row>
-            {DIETS.map((tag) => (
+            {NORMALISED.map((tag) => (
               <CategoryBadge key={tag} label={tag} />
             ))}
           </Row>

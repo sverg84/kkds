@@ -55,6 +55,10 @@ export function RecipeAuthorDemo() {
           />
         </Row>
 
+        <Stack label="Missing name — fallback with generic avatar">
+          <RecipeAuthor name={null} subtitle="Name not set" />
+        </Stack>
+
         <Stack label="Long name truncation">
           <div className="w-48">
             <RecipeAuthor
