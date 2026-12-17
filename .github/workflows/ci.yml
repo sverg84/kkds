@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Typecheck and build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      # Builds @sverg84/kkds-common and @sverg84/kkds-react, then typechecks
+      # every workspace package.
+      - run: pnpm run typecheck
+
+      # kkds-common must stay free of DOM / React / Node APIs.
+      - run: pnpm --filter @sverg84/kkds-common run check
+
+      - run: pnpm --filter @workspace/kkds-site run build
