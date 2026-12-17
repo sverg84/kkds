@@ -81,6 +81,7 @@ export function ServingsStepper({
       }}
       min={min}
       max={max}
+      id={inputId}
       name={name}
       disabled={disabled}
       className={cn("flex flex-col gap-2", className)}
@@ -95,8 +96,9 @@ export function ServingsStepper({
         >
           <Minus aria-hidden="true" />
         </NumberField.Decrement>
+        {/* The input's id comes from Root, which keeps the buttons'
+            aria-controls pointing at it. */}
         <NumberField.Input
-          id={inputId}
           className="h-9 w-14 bg-transparent text-center text-base tabular-nums outline-none focus-visible:ring-3 focus-visible:ring-inset focus-visible:ring-ring/50 md:text-sm"
         />
         <NumberField.Increment

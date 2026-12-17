@@ -7,6 +7,7 @@
     "build:libs": "pnpm --filter @sverg84/kkds-common run build && pnpm --filter @sverg84/kkds-react run build:lib",
     "typecheck": "pnpm run build:libs && pnpm -r --if-present run typecheck",
     "build": "pnpm run typecheck && pnpm --filter @workspace/kkds-site run build",
+    "test": "pnpm run build:libs && pnpm --filter @sverg84/kkds-react run test",
     "tokens": "pnpm --filter @sverg84/kkds-common tokens && pnpm --filter @sverg84/kkds-react tokens",
     "changeset": "changeset",
     "ci:publish": "pnpm --filter @sverg84/kkds-common run build && pnpm --filter @sverg84/kkds-react run build:lib && changeset publish"

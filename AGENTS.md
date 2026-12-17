@@ -32,7 +32,8 @@ Without these, Vite dep-scan warns and TypeScript cannot resolve the workspace p
 - Per-package typecheck after libs are built:
   - `pnpm --filter @sverg84/kkds-react run typecheck`
   - `pnpm --filter @workspace/kkds-site run typecheck`
-- There is no ESLint config and no automated test suite in this repo. Use typecheck + Vite build/dev (site) and `build:lib` (DS) as the verification path.
+- There is no ESLint config. Verify with typecheck, tests, and builds.
+- Tests (Vitest + Testing Library + axe-core, jsdom) live in `artifacts/kitchenkin-ds/test/`: `pnpm test` from the root (builds libs first) or `pnpm --filter @sverg84/kkds-react run test` once libs are built. They cover axe violations, keyboard/focus behaviour, ARIA wiring, and WCAG contrast of the generated theme (`test/tokens.test.ts`). Add a test with every new component; axe's `color-contrast` rule is off in jsdom, so new color tokens need a pair in `tokens.test.ts`.
 - Production builds: `pnpm --filter @workspace/kkds-site run build`; library: `pnpm --filter @sverg84/kkds-react run build:lib`.
 
 ### Other gotchas
