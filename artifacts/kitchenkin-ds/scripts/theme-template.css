@@ -18,6 +18,9 @@
 @source "./components";
 
 @custom-variant dark (&:is(.dark *));
+/* Base UI exposes orientation as data-orientation, not data-horizontal/data-vertical. */
+@custom-variant data-horizontal (&[data-orientation="horizontal"]);
+@custom-variant data-vertical (&[data-orientation="vertical"]);
 
 @theme inline {
   --color-background: hsl(var(--background));
@@ -37,6 +40,7 @@
   --color-primary: hsl(var(--primary));
   --color-primary-foreground: hsl(var(--primary-foreground));
   --color-primary-border: var(--primary-border);
+  --color-primary-text: hsl(var(--primary-text));
 
   --color-secondary: hsl(var(--secondary));
   --color-secondary-foreground: hsl(var(--secondary-foreground));
@@ -53,6 +57,7 @@
   --color-destructive: hsl(var(--destructive));
   --color-destructive-foreground: hsl(var(--destructive-foreground));
   --color-destructive-border: var(--destructive-border);
+  --color-destructive-text: hsl(var(--destructive-text));
 
   --color-chart-1: hsl(var(--chart-1));
   --color-chart-2: hsl(var(--chart-2));
@@ -111,7 +116,8 @@
 /* LIGHT MODE */
 :root {
   --button-outline: rgba(0,0,0, .10);
-  --badge-outline: rgba(0,0,0, .05);
+  /* Outline badges carry text; keep the edge visible (≥3:1) like form controls. */
+  --badge-outline: hsl(var(--input));
 
   /* Automatic computation of border around primary / danger buttons */
   --opaque-button-border-intensity: -8; /* In terms of percentages */
@@ -145,6 +151,8 @@
   --accent-foreground: __DS_LIGHT_ACCENTFOREGROUND__;
   --destructive: __DS_LIGHT_DESTRUCTIVE__;
   --destructive-foreground: __DS_LIGHT_DESTRUCTIVEFOREGROUND__;
+  --destructive-text: __DS_LIGHT_DESTRUCTIVETEXT__;
+  --primary-text: __DS_LIGHT_PRIMARYTEXT__;
   --input: __DS_LIGHT_INPUT__;
   --ring: __DS_LIGHT_RING__;
   --chart-1: __DS_LIGHT_CHART1__;
@@ -181,7 +189,7 @@
 
 .dark {
   --button-outline: rgba(255,255,255, .10);
-  --badge-outline: rgba(255,255,255, .05);
+  --badge-outline: hsl(var(--input));
 
   --opaque-button-border-intensity: 9;  /* In terms of percentages */
 
@@ -213,6 +221,8 @@
   --accent-foreground: __DS_DARK_ACCENTFOREGROUND__;
   --destructive: __DS_DARK_DESTRUCTIVE__;
   --destructive-foreground: __DS_DARK_DESTRUCTIVEFOREGROUND__;
+  --destructive-text: __DS_DARK_DESTRUCTIVETEXT__;
+  --primary-text: __DS_DARK_PRIMARYTEXT__;
   --input: __DS_DARK_INPUT__;
   --ring: __DS_DARK_RING__;
   --chart-1: __DS_DARK_CHART1__;
@@ -251,6 +261,37 @@
 }
 
 @layer components {
+  /*
+   * Windows High Contrast / forced-colors: box-shadow rings and background-only
+   * state are dropped by the UA, so restore system-colour outlines and borders.
+   */
+  @media (forced-colors: active) {
+    :where(button, a, input, textarea, select, [role="switch"], [role="tab"],
+      [role="option"], [role="menuitem"], [tabindex]):focus-visible {
+      outline: 2px solid CanvasText;
+      outline-offset: 2px;
+    }
+    [data-slot="recipe-card-link"]:focus-visible
+      + [data-slot="recipe-card-focus-indicator"] {
+      outline: 2px solid CanvasText;
+      outline-offset: -2px;
+    }
+    [data-slot="switch"] {
+      border-color: CanvasText;
+    }
+    [data-slot="switch"][data-checked] {
+      background-color: Highlight;
+    }
+    [data-slot="toggle"][aria-pressed="true"],
+    [data-slot="toggle"][data-pressed] {
+      outline: 2px solid Highlight;
+      outline-offset: -2px;
+    }
+    [data-slot="skeleton"] {
+      border: 1px solid GrayText;
+    }
+  }
+
   [data-slot="recipe-card-link"]:focus-visible
     + [data-slot="recipe-card-focus-indicator"] {
     box-shadow: inset 0 0 0 2px hsl(var(--ring));

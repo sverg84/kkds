@@ -27,6 +27,17 @@ export interface RecipeSearchBarProps {
    * Defaults to `"Search recipes"`.
    */
   ariaLabel?: string;
+  /**
+   * When provided, the bar renders inside `<form role="search">` (a search
+   * landmark) and pressing Enter calls `onSubmit(value)`. Use for
+   * URL-driven search pages.
+   */
+  onSubmit?: (value: string) => void;
+  /**
+   * Short result summary announced politely to screen readers after the list
+   * updates, e.g. `"12 recipes found"`. Not shown visually.
+   */
+  statusMessage?: string;
   className?: string;
 }
 
@@ -51,8 +62,10 @@ export interface RecipeSearchBarProps {
  *
  * **Accessibility:** Uses `type="search"` with `aria-label` (default
  * `"Search recipes"`, overridable via `ariaLabel`). The clear button announces
- * itself as "Clear search". Activating clear returns focus to the input so
- * keyboard users are not stranded when the clear control unmounts.
+ * itself as "Clear search", and Escape clears from the keyboard. Activating
+ * clear returns focus to the input so keyboard users are not stranded when the
+ * clear control unmounts. Pass `onSubmit` for a `role="search"` landmark and
+ * `statusMessage` to announce result counts.
  *
  * **`"use client"` boundary:** Required — managed via controlled props.
  *
@@ -65,6 +78,8 @@ export function RecipeSearchBar({
   placeholder = "Search recipes…",
   onClear,
   ariaLabel = "Search recipes",
+  onSubmit,
+  statusMessage,
   className,
 }: RecipeSearchBarProps) {
   const inputRef = React.useRef<HTMLInputElement>(null);
@@ -78,7 +93,15 @@ export function RecipeSearchBar({
     });
   };
 
-  return (
+  const handleKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
+    if (event.key === "Escape" && value) {
+      event.preventDefault();
+      onValueChange("");
+      onClear?.();
+    }
+  };
+
+  const group = (
     <InputGroup className={cn(className)}>
       <InputGroupAddon align="inline-start">
         <Search className="size-4" aria-hidden="true" />
@@ -89,6 +112,7 @@ export function RecipeSearchBar({
         type="search"
         value={value}
         onChange={(e) => onValueChange(e.target.value)}
+        onKeyDown={handleKeyDown}
         placeholder={placeholder}
         aria-label={ariaLabel}
       />
@@ -104,6 +128,26 @@ export function RecipeSearchBar({
           </InputGroupButton>
         </InputGroupAddon>
       )}
+
+      {/* Always mounted so updates are announced reliably. */}
+      <span className="sr-only" aria-live="polite" aria-atomic="true">
+        {statusMessage}
+      </span>
     </InputGroup>
+  );
+
+  if (!onSubmit) return group;
+
+  return (
+    <form
+      role="search"
+      data-slot="recipe-search-form"
+      onSubmit={(event) => {
+        event.preventDefault();
+        onSubmit(value);
+      }}
+    >
+      {group}
+    </form>
   );
 }

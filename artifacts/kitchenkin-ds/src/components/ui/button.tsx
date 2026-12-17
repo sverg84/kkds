@@ -1,7 +1,9 @@
+import type * as React from "react";
 import { Button as ButtonPrimitive } from "@base-ui/react/button";
 import { cva, type VariantProps } from "class-variance-authority";
 
 import { cn } from "#lib/utils";
+import { Spinner } from "#components/ui/spinner";
 
 const buttonVariants = cva(
   [
@@ -10,6 +12,8 @@ const buttonVariants = cva(
     "rounded-md text-sm font-medium transition-colors",
     "outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50",
     "disabled:pointer-events-none disabled:opacity-50",
+    // focusableWhenDisabled renders aria-disabled instead of the disabled attribute.
+    "aria-disabled:cursor-not-allowed aria-disabled:not-data-loading:opacity-50 data-loading:cursor-progress",
     "[&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
     "hover-elevate active-elevate-2",
   ].join(" "),
@@ -26,7 +30,7 @@ const buttonVariants = cva(
           "border border-secondary-border bg-secondary text-secondary-foreground hover:bg-secondary/85 active:bg-secondary/75",
         ghost:
           "border border-transparent hover:bg-accent/40 active:bg-accent/55",
-        link: "text-primary underline-offset-4 hover:underline",
+        link: "text-primary-text underline underline-offset-4 hover:decoration-2",
       },
       size: {
         default: "min-h-9 px-4 py-2",
@@ -42,18 +46,49 @@ const buttonVariants = cva(
   },
 );
 
+export type ButtonProps = ButtonPrimitive.Props &
+  VariantProps<typeof buttonVariants> & {
+    /**
+     * Shows a decorative spinner, sets `aria-busy`, and disables activation
+     * while keeping the button focusable so keyboard and screen-reader users
+     * do not lose their place mid-submit.
+     */
+    loading?: boolean;
+    /** Replaces `children` while `loading`, e.g. `"Saving…"`. */
+    loadingText?: React.ReactNode;
+  };
+
+/**
+ * Button — primary action control.
+ *
+ * **Sizes:** `default` (36px), `sm` (32px), `lg` (40px), `icon` (36×36). All
+ * exceed the WCAG 2.2 AA 24px target minimum. Icon-only buttons need an
+ * `aria-label` (or sr-only text).
+ */
 function Button({
   className,
   variant = "default",
   size = "default",
+  loading = false,
+  loadingText,
+  disabled,
+  focusableWhenDisabled,
+  children,
   ...props
-}: ButtonPrimitive.Props & VariantProps<typeof buttonVariants>) {
+}: ButtonProps) {
   return (
     <ButtonPrimitive
       data-slot="button"
+      data-loading={loading || undefined}
+      aria-busy={loading || undefined}
+      disabled={disabled || loading}
+      focusableWhenDisabled={focusableWhenDisabled ?? loading}
       className={cn(buttonVariants({ variant, size }), className)}
       {...props}
-    />
+    >
+      {loading && <Spinner decorative />}
+      {loading && loadingText !== undefined ? loadingText : children}
+    </ButtonPrimitive>
   );
 }
 

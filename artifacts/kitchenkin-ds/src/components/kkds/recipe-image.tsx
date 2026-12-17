@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { CookingPot } from "lucide-react";
 import { cn } from "../../lib/utils";
 import { AspectRatio } from "../ui/aspect-ratio";
 
@@ -14,9 +15,8 @@ export interface RecipeImageProps {
   src?: string | null;
   /**
    * Accessible description of the image. Required.
-   * Pass `alt=""` for intentionally decorative images.
-   * Also used as the placeholder graphic label when `src` is missing (falls
-   * back to `"Recipe image"` for URL encoding when `alt` is empty).
+   * Pass `alt=""` for intentionally decorative images (e.g. inside a
+   * `RecipeCard`, where the visible title already names the recipe).
    */
   alt: string;
   /** Width-to-height ratio. Defaults to 16/9 — the standard card ratio in KitchenKin. */
@@ -26,6 +26,12 @@ export interface RecipeImageProps {
    * Maps to the HTML `loading` attribute; has no effect on the placeholder.
    */
   priority?: boolean;
+  /**
+   * Accessible name for the placeholder when `src` is missing and `alt` is
+   * not empty. Defaults to `"No photo: {alt}"` so screen-reader users are not
+   * told a photo exists when it does not.
+   */
+  placeholderLabel?: string;
   className?: string;
 
   /**
@@ -33,6 +39,19 @@ export interface RecipeImageProps {
    * KKDS continues to own the aspect ratio, clipping, background, and sizing.
    */
   renderImage?: (props: RecipeImageRenderProps) => ReactNode;
+}
+
+/** Branded, self-contained placeholder art. Always hidden from assistive tech. */
+function RecipeImagePlaceholder() {
+  return (
+    <div
+      data-slot="recipe-image-placeholder"
+      aria-hidden="true"
+      className="absolute inset-0 flex items-center justify-center bg-secondary/25 text-secondary-foreground/50"
+    >
+      <CookingPot className="size-1/4 max-h-16 max-w-16" strokeWidth={1.5} />
+    </div>
+  );
 }
 
 /**
@@ -48,9 +67,12 @@ export interface RecipeImageProps {
  * **When not to use:** Thumbnails for non-recipe content (use a plain `<img>`
  * or the AspectRatio primitive directly).
  *
- * **Accessibility:** Always provide a meaningful `alt` string (or `alt=""` when
- * decorative). The placeholder graphic uses the alt value as its text label
- * when present.
+ * **Accessibility:** Provide a meaningful `alt` (or `alt=""` when decorative).
+ * Without `src`, an inline placeholder renders — no third-party request. It is
+ * exposed as `role="img"` named by `placeholderLabel` (default
+ * `"No photo: {alt}"`), or hidden entirely when `alt` is empty. The
+ * placeholder also sits beneath real photos, so slow or failed loads show
+ * brand art instead of an empty box.
  *
  * **RSC compatible:** Yes — no hooks or client-side interactivity.
  */
@@ -59,28 +81,37 @@ export function RecipeImage({
   alt,
   aspectRatio = 16 / 9,
   priority = false,
+  placeholderLabel,
   className,
   renderImage,
 }: RecipeImageProps) {
-  const placeholderLabel = alt || "Recipe image";
-  const imgSrc =
-    src ??
-    `https://placeholder.pics/svg/640x480/FCEFD5/C07E4A-f4ead5/${encodeURIComponent(
-      placeholderLabel,
-    )}`;
+  const wrapperClassName = cn("relative overflow-hidden bg-muted", className);
+
+  if (!src) {
+    const label = alt ? (placeholderLabel ?? `No photo: ${alt}`) : undefined;
+    return (
+      <AspectRatio
+        ratio={aspectRatio}
+        className={wrapperClassName}
+        role={label ? "img" : undefined}
+        aria-label={label}
+        aria-hidden={label ? undefined : true}
+      >
+        <RecipeImagePlaceholder />
+      </AspectRatio>
+    );
+  }
 
   const imageProps: RecipeImageRenderProps = {
-    src: imgSrc,
+    src,
     alt,
     priority,
-    className: "h-full w-full object-cover",
+    className: "relative h-full w-full object-cover",
   };
 
   return (
-    <AspectRatio
-      ratio={aspectRatio}
-      className={cn("relative overflow-hidden bg-muted", className)}
-    >
+    <AspectRatio ratio={aspectRatio} className={wrapperClassName}>
+      <RecipeImagePlaceholder />
       {renderImage ? (
         renderImage(imageProps)
       ) : (

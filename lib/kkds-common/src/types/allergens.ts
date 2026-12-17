@@ -61,6 +61,7 @@ export function allergenLabel(tag: string): string {
   const meta = ALLERGEN_META[tag];
   if (meta) return meta.label;
   return tag
+    .replace(/([a-z])([A-Z])/g, '$1 $2')
     .toLowerCase()
     .replace(/_/g, ' ')
     .replace(/^\w/, (c) => c.toUpperCase());

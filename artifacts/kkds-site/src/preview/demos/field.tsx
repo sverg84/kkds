@@ -1,6 +1,7 @@
 import {
   Field,
   FieldContent,
+  FieldControl,
   FieldDescription,
   FieldError,
   FieldGroup,
@@ -28,12 +29,13 @@ export function FieldDemo() {
           "Standalone unlabeled inputs in dense toolbars",
           "Empty-state messaging — use Empty",
         ]}
-        composition="Use FieldLabel with htmlFor for native inputs. Use FieldTitle for non-label headings beside switches/checkboxes. FieldError accepts children or an errors array of { message?: string }."
-        accessibility="Associate FieldLabel via htmlFor/id. Mark invalid fields with aria-invalid and surface FieldError with role=alert. Prefer FieldTitle + aria-labelledby for composite controls without a native label target."
-        example={`<Field>
-  <FieldLabel htmlFor="email">Email</FieldLabel>
-  <Input id="email" />
+        composition="Wrap the control in FieldControl (render={<Input />}, render={<Textarea />}) or spread useFieldControlProps() into it. Field then wires FieldLabel htmlFor, aria-describedby (description + error) and aria-invalid automatically; explicit id/htmlFor still win. Use FieldTitle for non-label headings beside switches/checkboxes. FieldError accepts children or an errors array of { message?: string }."
+        accessibility="Pass invalid to Field to set aria-invalid on the control. Keep FieldError mounted and toggle its content: inside a Field it is an empty polite live region until a message arrives, so errors are announced without interrupting and server-rendered errors do not fire like role=alert. Prefer FieldTitle + aria-labelledby for composite controls without a native label target."
+        example={`<Field invalid={!!error}>
+  <FieldLabel>Email</FieldLabel>
+  <FieldControl render={<Input type="email" />} />
   <FieldDescription>Used for notifications.</FieldDescription>
+  <FieldError>{error}</FieldError>
 </Field>`}
       />
 
@@ -42,15 +44,17 @@ export function FieldDemo() {
           <FieldLegend>Account details</FieldLegend>
           <FieldGroup>
             <Field>
-              <FieldLabel htmlFor="field-email">Email</FieldLabel>
-              <Input id="field-email" defaultValue="alex@example.com" />
+              <FieldLabel>Email</FieldLabel>
+              <FieldControl
+                render={<Input type="email" defaultValue="alex@example.com" />}
+              />
               <FieldDescription>
                 Used for account notifications.
               </FieldDescription>
             </Field>
-            <Field data-invalid="true">
-              <FieldLabel htmlFor="field-handle">Handle</FieldLabel>
-              <Input id="field-handle" defaultValue="a" aria-invalid="true" />
+            <Field invalid>
+              <FieldLabel>Handle</FieldLabel>
+              <FieldControl render={<Input defaultValue="a" />} />
               <FieldError>Use at least three characters.</FieldError>
             </Field>
             <FieldSeparator>Preferences</FieldSeparator>
