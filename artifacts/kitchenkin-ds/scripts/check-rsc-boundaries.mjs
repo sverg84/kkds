@@ -55,6 +55,15 @@ for (const file of ["server.js", "server.cjs"]) {
   }
 }
 
+// dist/theme-script.* is loaded by build tooling (e.g. a Vite config) in
+// Node, so it must stay free of imports, React included.
+for (const file of ["theme-script.js", "theme-script.cjs"]) {
+  const code = read(file);
+  if (/\bfrom\s*["']|\brequire\(/.test(code)) {
+    failures.push(`${file} must not import anything.`);
+  }
+}
+
 if (failures.length > 0) {
   console.error(`check-rsc-boundaries: failed\n  - ${failures.join("\n  - ")}`);
   process.exit(1);

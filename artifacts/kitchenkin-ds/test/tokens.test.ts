@@ -83,3 +83,12 @@ describe.each([
     expect(contrast(scope, fg, bg)).toBeGreaterThanOrEqual(minimum);
   });
 });
+
+describe.each([
+  ["light", ":root"],
+  ["dark", ".dark"],
+])("%s theme color-scheme", (theme, scope) => {
+  it(`declares color-scheme: ${theme} so native controls match`, () => {
+    expect(block(scope)).toMatch(new RegExp(`color-scheme:\\s*${theme};`));
+  });
+});

@@ -91,6 +91,8 @@ import tokensJson from "@sverg84/kkds-react/tokens.json" assert { type: "json" }
 | Import                             | Description                                   |
 |------------------------------------|-----------------------------------------------|
 | `@sverg84/kkds-react`                    | All components, hooks, and utilities (ESM/CJS) |
+| `@sverg84/kkds-react/server`             | React Server Component–safe subset            |
+| `@sverg84/kkds-react/theme-script`       | `getThemeScript()` for build tooling (no React) |
 | `@sverg84/kkds-react/tokens`             | Portable hex token object (ESM/CJS + types)   |
 | `@sverg84/kkds-react/tokens.json`        | Raw DTCG token JSON                           |
 | `@sverg84/kkds-react/styles.css`         | Pre-compiled browser-ready stylesheet          |
@@ -166,23 +168,84 @@ own `"use client"` component and pass data down as props.
 
 ## Dark mode
 
-`dist/styles.css` uses the `.dark` class strategy. Toggle `class="dark"` on
-`<html>`, or use `next-themes` / any preferred theme manager.
+`dist/styles.css` uses the `.dark` class strategy: the dark palette applies
+when `<html>` has `class="dark"`, and each theme sets `color-scheme`, so
+scrollbars and native form controls match. KKDS ships a Light / Dark / System
+theme switcher that needs no extra dependency:
+
+| Export          | Kind                       | Job                                                        |
+|-----------------|----------------------------|------------------------------------------------------------|
+| `ThemeScript`   | Server Component           | Applies the stored theme in `<head>` before first paint    |
+| `ThemeProvider` | Client component           | Stores the choice in `localStorage`, follows the OS for System, syncs tabs |
+| `ThemeToggle`   | Client component           | Sun/moon icon button with a Light / Dark / System menu      |
+| `useTheme()`    | Client hook                | `{ theme, resolvedTheme, systemTheme, setTheme, themes }`  |
 
 ```tsx
-// With next-themes
-import { ThemeProvider } from "next-themes";
+// app/layout.tsx (Next.js App Router, a Server Component)
+import {
+  ThemeProvider,
+  ThemeScript,
+  ThemeToggle,
+} from "@sverg84/kkds-react/server";
 
 export default function RootLayout({ children }) {
   return (
-    <html suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <ThemeScript />
+      </head>
       <body>
-        <ThemeProvider attribute="class">{children}</ThemeProvider>
+        <ThemeProvider>
+          <header>
+            <ThemeToggle />
+          </header>
+          {children}
+        </ThemeProvider>
       </body>
     </html>
   );
 }
 ```
+
+**Why it hydrates cleanly**
+
+- `ThemeScript` is a blocking inline script, so the right theme is on `<html>`
+  before anything paints. It changes `<html>`'s `class` and `style`, which the
+  server could not know, so put `suppressHydrationWarning` on `<html>`. That
+  prop only affects the attributes of that one element.
+- The preference lives in `localStorage`, not a cookie, so pages stay static:
+  nothing reads `cookies()` or `headers()`, and choosing a theme sends no
+  request.
+- During SSR and hydration, `useTheme()` returns `theme: undefined` and then
+  updates on the client. Render theme-dependent UI with `dark:` classes rather
+  than by branching on `resolvedTheme`; `ThemeToggle` does this for its icon.
+- `ThemeProvider` and `ThemeToggle` are client components with serialisable
+  props, so a Server Component can render them, and children passed through
+  the provider stay Server Components. `useTheme()` is client-only.
+
+**Options:** `ThemeProvider` takes `storageKey` (default `"kkds-theme"`),
+`defaultTheme` (default `"system"`) and `disableTransitionOnChange` (default
+`true`). Pass the same `storageKey` and `defaultTheme` to `ThemeScript`.
+`ThemeToggle` takes `label` (accessible name, default `"Color theme"`), `align`
+and `className`.
+
+**Without a server renderer** (e.g. a Vite SPA), inline the script into
+`index.html` at build time; `@sverg84/kkds-react/theme-script` has no imports,
+so a Vite config can load it:
+
+```ts
+// vite.config.ts
+import { getThemeScript } from "@sverg84/kkds-react/theme-script";
+
+const themeScript = {
+  name: "kkds-theme-script",
+  transformIndexHtml: () => [
+    { tag: "script", children: getThemeScript(), injectTo: "head-prepend" },
+  ],
+};
+```
+
+Any other theme manager works too, as long as it toggles `.dark` on `<html>`.
 
 ---
 

@@ -15,8 +15,9 @@
  *
  * ─── KKDS Custom Primitives (Layer 2) ────────────────────────────────────────
  * Custom components built for KKDS, not part of upstream shadcn/ui:
- *   Alert, ButtonLink, Empty, Field, InputGroup, Spinner, Toast (ToastProvider,
- *   useToast), VisuallyHidden
+ *   Alert, ButtonLink, Empty, Field, InputGroup, Spinner, Theme (ThemeProvider,
+ *   useTheme, ThemeToggle, ThemeScript), Toast (ToastProvider, useToast),
+ *   VisuallyHidden
  *
  * ─── Curated shadcn/ui Primitives (Layer 1) ──────────────────────────────────
  * A deliberately small subset of shadcn/ui — only components that are either
@@ -41,6 +42,8 @@
  *
  * ─── Utilities ───────────────────────────────────────────────────────────────
  *   cn
+ *   getThemeScript, isThemePreference, THEME_STORAGE_KEY, ThemePreference,
+ *     ResolvedTheme  (also at @sverg84/kkds-react/theme-script, without React)
  *
  * ─── Tokens ──────────────────────────────────────────────────────────────────
  *   tokens, Tokens  (re-exported from @sverg84/kkds-common)
@@ -91,6 +94,8 @@ export * from "./components/ui/empty";
 export * from "./components/ui/field";
 export * from "./components/ui/input-group";
 export * from "./components/ui/spinner";
+export * from "./components/ui/theme";
+export * from "./components/ui/theme-script";
 export * from "./components/ui/toast";
 export * from "./components/ui/visually-hidden";
 
@@ -127,3 +132,13 @@ export * from "./lib/utils";
 
 // ── Tokens, motion, domain types/helpers, contracts (platform-neutral) ─────
 export * from "./common-exports";
+
+// ── Theme helpers (no React; also the ./theme-script entry) ──────────────────
+export {
+  THEME_STORAGE_KEY,
+  getThemeScript,
+  isThemePreference,
+  type ResolvedTheme,
+  type ThemePreference,
+  type ThemeScriptOptions,
+} from "./lib/theme-script";

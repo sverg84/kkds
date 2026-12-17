@@ -17,6 +17,9 @@
  * (FavoriteButton, editors, Tabs, Dialog, …) are not exported here; import
  * them from `@sverg84/kkds-react` inside a Client Component, or render them
  * directly from a Server Component with serialisable props.
+ * The exception is the theme setup: `ThemeProvider` and `ThemeToggle` are
+ * re-exported here as client references, next to the server-only
+ * `ThemeScript`, so a root layout can import all three from this entry.
  *
  * Both entries are built from the same source, and `test/server-entry.test.ts`
  * fails if a module reachable from here starts using client-only APIs.
@@ -39,7 +42,16 @@ export * from "./components/kkds/recipe-steps";
 export * from "./components/ui/alert";
 export * from "./components/ui/empty";
 export * from "./components/ui/spinner";
+export * from "./components/ui/theme-script";
 export * from "./components/ui/visually-hidden";
+// Client components, exported as client references so a root layout can
+// render the whole theme setup from this entry.
+export {
+  ThemeProvider,
+  ThemeToggle,
+  type ThemeProviderProps,
+  type ThemeToggleProps,
+} from "./components/ui/theme";
 
 // ── Layer 1: primitives without client state ─────────────────────────────────
 export * from "./components/ui/aspect-ratio";
@@ -53,6 +65,14 @@ export * from "./components/ui/textarea";
 
 // ── Utilities ─────────────────────────────────────────────────────────────────
 export * from "./lib/utils";
+export {
+  THEME_STORAGE_KEY,
+  getThemeScript,
+  isThemePreference,
+  type ResolvedTheme,
+  type ThemePreference,
+  type ThemeScriptOptions,
+} from "./lib/theme-script";
 
 // ── Tokens, motion, domain types/helpers, contracts (platform-neutral) ─────
 export * from "./common-exports";

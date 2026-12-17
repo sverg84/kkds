@@ -31,6 +31,13 @@ its theme and components directly.
   - `RecipeSearchBar` *(client)* — controlled search input with icon prefix and clear button
 - `src/lib/` (`cn`) and `src/hooks/` (`useIsMobile`) — re-exported from the
   package barrel.
+- Dark mode — `src/components/ui/theme.tsx` (`ThemeProvider`, `useTheme`,
+  `ThemeToggle`; client), `src/components/ui/theme-script.tsx` (`ThemeScript`;
+  server) and `src/lib/theme-script.tsx` (`getThemeScript`, no imports, also
+  the `./theme-script` entry). The preference is stored in `localStorage`
+  and applied as `.dark` + `color-scheme` on `<html>`. Render theme-dependent
+  UI with `dark:` classes, not by branching on `useTheme()`, so server and
+  client markup match. See the README "Dark mode" section.
 - **Documentation / living style guide** lives in the separate consumer package
   `@workspace/kkds-site` (`artifacts/kkds-site/`), not in this package. That site
   owns `src/preview/` (registry, foundations, demos, pattern pages) and imports
@@ -61,6 +68,8 @@ Public entry points (see `package.json` `exports`):
 
 ```jsonc
 ".":              { "types": "./dist/index.d.ts", "import": "./dist/index.js", "require": "./dist/index.cjs" },
+"./server":       { "types": "./dist/server.d.ts", "import": "./dist/server.js", "require": "./dist/server.cjs" },
+"./theme-script": { "types": "./dist/theme-script.d.ts", "import": "./dist/theme-script.js", "require": "./dist/theme-script.cjs" },
 "./tokens":       { "types": "./dist/tokens.d.ts", "import": "./dist/tokens.js", "require": "./dist/tokens.cjs" },
 "./tokens.json":  "./tokens.json",
 "./styles.css":   "./dist/styles.css",

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Input, ScrollArea } from "@sverg84/kkds-react";
+import { Input, ScrollArea, ThemeToggle } from "@sverg84/kkds-react";
 import {
   ALL_ENTRIES,
   DESIGN_SYSTEM,
@@ -149,6 +149,7 @@ export function DesignSystemBrowser() {
               </p>
               <p className="text-xs text-muted-foreground">Browse the system</p>
             </div>
+            <ThemeToggle className="ml-auto" />
           </div>
         </div>
         <div className="p-4 pb-2">

@@ -6,6 +6,9 @@
 
 @source "./**/*.{ts,tsx}";
 
+/* Site-level `dark:` utilities follow the KKDS theme class, not the OS. */
+@custom-variant dark (&:where(.dark, .dark *));
+
 @layer base {
   html {
     scroll-behavior: smooth;
