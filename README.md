@@ -15,7 +15,7 @@ A React component library and token system for [KitchenKin](https://github.com/s
 | --- | --- |
 | [`@sverg84/kkds-react`](artifacts/kitchenkin-ds) | React components, a `"use client"` ESM/CJS bundle with types, and `styles.css`, a precompiled stylesheet. Consumers don't need Tailwind. |
 | [`@sverg84/kkds-common`](lib/kkds-common) | Platform-neutral design tokens, motion semantics, and domain types (`RecipeSummary`, `AllergenTag`, …). Pure TypeScript with no React or DOM dependencies, so a future React Native package can share it. |
-| [`kkds-site`](artifacts/kkds-site) (private) | Interactive documentation: foundations, a live preview for every component, and KitchenKin page patterns. |
+| [`kkds-site`](artifacts/kkds-site) | Interactive documentation: foundations, a live preview for every component, and KitchenKin page patterns. Live at [kkds.kitchenkin.app](https://kkds.kitchenkin.app), hosted on Vercel. |
 
 ### Components
 
