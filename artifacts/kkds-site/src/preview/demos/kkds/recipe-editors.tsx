@@ -44,7 +44,7 @@ export function RecipeEditorsDemo() {
         purpose="Add/remove row editors for recipe forms: IngredientEditor and StepEditor, built on RepeatableFieldList."
         whenToUse={["Recipe create and edit forms"]}
         whenNotToUse={["Displaying a recipe — use IngredientList and RecipeSteps"]}
-        composition="Controlled. Rows need no id: the editors keep stable keys themselves, so strict form schemas work. With react-hook-form, wrap each editor in a Controller (value / onChange) and map fieldState.error into getRowErrors. RepeatableFieldList also takes getKey={(f) => f.id}, onAdd={append} and onRemove={remove} for useFieldArray."
+        composition="Controlled. Rows need no id: the editors keep stable keys themselves, so strict form schemas work. With react-hook-form, wrap each editor in a Controller (value / onChange) and map fieldState.error into getRowErrors. RepeatableFieldList also takes getKey={(f) => f.id}, onAdd={append} and onRemove={remove} for useFieldArray. IngredientEditor keeps your amount property: pass quantityField='amount' for KitchenKin's DTOs (otherwise it is inferred from the rows), so new rows never switch to quantity."
         accessibility="Fieldset + legend; every input is named with its row ('Amount, ingredient 2', 'Step 3'); remove buttons say what they remove ('Remove ingredient 2: egg yolks'). Add focuses the new row; Remove focuses the next row, the previous row, or the Add button. Changes are announced politely. getRowErrors messages show under the row in a polite live region, and the field they belong to gets aria-invalid and aria-describedby."
         example={`<Controller
   name="ingredients"
@@ -53,6 +53,7 @@ export function RecipeEditorsDemo() {
     <IngredientEditor
       ingredients={field.value}
       onIngredientsChange={field.onChange}
+      quantityField="amount"
       unitOptions={UNITS}
       getRowErrors={(_, i) => ({
         amount: fieldState.error?.[i]?.amount?.message,
@@ -68,6 +69,7 @@ export function RecipeEditorsDemo() {
             <IngredientEditor
               ingredients={ingredients}
               onIngredientsChange={setIngredients}
+              quantityField="amount"
               unitOptions={UNITS}
               getRowErrors={validated ? ingredientErrors : undefined}
             />
