@@ -3,7 +3,6 @@
 import * as React from "react";
 import { Check } from "lucide-react";
 import { ToggleGroup, ToggleGroupItem } from "../ui/toggle-group";
-import { FieldDescription, FieldLegend, FieldSet } from "../ui/field";
 import { useControllableState } from "../../lib/use-controllable-state";
 import { cn } from "../../lib/utils";
 
@@ -40,9 +39,9 @@ export interface TagPickerProps {
  * `multiple`. A single choice — use `Select`.
  *
  * **Accessibility:**
- * - A `<fieldset>` whose `<legend>` names the group; the chips are a
- *   ToggleGroup with one tab stop — Tab in, Arrow keys to move, Space to
- *   toggle.
+ * - One group, named by the visible legend text and described by
+ *   `description` (a fieldset around it would announce the name twice). The
+ *   chips have one tab stop — Tab in, Arrow keys to move, Space to toggle.
  * - Each chip is a toggle button with `aria-pressed`; selected chips also
  *   show a check mark and a filled style, so selection is not colour-only.
  *
@@ -60,6 +59,7 @@ export function TagPicker({
   className,
 }: TagPickerProps) {
   const legendId = React.useId();
+  const descriptionId = `${legendId}-description`;
   const [selected, setSelected] = useControllableState({
     value,
     defaultValue,
@@ -67,14 +67,21 @@ export function TagPicker({
   });
 
   return (
-    <FieldSet data-slot="tag-picker" className={cn("gap-3", className)}>
-      <FieldLegend id={legendId} variant="label" className="mb-0">
-        {legend}
-      </FieldLegend>
-      {description && <FieldDescription>{description}</FieldDescription>}
+    <div data-slot="tag-picker" className={cn("flex flex-col gap-3", className)}>
+      <div className="flex flex-col gap-1">
+        <span id={legendId} className="text-sm font-medium">
+          {legend}
+        </span>
+        {description && (
+          <p id={descriptionId} className="text-sm text-muted-foreground">
+            {description}
+          </p>
+        )}
+      </div>
       <ToggleGroup
         multiple
         aria-labelledby={legendId}
+        aria-describedby={description ? descriptionId : undefined}
         value={selected}
         onValueChange={(next) => setSelected(next)}
         disabled={disabled}
@@ -99,6 +106,6 @@ export function TagPicker({
         selected.map((tag) => (
           <input key={tag} type="hidden" name={name} value={tag} />
         ))}
-    </FieldSet>
+    </div>
   );
 }

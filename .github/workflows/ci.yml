@@ -12,7 +12,7 @@ concurrency:
 
 jobs:
   check:
-    name: Typecheck and build
+    name: Typecheck, test, and build
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -34,5 +34,8 @@ jobs:
 
       # kkds-common must stay free of DOM / React / Node APIs.
       - run: pnpm --filter @sverg84/kkds-common run check
+
+      # Accessibility (axe), keyboard/focus behaviour, and WCAG token contrast.
+      - run: pnpm --filter @sverg84/kkds-react run test
 
       - run: pnpm --filter @workspace/kkds-site run build

@@ -33,7 +33,10 @@ function IngredientText({ ingredient, scale }: { ingredient: RecipeIngredient; s
 
   return (
     <span className="min-w-0">
-      {amount && <span className="font-medium tabular-nums">{amount} </span>}
+      {/* Spaces live outside the spans: accessible-name computation trims
+          each element's text, which would otherwise yield "1/2 cupflour". */}
+      {amount && <span className="font-medium tabular-nums">{amount}</span>}
+      {amount && " "}
       <span>{ingredient.name}</span>
       {ingredient.note && (
         <span className="text-muted-foreground">, {ingredient.note}</span>
