@@ -5,6 +5,21 @@ import { cva, type VariantProps } from "class-variance-authority";
 
 import { cn } from "#lib/utils";
 
+/**
+ * Tabs — switch between panels of related content.
+ *
+ * **Keyboard:** Arrow keys move between tabs and, by default, select the tab
+ * they land on (automatic activation, the WAI-ARIA recommendation when panels
+ * render instantly). Set `activateOnFocus={false}` on `TabsList` for manual
+ * activation — arrows move focus, Enter/Space select — when a panel is slow
+ * to render (e.g. it fetches on selection).
+ *
+ * **Accessibility:** Base UI wires `tablist`/`tab`/`tabpanel`, `aria-selected`,
+ * `aria-controls`, and roving tabindex. Name the list with `aria-label` when
+ * there is no visible heading for it.
+ *
+ * **`"use client"` boundary:** Required.
+ */
 function Tabs({
   className,
   orientation = "horizontal",
@@ -39,13 +54,20 @@ const tabsListVariants = cva(
   },
 );
 
+/**
+ * The row of tabs. `activateOnFocus` defaults to `true` in KKDS (Base UI's
+ * default is `false`): arrow keys select as they move. Pass `false` for
+ * manual activation when panels are expensive to show.
+ */
 function TabsList({
   className,
   variant = "default",
+  activateOnFocus = true,
   ...props
 }: TabsPrimitive.List.Props & VariantProps<typeof tabsListVariants>) {
   return (
     <TabsPrimitive.List
+      activateOnFocus={activateOnFocus}
       data-slot="tabs-list"
       data-variant={variant}
       className={cn(tabsListVariants({ variant }), className)}

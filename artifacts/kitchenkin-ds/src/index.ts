@@ -1,6 +1,10 @@
 /**
  * @sverg84/kkds-react — Public API surface
  *
+ * This entry is one `"use client"` module. React Server Components that only
+ * render the RSC-safe components should import `@sverg84/kkds-react/server`
+ * instead (see src/server.ts).
+ *
  * ─── KKDS Semantic Components (Layer 3) ──────────────────────────────────────
  * Domain-specific building blocks for KitchenKin UIs. These are the primary
  * reason to install this package.
@@ -11,8 +15,8 @@
  *
  * ─── KKDS Custom Primitives (Layer 2) ────────────────────────────────────────
  * Custom components built for KKDS, not part of upstream shadcn/ui:
- *   Alert, Empty, Field, InputGroup, Spinner, Toast (ToastProvider, useToast),
- *   VisuallyHidden
+ *   Alert, ButtonLink, Empty, Field, InputGroup, Spinner, Toast (ToastProvider,
+ *   useToast), VisuallyHidden
  *
  * ─── Curated shadcn/ui Primitives (Layer 1) ──────────────────────────────────
  * A deliberately small subset of shadcn/ui — only components that are either
@@ -96,6 +100,7 @@ export * from "./components/ui/aspect-ratio";
 export * from "./components/ui/avatar";
 export * from "./components/ui/badge";
 export * from "./components/ui/button";
+export * from "./components/ui/button-link";
 export * from "./components/ui/card";
 export * from "./components/ui/checkbox";
 export * from "./components/ui/combobox";
@@ -120,63 +125,5 @@ export * from "./hooks/use-mobile";
 // ── Utilities ─────────────────────────────────────────────────────────────────
 export * from "./lib/utils";
 
-// ── Tokens ────────────────────────────────────────────────────────────────────
-export { tokens, type Tokens } from "@sverg84/kkds-common";
-
-// ── Motion (semantic, platform-neutral) ───────────────────────────────────────
-export { motion } from "@sverg84/kkds-common";
-export type { Motion, MotionSpec } from "@sverg84/kkds-common";
-
-// ── Domain types and constants (platform-neutral) ─────────────────────────────
-export {
-  ALLERGEN_META,
-  allergenLabel,
-  allergenMeta,
-  DIETARY_META,
-  dietaryLabel,
-  dietaryMeta,
-  isDietaryTag,
-  normalizeTagKey,
-  RECIPE_CATEGORIES,
-  categoryLabel,
-  ingredientQuantity,
-  normalizeRecipeSteps,
-  parseQuantity,
-  formatQuantity,
-  scaleQuantity,
-} from "@sverg84/kkds-common";
-export type {
-  AllergenTag,
-  AllergenTagMeta,
-  DietaryTag,
-  DietaryTagMeta,
-  RecipeCategory,
-  RecipeSummary,
-  RecipeDetail,
-  /** The recipe author data shape — aliased to avoid clash with the RecipeAuthor component. */
-  RecipeAuthor as RecipeAuthorProfile,
-  RecipeIngredient,
-  RecipeStep,
-  RecipeStepInput,
-} from "@sverg84/kkds-common";
-
-// ── Platform-neutral component contracts ──────────────────────────────────────
-export type {
-  RecipeCardContract,
-  RecipeImageContract,
-  RecipeMetadataContract,
-  RecipeAuthorContract,
-  RecipeSearchBarContract,
-  AllergenBadgeContract,
-  AllergenListContract,
-  CategoryBadgeContract,
-  DietaryBadgeContract,
-  EmptyContract,
-  IngredientListContract,
-  RecipeStepsContract,
-  FavoriteButtonContract,
-  ServingsStepperContract,
-  TagPickerContract,
-  LoadMoreContract,
-  SpinnerContract,
-} from "@sverg84/kkds-common";
+// ── Tokens, motion, domain types/helpers, contracts (platform-neutral) ─────
+export * from "./common-exports";

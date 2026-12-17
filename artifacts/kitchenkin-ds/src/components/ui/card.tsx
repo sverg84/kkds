@@ -1,8 +1,9 @@
 import * as React from "react";
 import { mergeProps } from "@base-ui/react/merge-props";
-import { useRender } from "@base-ui/react/use-render";
+import type { useRender } from "@base-ui/react/use-render";
 
 import { cn } from "#lib/utils";
+import { renderSlot } from "#lib/render-slot";
 
 function Card({
   className,
@@ -45,10 +46,7 @@ function CardTitle({
   render,
   ...props
 }: useRender.ComponentProps<"div">) {
-  return useRender({
-    defaultTagName: "div",
-    render,
-    props: mergeProps<"div">(
+  return renderSlot("div", render, mergeProps<"div">(
       {
         className: cn(
           "text-base leading-normal font-medium group-data-[size=sm]/card:text-sm",
@@ -56,9 +54,7 @@ function CardTitle({
         ),
       },
       props,
-    ),
-    state: { slot: "card-title" },
-  });
+    ), { slot: "card-title" });
 }
 
 function CardDescription({ className, ...props }: React.ComponentProps<"div">) {

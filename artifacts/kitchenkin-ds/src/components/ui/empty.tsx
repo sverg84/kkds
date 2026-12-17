@@ -1,8 +1,9 @@
 import { mergeProps } from "@base-ui/react/merge-props";
-import { useRender } from "@base-ui/react/use-render";
+import type { useRender } from "@base-ui/react/use-render";
 import { cva, type VariantProps } from "class-variance-authority";
 
 import { cn } from "#lib/utils";
+import { renderSlot } from "#lib/render-slot";
 
 /**
  * Empty — compound empty-state layout.
@@ -75,15 +76,10 @@ function EmptyTitle({
   render,
   ...props
 }: useRender.ComponentProps<"div">) {
-  return useRender({
-    defaultTagName: "div",
-    render,
-    props: mergeProps<"div">(
+  return renderSlot("div", render, mergeProps<"div">(
       { className: cn("text-lg font-medium tracking-tight", className) },
       props,
-    ),
-    state: { slot: "empty-title" },
-  });
+    ), { slot: "empty-title" });
 }
 
 /** Supporting copy; renders a semantic paragraph. */

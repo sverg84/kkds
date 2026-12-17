@@ -1,4 +1,4 @@
-import type * as React from "react";
+import * as React from "react";
 import { Button as ButtonPrimitive } from "@base-ui/react/button";
 import { cva, type VariantProps } from "class-variance-authority";
 
@@ -61,6 +61,11 @@ export type ButtonProps = ButtonPrimitive.Props &
 /**
  * Button — primary action control.
  *
+ * **Not for navigation.** `render={<a />}` or `render={<Link />}` gets
+ * `role="button"` from Base UI, so screen readers announce the link as a
+ * button. Use `ButtonLink` for links that look like buttons. In development,
+ * Button warns when `render` is an `<a>` or has an `href`.
+ *
  * **Sizes:** `default` (36px), `sm` (32px), `lg` (40px), `icon` (36×36). All
  * exceed the WCAG 2.2 AA 24px target minimum. Icon-only buttons need an
  * `aria-label` (or sr-only text).
@@ -76,6 +81,9 @@ function Button({
   children,
   ...props
 }: ButtonProps) {
+  if (process.env.NODE_ENV !== "production") {
+    warnIfLink(props.render);
+  }
   return (
     <ButtonPrimitive
       data-slot="button"
@@ -89,6 +97,21 @@ function Button({
       {loading && <Spinner decorative />}
       {loading && loadingText !== undefined ? loadingText : children}
     </ButtonPrimitive>
+  );
+}
+
+const warned = new Set<unknown>();
+
+/** Dev-only: Button can't be a link (Base UI adds role="button"). */
+function warnIfLink(render: ButtonProps["render"]) {
+  if (!React.isValidElement<{ href?: unknown }>(render)) return;
+  const isLink = render.type === "a" || render.props.href !== undefined;
+  if (!isLink || warned.has(render.type)) return;
+  warned.add(render.type);
+  console.warn(
+    "[kkds] <Button render={…}> was given a link. Base UI gives it " +
+      'role="button", so screen readers announce it as a button. ' +
+      "Use <ButtonLink> (optionally with render={<YourRouterLink />}) instead.",
   );
 }
 
