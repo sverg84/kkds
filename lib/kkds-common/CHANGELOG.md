@@ -1,5 +1,7 @@
 # @sverg84/kkds-common
 
+## 0.5.0
+
 ## 0.4.0
 
 ### Minor Changes
