@@ -173,3 +173,84 @@ describe("RepeatableFieldList with a field array", () => {
     await expectNoAxeViolations(container);
   });
 });
+
+describe("IngredientEditor quantity field", () => {
+  function Harness({
+    initial,
+    quantityField,
+    onChange,
+  }: {
+    initial: IngredientEditorItem[];
+    quantityField?: "quantity" | "amount";
+    onChange: (items: IngredientEditorItem[]) => void;
+  }) {
+    const [items, setItems] = React.useState(initial);
+    return (
+      <IngredientEditor
+        ingredients={items}
+        quantityField={quantityField}
+        minItems={0}
+        onIngredientsChange={(next) => {
+          setItems(next);
+          onChange(next);
+        }}
+      />
+    );
+  }
+
+  const last = (changes: IngredientEditorItem[][]) => changes[changes.length - 1]!;
+
+  it("adds rows with `amount` when the existing rows use it", async () => {
+    const changes: IngredientEditorItem[][] = [];
+    render(
+      <Harness
+        initial={[{ amount: "400", unit: "g", name: "spaghetti" }]}
+        onChange={(next) => changes.push(next)}
+      />,
+    );
+    await userEvent.click(screen.getByRole("button", { name: "Add ingredient" }));
+    const added = last(changes)[1]!;
+    expect(added).toHaveProperty("amount", "");
+    expect(added).not.toHaveProperty("quantity");
+
+    await userEvent.type(screen.getByRole("textbox", { name: "Amount, ingredient 2" }), "2");
+    expect(last(changes)[1]).toMatchObject({ amount: "2" });
+    expect(last(changes)[1]).not.toHaveProperty("quantity");
+  });
+
+  it("keeps `quantity` as the default", async () => {
+    const changes: IngredientEditorItem[][] = [];
+    render(
+      <Harness
+        initial={[{ quantity: "1", unit: "cup", name: "rice" }]}
+        onChange={(next) => changes.push(next)}
+      />,
+    );
+    await userEvent.click(screen.getByRole("button", { name: "Add ingredient" }));
+    expect(last(changes)[1]).toHaveProperty("quantity", "");
+    expect(last(changes)[1]).not.toHaveProperty("amount");
+  });
+
+  it("uses quantityField for an empty list and normalises mixed rows on edit", async () => {
+    const changes: IngredientEditorItem[][] = [];
+    render(
+      <Harness
+        initial={[{ quantity: "3", name: "eggs" }]}
+        quantityField="amount"
+        onChange={(next) => changes.push(next)}
+      />,
+    );
+    // A row that arrived with the other name still shows its value…
+    const amount = screen.getByRole("textbox", { name: "Amount, ingredient 1" });
+    expect(amount).toHaveValue("3");
+    // …and editing it moves the value to the list's field.
+    await userEvent.type(amount, "0");
+    expect(last(changes)[0]).toEqual({ amount: "30", name: "eggs" });
+
+    await userEvent.click(screen.getByRole("button", { name: /^Remove ingredient 1/ }));
+    expect(last(changes)).toEqual([]);
+    await userEvent.click(screen.getByRole("button", { name: "Add ingredient" }));
+    expect(last(changes)[0]).toHaveProperty("amount", "");
+    expect(last(changes)[0]).not.toHaveProperty("quantity");
+  });
+});

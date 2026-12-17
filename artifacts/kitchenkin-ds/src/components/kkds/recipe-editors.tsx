@@ -18,6 +18,19 @@ import {
  */
 export type IngredientEditorItem = RecipeIngredient & { id?: string };
 
+/** Which property holds an ingredient's amount: `quantity` (KKDS) or `amount` (KitchenKin). */
+export type IngredientQuantityField = "quantity" | "amount";
+
+/**
+ * The quantity field a list of rows uses: `amount` if any row has an
+ * `amount`, otherwise `quantity`.
+ */
+export function inferIngredientQuantityField(
+  ingredients: readonly IngredientEditorItem[],
+): IngredientQuantityField {
+  return ingredients.some((item) => item.amount !== undefined) ? "amount" : "quantity";
+}
+
 export interface IngredientEditorProps {
   ingredients: readonly IngredientEditorItem[];
   onIngredientsChange: (ingredients: IngredientEditorItem[]) => void;
@@ -27,6 +40,13 @@ export interface IngredientEditorProps {
   /** Suggested units, offered as autocomplete on the Unit field. */
   unitOptions?: readonly string[];
   minItems?: number;
+  /**
+   * Property that holds each row's amount, for reading, writing, and new rows.
+   * Set it when your data uses `amount` (KitchenKin's DTOs) and the list can
+   * start empty. Default: inferred from the rows — `amount` if any row has
+   * one, otherwise `quantity`.
+   */
+  quantityField?: IngredientQuantityField;
   /**
    * Stable key per row. Default: the row's `id` when it has one, otherwise a
    * key the editor keeps for you.
@@ -45,17 +65,24 @@ export interface IngredientEditorProps {
   className?: string;
 }
 
-/** An empty ingredient row with a fresh id. The editors themselves add rows without one. */
-export function createIngredientItem(): IngredientEditorItem {
-  return { id: createRowId(), name: "", quantity: "", unit: "" };
+/**
+ * An empty ingredient row with a fresh id, using `quantityField` for its
+ * amount (default `quantity`). The editors themselves add rows without an id.
+ */
+export function createIngredientItem(
+  quantityField: IngredientQuantityField = "quantity",
+): IngredientEditorItem {
+  return { id: createRowId(), name: "", [quantityField]: "", unit: "" };
 }
 
 /**
  * IngredientEditor
  *
  * Amount / unit / name rows on top of `RepeatableFieldList`, for recipe
- * create and edit forms. Reads and writes `amount` when a row already uses
- * it (KitchenKin's field name), otherwise `quantity`.
+ * create and edit forms. Rows keep the amount property your data uses:
+ * pass `quantityField="amount"` for KitchenKin's DTOs, or let the editor
+ * infer it from the existing rows. New rows are created with the same field,
+ * so a list never mixes `quantity` and `amount`.
  *
  * **Forms:** Rows need no `id`. With react-hook-form, wrap it in a
  * `Controller` — `ingredients={field.value}`,
@@ -76,11 +103,15 @@ export function IngredientEditor({
   description,
   unitOptions,
   minItems = 1,
+  quantityField,
   getKey = (item) => item.id,
   getRowErrors,
   className,
 }: IngredientEditorProps) {
   const unitListId = React.useId();
+  const listField = quantityField ?? inferIngredientQuantityField(ingredients);
+  const otherField: IngredientQuantityField =
+    listField === "amount" ? "quantity" : "amount";
   const grid = "grid grid-cols-[4.5rem_5.5rem_minmax(0,1fr)] gap-2";
 
   return (
@@ -90,7 +121,7 @@ export function IngredientEditor({
         description={description}
         items={ingredients}
         onItemsChange={onIngredientsChange}
-        createItem={() => ({ name: "", quantity: "", unit: "" })}
+        createItem={() => ({ name: "", [listField]: "", unit: "" })}
         getKey={getKey}
         getRowErrors={getRowErrors}
         itemNoun="ingredient"
@@ -108,21 +139,21 @@ export function IngredientEditor({
           </div>
         }
         renderItem={(item, row) => {
-          const quantityKey = item.amount !== undefined ? "amount" : "quantity";
-          // Errors may use either name, whichever the row currently uses.
-          const quantityErrorKey = row.errors[quantityKey]
-            ? quantityKey
-            : row.errors.amount
-              ? "amount"
-              : "quantity";
+          // Write the list's field. Read it, falling back to the other name for
+          // rows that arrived with it; editing such a row moves the value over.
+          const value = item[listField] ?? item[otherField] ?? "";
+          const quantityErrorKey = row.errors[listField] ? listField : otherField;
           return (
             <div className={grid}>
               <Input
                 aria-label={`Amount, ingredient ${row.position}`}
                 inputMode="decimal"
                 {...row.errorProps(quantityErrorKey)}
-                value={item[quantityKey] ?? ""}
-                onChange={(e) => row.update({ ...item, [quantityKey]: e.target.value })}
+                value={value}
+                onChange={(e) => {
+                  const { [otherField]: _legacy, ...rest } = item;
+                  row.update({ ...rest, [listField]: e.target.value });
+                }}
               />
               <Input
                 aria-label={`Unit, ingredient ${row.position}`}
