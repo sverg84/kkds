@@ -9,7 +9,10 @@ import { cn } from '../../lib/utils';
 
 /**
  * A single skeleton card that matches the RecipeCard layout exactly,
- * preventing cumulative layout shift when real content loads.
+ * preventing cumulative layout shift when real content loads. Each block uses
+ * the line box of the text it stands in for (title 28px, badges 22px,
+ * description 2 × 20px, metadata 20px), and the header includes the allergen
+ * row, so a grid row of skeletons is as tall as a row of real cards.
  */
 function RecipeCardSkeletonItem({ className }: { className?: string }) {
   return (
@@ -20,31 +23,41 @@ function RecipeCardSkeletonItem({ className }: { className?: string }) {
       </div>
 
       <CardHeader>
-        {/* Title */}
-        <Skeleton className="h-6 w-2/3" />
-        {/* Tag chips */}
+        {/* Title: text-lg line box */}
+        <div className="flex h-7 items-center">
+          <Skeleton className="h-5 w-2/3" />
+        </div>
+        {/* Tag badges */}
         <div className="mt-2 flex gap-1.5">
-          <Skeleton className="h-5 w-16 rounded-md" />
-          <Skeleton className="h-5 w-20 rounded-md" />
+          <Skeleton className="h-[22px] w-16 rounded-md" />
+          <Skeleton className="h-[22px] w-20 rounded-md" />
+        </div>
+        {/* Allergen badges (AllergenList variant="inline") */}
+        <div className="mt-2 flex gap-1.5">
+          <Skeleton className="h-[22px] w-14 rounded-md" />
+          <Skeleton className="h-[22px] w-16 rounded-md" />
         </div>
       </CardHeader>
 
       <CardContent>
-        {/* Description lines */}
-        <Skeleton className="h-4 w-full" />
-        <Skeleton className="mt-1.5 h-4 w-4/5" />
+        {/* Description: two text-sm lines (line-clamp-2) */}
+        <div className="flex h-5 items-center">
+          <Skeleton className="h-3.5 w-full" />
+        </div>
+        <div className="flex h-5 items-center">
+          <Skeleton className="h-3.5 w-4/5" />
+        </div>
       </CardContent>
 
-      <CardFooter className="flex justify-between">
-        {/* Prep time */}
+      <CardFooter className="flex h-5 gap-4">
+        {/* Prep and cook time (RecipeMetadata) */}
         <div className="flex items-center gap-1">
           <Skeleton className="size-4" />
-          <Skeleton className="h-4 w-20" />
+          <Skeleton className="h-3.5 w-20" />
         </div>
-        {/* Cook time */}
         <div className="flex items-center gap-1">
           <Skeleton className="size-4" />
-          <Skeleton className="h-4 w-24" />
+          <Skeleton className="h-3.5 w-20" />
         </div>
       </CardFooter>
     </Card>
