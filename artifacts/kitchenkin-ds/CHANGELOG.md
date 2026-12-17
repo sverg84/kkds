@@ -1,5 +1,13 @@
 # @sverg84/kkds-react
 
+## 0.3.2
+
+### Patch Changes
+
+- 7fdea5c: Ship the MIT LICENSE file inside both npm packages. Earlier versions declared `"license": "MIT"` but the published tarballs held no LICENSE file. No code changes.
+- Updated dependencies [7fdea5c]
+  - @sverg84/kkds-common@0.3.2
+
 ## 0.3.1
 
 ### Patch Changes
