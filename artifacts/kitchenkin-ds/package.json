@@ -13,6 +13,11 @@
       "import": "./dist/index.js",
       "require": "./dist/index.cjs"
     },
+    "./server": {
+      "types": "./dist/server.d.ts",
+      "import": "./dist/server.js",
+      "require": "./dist/server.cjs"
+    },
     "./tokens": {
       "types": "./dist/tokens.d.ts",
       "import": "./dist/tokens.js",
@@ -43,7 +48,7 @@
   "scripts": {
     "theme": "node scripts/build-theme.mjs",
     "build:css": "node scripts/build-css.mjs",
-    "build:lib": "rm -rf dist && pnpm theme && tsup && pnpm build:css",
+    "build:lib": "rm -rf dist && pnpm theme && tsup && pnpm build:css && node scripts/check-rsc-boundaries.mjs",
     "build": "pnpm run build:lib",
     "pretypecheck": "pnpm theme",
     "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.test.json --noEmit",

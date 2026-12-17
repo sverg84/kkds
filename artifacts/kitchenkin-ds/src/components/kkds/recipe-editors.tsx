@@ -4,12 +4,19 @@ import * as React from "react";
 import type { RecipeIngredient } from "@sverg84/kkds-common";
 import { Input } from "../ui/input";
 import { Textarea } from "../ui/textarea";
-import { createRowId, RepeatableFieldList } from "./repeatable-field-list";
+import {
+  createRowId,
+  RepeatableFieldList,
+  type RepeatableFieldRowErrors,
+} from "./repeatable-field-list";
 
 // ─── IngredientEditor ─────────────────────────────────────────────────────────
 
-/** An ingredient row being edited. `id` is required so rows keep focus and identity. */
-export type IngredientEditorItem = RecipeIngredient & { id: string };
+/**
+ * An ingredient row being edited. `id` is optional: rows without one get a
+ * stable key from the editor, so form schemas that reject extra fields work.
+ */
+export type IngredientEditorItem = RecipeIngredient & { id?: string };
 
 export interface IngredientEditorProps {
   ingredients: readonly IngredientEditorItem[];
@@ -20,10 +27,25 @@ export interface IngredientEditorProps {
   /** Suggested units, offered as autocomplete on the Unit field. */
   unitOptions?: readonly string[];
   minItems?: number;
+  /**
+   * Stable key per row. Default: the row's `id` when it has one, otherwise a
+   * key the editor keeps for you.
+   */
+  getKey?: (item: IngredientEditorItem, index: number) => string | undefined;
+  /**
+   * Validation messages for a row, keyed by field: `quantity` (or `amount`),
+   * `unit`, `name`. Shown under the row and linked to the field with
+   * `aria-invalid` + `aria-describedby`. Messages under other keys are shown
+   * but not linked to a field.
+   */
+  getRowErrors?: (
+    item: IngredientEditorItem,
+    index: number,
+  ) => RepeatableFieldRowErrors | undefined;
   className?: string;
 }
 
-/** An empty ingredient row with a fresh id. */
+/** An empty ingredient row with a fresh id. The editors themselves add rows without one. */
 export function createIngredientItem(): IngredientEditorItem {
   return { id: createRowId(), name: "", quantity: "", unit: "" };
 }
@@ -35,9 +57,17 @@ export function createIngredientItem(): IngredientEditorItem {
  * create and edit forms. Reads and writes `amount` when a row already uses
  * it (KitchenKin's field name), otherwise `quantity`.
  *
+ * **Forms:** Rows need no `id`. With react-hook-form, wrap it in a
+ * `Controller` — `ingredients={field.value}`,
+ * `onIngredientsChange={field.onChange}` — and map `fieldState.error` into
+ * `getRowErrors`.
+ *
  * **Accessibility:** Visible column headings are decorative; every input has
  * its own name ("Amount, ingredient 2"), remove buttons say which ingredient
- * they remove, and focus/announcements follow `RepeatableFieldList`.
+ * they remove, and focus/announcements follow `RepeatableFieldList`. Row
+ * errors are announced politely and linked to the field they describe.
+ *
+ * **`"use client"` boundary:** Required.
  */
 export function IngredientEditor({
   ingredients,
@@ -46,6 +76,8 @@ export function IngredientEditor({
   description,
   unitOptions,
   minItems = 1,
+  getKey = (item) => item.id,
+  getRowErrors,
   className,
 }: IngredientEditorProps) {
   const unitListId = React.useId();
@@ -58,8 +90,9 @@ export function IngredientEditor({
         description={description}
         items={ingredients}
         onItemsChange={onIngredientsChange}
-        createItem={createIngredientItem}
-        getKey={(item) => item.id}
+        createItem={() => ({ name: "", quantity: "", unit: "" })}
+        getKey={getKey}
+        getRowErrors={getRowErrors}
         itemNoun="ingredient"
         describeItem={(item) => item.name}
         minItems={minItems}
@@ -76,22 +109,31 @@ export function IngredientEditor({
         }
         renderItem={(item, row) => {
           const quantityKey = item.amount !== undefined ? "amount" : "quantity";
+          // Errors may use either name, whichever the row currently uses.
+          const quantityErrorKey = row.errors[quantityKey]
+            ? quantityKey
+            : row.errors.amount
+              ? "amount"
+              : "quantity";
           return (
             <div className={grid}>
               <Input
                 aria-label={`Amount, ingredient ${row.position}`}
                 inputMode="decimal"
+                {...row.errorProps(quantityErrorKey)}
                 value={item[quantityKey] ?? ""}
                 onChange={(e) => row.update({ ...item, [quantityKey]: e.target.value })}
               />
               <Input
                 aria-label={`Unit, ingredient ${row.position}`}
                 list={unitOptions ? unitListId : undefined}
+                {...row.errorProps("unit")}
                 value={item.unit ?? ""}
                 onChange={(e) => row.update({ ...item, unit: e.target.value })}
               />
               <Input
                 aria-label={`Name, ingredient ${row.position}`}
+                {...row.errorProps("name")}
                 value={item.name}
                 onChange={(e) => row.update({ ...item, name: e.target.value })}
               />
@@ -113,7 +155,8 @@ export function IngredientEditor({
 // ─── StepEditor ───────────────────────────────────────────────────────────────
 
 export interface StepEditorItem {
-  id: string;
+  /** Optional: rows without one get a stable key from the editor. */
+  id?: string;
   instruction: string;
 }
 
@@ -124,6 +167,13 @@ export interface StepEditorProps {
   legend?: string;
   description?: React.ReactNode;
   minItems?: number;
+  /** Stable key per row. Default: the row's `id`, otherwise an editor-kept key. */
+  getKey?: (item: StepEditorItem, index: number) => string | undefined;
+  /**
+   * Validation messages for a row, keyed by field (`instruction`). Shown under
+   * the row and linked to its textarea.
+   */
+  getRowErrors?: (item: StepEditorItem, index: number) => RepeatableFieldRowErrors | undefined;
   className?: string;
 }
 
@@ -139,7 +189,13 @@ export function toStepEditorItems(instructions: readonly string[]): StepEditorIt
  *
  * **Accessibility:** Each textarea is named "Step 3" (the visible number is
  * decorative); remove buttons include the start of the step text; focus and
- * announcements follow `RepeatableFieldList`.
+ * announcements follow `RepeatableFieldList`; row errors are linked to the
+ * textarea and announced politely.
+ *
+ * **Forms:** Rows need no `id` — `{ instruction }` is enough. See
+ * `IngredientEditor` for the react-hook-form `Controller` pattern.
+ *
+ * **`"use client"` boundary:** Required.
  */
 export function StepEditor({
   steps,
@@ -147,6 +203,8 @@ export function StepEditor({
   legend = "Instructions",
   description,
   minItems = 1,
+  getKey = (item) => item.id,
+  getRowErrors,
   className,
 }: StepEditorProps) {
   return (
@@ -155,8 +213,9 @@ export function StepEditor({
       description={description}
       items={steps}
       onItemsChange={onStepsChange}
-      createItem={() => ({ id: createRowId(), instruction: "" })}
-      getKey={(item) => item.id}
+      createItem={() => ({ instruction: "" })}
+      getKey={getKey}
+      getRowErrors={getRowErrors}
       itemNoun="step"
       describeItem={(item) =>
         item.instruction.length > 40
@@ -175,6 +234,7 @@ export function StepEditor({
           </span>
           <Textarea
             aria-label={`Step ${row.position}`}
+            {...row.errorProps("instruction")}
             value={item.instruction}
             onChange={(e) => row.update({ ...item, instruction: e.target.value })}
           />

@@ -109,44 +109,58 @@ Import `@sverg84/kkds-react/styles.css` in your root layout:
 import "@sverg84/kkds-react/styles.css";
 ```
 
-### Client boundary
+### Client boundary and Server Components
 
-The entire `@sverg84/kkds-react` module is marked `"use client"`. This means you can
-import any KKDS component directly from a React Server Component — Next.js will
-treat it as a client component reference and render it on the client.
+The package has two entry points:
+
+| Entry | Marked `"use client"`? | Use it from |
+|---|---|---|
+| `@sverg84/kkds-react` | Yes, the whole bundle | Client Components, or Server Components that only render KKDS with serialisable props |
+| `@sverg84/kkds-react/server` | No | Server Components that render the RSC-safe subset, call helpers, or pass functions such as `renderLink` |
+
+Importing the main entry from a Server Component gives you client references:
+you can render them with plain props, but you can't call its helpers
+(`isDietaryTag`, `cn`) or pass functions (`RecipeCard renderLink`). Use the
+server entry for that:
 
 ```tsx
-// app/recipes/page.tsx  (Server Component — no "use client" needed here)
-import { RecipeCard } from "@sverg84/kkds-react";
+// app/recipes/page.tsx  (Server Component)
+import Link from "next/link";
+import { RecipeCard, ButtonLink, isDietaryTag } from "@sverg84/kkds-react/server";
 
 export default async function RecipesPage() {
   const recipes = await fetchRecipes();
   return (
     <main>
+      <ButtonLink render={<Link href="/recipes/new" />}>New recipe</ButtonLink>
       {recipes.map((r) => (
-        <RecipeCard key={r.id} title={r.title} imageUrl={r.imageUrl} />
+        <RecipeCard
+          key={r.id}
+          id={r.id}
+          title={r.title}
+          href={`/recipes/${r.id}`}
+          renderLink={({ href, ...props }) => <Link href={href} {...props} />}
+          tags={r.tags.filter(isDietaryTag)}
+        />
       ))}
     </main>
   );
 }
 ```
 
-Interactive components work through the same boundary:
+`/server` exports the components with no client state of their own:
+AllergenBadge, AllergenList, CategoryBadge, DietaryBadge, IngredientList,
+RecipeAuthor, RecipeCard, RecipeCardSkeleton, RecipeImage, RecipeMetadata,
+RecipeSteps, Alert, Empty, Spinner, VisuallyHidden, AspectRatio, Badge, Button,
+ButtonLink, Card, Input, Skeleton, Textarea, plus `cn`, tokens, motion and the
+`@sverg84/kkds-common` types and helpers. Where one of them uses a client
+primitive (IngredientList's `checkable` Checkbox, RecipeAuthor's Avatar),
+the build imports it from the main entry, so it becomes a client island. The
+build checks this (`scripts/check-rsc-boundaries.mjs`).
 
-```tsx
-// app/recipes/page.tsx
-import { RecipeSearchBar } from "@sverg84/kkds-react";
-
-export default function Page() {
-  // RecipeSearchBar is a client component — you can import it from a Server
-  // Component; Next.js handles the boundary automatically.
-  return <RecipeSearchBar value="" onValueChange={() => {}} />;
-}
-```
-
-If you need to manage interactive state from the server-component tree, wrap
-the interactive part in your own `"use client"` component and pass data as
-props.
+Interactive components (FavoriteButton, the editors, Tabs, Dialog, Toast, …)
+are only in the main entry. Most need callbacks, so render them inside your
+own `"use client"` component and pass data down as props.
 
 ---
 
@@ -176,21 +190,20 @@ export default function RootLayout({ children }) {
 
 These are the primary exports KKDS is designed around:
 
-| Component            | Client? | Description                            |
-|----------------------|---------|----------------------------------------|
-| `RecipeCard`         | No*     | Composite recipe card with image, metadata, badges |
-| `RecipeImage`        | No*     | Aspect-ratio image wrapper             |
-| `RecipeMetadata`     | No*     | Prep time, cook time, and servings row |
-| `RecipeAuthor`       | No*     | Avatar + author name                   |
-| `CategoryBadge`      | No*     | Pill badge for a recipe category       |
-| `AllergenBadge`      | No*     | Pill badge for an allergen             |
-| `RecipeSearchBar`    | **Yes** | Search input with clear button         |
-| `RecipeCardSkeleton` | No*     | Loading skeleton matching `RecipeCard` |
-
-\* Stateless/presentational; built on Base UI primitives that carry their own
-`"use client"`. Because the single bundle is marked `"use client"`, all
-components are treated as client modules. A future version may split the bundle
-to restore per-component RSC granularity.
+| Component            | In `/server`? | Description                            |
+|----------------------|---------------|----------------------------------------|
+| `RecipeCard`         | Yes           | Composite recipe card with image, metadata, badges |
+| `RecipeImage`        | Yes           | Aspect-ratio image wrapper             |
+| `RecipeMetadata`     | Yes           | Prep time, cook time, and servings row |
+| `RecipeAuthor`       | Yes           | Avatar + author name                   |
+| `CategoryBadge`      | Yes           | Pill badge for a recipe category       |
+| `AllergenBadge`      | Yes           | Pill badge for an allergen             |
+| `IngredientList`     | Yes           | Ingredients with scaling and an optional checklist |
+| `RecipeSteps`        | Yes           | Numbered method steps                  |
+| `RecipeCardSkeleton` | Yes           | Loading skeleton matching `RecipeCard` |
+| `RecipeSearchBar`    | No            | Search input with clear button         |
+| `FavoriteButton`     | No            | Optimistic favourite toggle            |
+| `IngredientEditor` / `StepEditor` | No | Add/remove row editors for forms |
 
 ---
 

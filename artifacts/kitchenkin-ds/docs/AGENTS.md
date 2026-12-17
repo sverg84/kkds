@@ -19,7 +19,7 @@ its theme and components directly.
   tokens, re-exported from the package barrel (`@sverg84/kkds-react`), including
   `Combobox` (searchable/filterable option selection).
 - `src/components/kkds/` — KitchenKin semantic components (Layer 3) that compose
-  KKDS primitives into food-domain UI. All are RSC-compatible except `RecipeSearchBar` (declares `"use client"`).
+  KKDS primitives into food-domain UI. Stateless ones are exported from `src/server.ts` (`@sverg84/kkds-react/server`, no `"use client"`) for React Server Components; interactive ones declare `"use client"` and are only in the main entry. Anything reachable from `src/server.ts` must not use state, effects, refs, context, or Base UI `useRender` (use `#lib/render-slot` instead); `test/server-entry.test.tsx` and `scripts/check-rsc-boundaries.mjs` enforce this. For links styled as buttons use `ButtonLink`, never `Button render={<a />}`.
   Exported components:
   - `RecipeImage` — aspect-ratio-constrained recipe photograph with warm placeholder
   - `RecipeMetadata` — prep time, cook time, and servings row with icons

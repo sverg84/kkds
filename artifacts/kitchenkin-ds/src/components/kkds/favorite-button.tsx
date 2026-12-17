@@ -18,8 +18,19 @@ export interface FavoriteButtonProps {
    * promise rejects.
    */
   onPressedChange?: (pressed: boolean) => void | Promise<void>;
-  /** Overrides the accessible name. Keep it constant — state is conveyed by `aria-pressed`. */
+  /**
+   * Overrides the accessible name of the icon-only button. Keep it constant —
+   * state is conveyed by `aria-pressed`. Ignored when `showLabel` is set.
+   */
   label?: string;
+  /**
+   * Shows visible text beside the heart, e.g. on a recipe detail page. The
+   * text stays the same whether saved or not; the outline → filled heart and
+   * `aria-pressed` carry the state. Default: false (icon only).
+   */
+  showLabel?: boolean;
+  /** The visible text when `showLabel` is set. Keep it constant. Default: "Favorite". */
+  visibleLabel?: string;
   size?: "sm" | "default";
   disabled?: boolean;
   className?: string;
@@ -37,6 +48,10 @@ export interface FavoriteButtonProps {
  *   `aria-pressed` for state — the recommended pattern; changing the label
  *   *and* the state would announce contradictions.
  * - Saved state is an outline → filled heart change, not colour alone.
+ * - `showLabel` adds constant visible text ("Favorite"). The accessible name
+ *   then starts with that text ("Favorite Pasta Carbonara"), so voice-control
+ *   users can say what they see; it never flips to "Favorited", which would
+ *   contradict `aria-pressed`.
  * - Outcomes ("Saved to favorites", "Removed from favorites", "Couldn't
  *   update favorites") are announced in a polite live region, so the result
  *   of an async save is not silent.
@@ -49,6 +64,8 @@ export function FavoriteButton({
   defaultPressed = false,
   onPressedChange,
   label,
+  showLabel = false,
+  visibleLabel = "Favorite",
   size = "sm",
   disabled,
   className,
@@ -92,13 +109,13 @@ export function FavoriteButton({
     <span className="inline-flex">
       <Toggle
         data-slot="favorite-button"
-        aria-label={label ?? `Save ${recipeTitle} to favorites`}
+        aria-label={showLabel ? undefined : (label ?? `Save ${recipeTitle} to favorites`)}
         pressed={pressed}
         onPressedChange={handleChange}
         disabled={disabled}
         variant="outline"
         size={size}
-        className={cn("bg-background", className)}
+        className={cn("bg-background", showLabel && "gap-1.5 px-3", className)}
       >
         <Heart
           aria-hidden="true"
@@ -107,6 +124,13 @@ export function FavoriteButton({
             pressed && "fill-current text-primary-text",
           )}
         />
+        {showLabel && (
+          <span>
+            {/* The space sits outside the sr-only span: name computation trims
+                each element's text, which would yield "FavoriteCarbonara". */}
+            {visibleLabel} <span className="sr-only">{recipeTitle}</span>
+          </span>
+        )}
       </Toggle>
       <span className="sr-only" aria-live="polite" aria-atomic="true">
         {message}

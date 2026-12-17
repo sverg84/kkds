@@ -1,10 +1,11 @@
-import { defineConfig } from "tsup";
+import { readFileSync } from "node:fs";
+import { defineConfig, type Options } from "tsup";
 
-export default defineConfig({
-  entry: {
-    index: "src/index.ts",
-    tokens: "src/generated/tokens.tsx",
-  },
+type Plugin = NonNullable<Options["esbuildPlugins"]>[number];
+
+const PACKAGE_NAME = "@sverg84/kkds-react";
+
+const shared: Options = {
   format: ["esm", "cjs"],
   dts: true,
   // dist is wiped by the build:lib script before this runs; clean:true here
@@ -15,18 +16,69 @@ export default defineConfig({
   external: ["react", "react-dom", "react/jsx-runtime"],
   outDir: "dist",
   tsconfig: "tsconfig.json",
-  // Mark the entire bundle as a client module.  The bundle mixes stateless
-  // presentational components with stateful Radix primitives and KKDS
-  // interactive components, so the safest accurate declaration for a single
-  // entry bundle is "use client".  Next.js App Router consumers can import
-  // any export from a React Server Component — they will be rendered as client
-  // component references, which is correct behaviour.
-  banner: {
-    js: '"use client";',
-  },
   // Ensure node_modules conditions resolve to browser/module builds.
   esbuildOptions(options) {
     options.conditions = ["module"];
     options.jsx = "automatic";
   },
-});
+};
+
+/** True when a source file starts with a "use client" directive. */
+function isClientModule(path: string): boolean {
+  if (!/\.[cm]?[jt]sx?$/.test(path)) return false;
+  const head = readFileSync(path, "utf8").trimStart();
+  return /^["']use client["']/.test(head);
+}
+
+/**
+ * Keeps "use client" boundaries in the server bundle.
+ *
+ * Bundling drops per-file directives, so a client module inlined into
+ * dist/server.js would lose its boundary and break in a Server Component.
+ * This plugin turns every local import of a "use client" module into an
+ * import from the package's main entry, which is itself one "use client"
+ * module. The imported names (Checkbox, Avatar, …) are all exported there,
+ * so they arrive in the server bundle as client references.
+ */
+const clientBoundary: Plugin = {
+  name: "kkds-client-boundary",
+  setup(build) {
+    build.onResolve({ filter: /^(\.|#)/ }, async (args) => {
+      if (args.pluginData?.kkdsResolved) return undefined;
+      const result = await build.resolve(args.path, {
+        importer: args.importer,
+        resolveDir: args.resolveDir,
+        kind: args.kind,
+        pluginData: { kkdsResolved: true },
+      });
+      if (result.errors.length > 0) return undefined;
+      if (isClientModule(result.path)) {
+        return { path: PACKAGE_NAME, external: true };
+      }
+      return { path: result.path };
+    });
+  },
+};
+
+export default defineConfig([
+  {
+    ...shared,
+    entry: {
+      index: "src/index.ts",
+      tokens: "src/generated/tokens.tsx",
+    },
+    // The main entry bundles client and server components into one file, so
+    // it is marked as a client module as a whole. Server Components that need
+    // to *render* KKDS (not just reference it) use the server entry below.
+    banner: {
+      js: '"use client";',
+    },
+  },
+  {
+    ...shared,
+    // RSC-safe subset: no "use client" banner. Local client modules are
+    // imported from the main entry instead of inlined (see clientBoundary).
+    entry: { server: "src/server.ts" },
+    esbuildPlugins: [clientBoundary],
+  },
+]);

@@ -1,5 +1,5 @@
 import { ArrowRight, Mail } from 'lucide-react';
-import { Button } from '@sverg84/kkds-react';
+import { Button, ButtonLink } from '@sverg84/kkds-react';
 import { Row } from '../parts';
 
 export function ButtonDemo() {
@@ -29,6 +29,19 @@ export function ButtonDemo() {
           Continue <ArrowRight />
         </Button>
       </Row>
+      <Row label="Links (ButtonLink)">
+        <ButtonLink href="#button">Browse recipes</ButtonLink>
+        <ButtonLink href="#button" variant="outline">
+          New recipe <ArrowRight />
+        </ButtonLink>
+      </Row>
+      <p className="text-sm text-muted-foreground">
+        For navigation, use <code>ButtonLink</code>: it renders a real link (announced as a
+        link, opened with Enter) with button styling. Pass{' '}
+        <code>{'render={<NextLink href="…" />}'}</code> for client-side routing. Don&apos;t
+        use <code>{'<Button render={<a />}>'}</code>: Base UI gives it{' '}
+        <code>role="button"</code>, and Button warns in development.
+      </p>
       <Row label="States">
         <Button disabled>Disabled</Button>
         <Button loading loadingText="Saving…">

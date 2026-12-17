@@ -17,7 +17,7 @@ export function FavoriteButtonDemo() {
         whenToUse={["RecipeCard action slot", "Recipe detail header"]}
         whenNotToUse={["Generic on/off settings — use Switch"]}
         composition="Return a promise from onPressedChange to make it optimistic: it flips immediately and reverts if the promise rejects."
-        accessibility="Constant name ('Save {title} to favorites') with aria-pressed for state. Saved = filled heart (shape change, not only colour). Outcomes — saved, removed, or failed — are announced politely."
+        accessibility="Constant name ('Save {title} to favorites') with aria-pressed for state. Saved = filled heart (shape change, not only colour). showLabel adds constant visible text ('Favorite'); the name then starts with it ('Favorite {title}') and never changes to 'Favorited', so it can't contradict aria-pressed. Outcomes — saved, removed, or failed — are announced politely."
         example={`<RecipeCard
   …
   action={
@@ -27,10 +27,21 @@ export function FavoriteButtonDemo() {
       onPressedChange={(saved) => setFavorite(recipe.id, saved)}
     />
   }
-/>`}
+/>
+
+// Recipe detail header: visible text, same toggle semantics
+<FavoriteButton recipeTitle={recipe.title} showLabel />`}
       />
-      <div className="rounded-xl border bg-card p-6">
-        <Row label="States">
+      <div className="space-y-6 rounded-xl border bg-card p-6">
+        <Row label="With visible text (showLabel)">
+          <FavoriteButton
+            recipeTitle="Pasta Carbonara"
+            showLabel
+            onPressedChange={() => fakeSave(false)}
+          />
+          <FavoriteButton recipeTitle="Mango Avocado Salad" showLabel defaultPressed size="default" />
+        </Row>
+        <Row label="Icon only (default)">
           <FavoriteButton recipeTitle="Pasta Carbonara" onPressedChange={() => fakeSave(false)} />
           <FavoriteButton recipeTitle="Mango Avocado Salad" defaultPressed />
           <FavoriteButton
