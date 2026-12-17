@@ -55,6 +55,10 @@ export function RecipeAuthorDemo() {
           />
         </Row>
 
+        <Stack label="As a profile link (href)">
+          <RecipeAuthor name="Maria Santos" subtitle="View profile" href="#maria" />
+        </Stack>
+
         <Stack label="Missing name — fallback with generic avatar">
           <RecipeAuthor name={null} subtitle="Name not set" />
         </Stack>

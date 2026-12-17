@@ -2,6 +2,8 @@
 
 import {
   AllergenList,
+  IngredientList,
+  RecipeSteps,
   CategoryBadge,
   RecipeAuthor,
   RecipeImage,
@@ -9,7 +11,7 @@ import {
   Button,
   Separator,
 } from "@sverg84/kkds-react";
-import { FavoriteButton } from "../favorite-button";
+import { FavoriteButton } from "@sverg84/kkds-react";
 import * as React from "react";
 const RECIPE = {
   title: "Pasta Carbonara",
@@ -93,7 +95,7 @@ export function RecipeDetailPattern() {
             aspectRatio={4 / 3}
           />
           <div className="flex items-center gap-2">
-            <FavoriteButton />
+            <FavoriteButton recipeTitle={RECIPE.title} />
             <Button variant="outline" size="sm">
               Share
             </Button>
@@ -141,47 +143,15 @@ export function RecipeDetailPattern() {
 
           <Separator />
 
-          {/* Ingredients */}
-          <div className="space-y-2">
-            <h2 className="text-base font-semibold text-foreground">
-              Ingredients
-            </h2>
-            <div className="divide-y rounded-lg border">
-              {RECIPE.ingredients.map((ing, i) => (
-                <div key={i} className="px-4 py-2.5">
-                  <div>
-                    <p className="text-sm text-foreground">{ing}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
+          <IngredientList
+            title="Ingredients"
+            ingredients={RECIPE.ingredients.map((name) => ({ name }))}
+            checkable
+          />
 
           <Separator />
 
-          {/* Instructions */}
-          <div className="space-y-3">
-            <h2 className="text-base font-semibold text-foreground">
-              Instructions
-            </h2>
-            <ol className="space-y-4">
-              {RECIPE.instructions.map((step, i) => (
-                <React.Fragment key={i}>
-                  <li className="flex gap-4">
-                    <span className="shrink-0 flex items-center justify-center size-6 rounded-full bg-primary text-primary-foreground text-xs font-bold">
-                      {i + 1}
-                    </span>
-                    <p className="text-sm text-foreground leading-relaxed pt-0.5">
-                      {step}
-                    </p>
-                  </li>
-                  {i < RECIPE.instructions.length - 1 && (
-                    <Separator className="ml-10" />
-                  )}
-                </React.Fragment>
-              ))}
-            </ol>
-          </div>
+          <RecipeSteps title="Instructions" steps={RECIPE.instructions} />
         </div>
       </div>
     </div>
