@@ -7,6 +7,7 @@ import { ButtonDemo } from "./demos/button";
 import { CardDemo } from "./demos/card";
 import { DialogDemo } from "./demos/dialog";
 import { DropdownMenuDemo } from "./demos/dropdown-menu";
+import { ThemeToggleDemo } from "./demos/theme-toggle";
 import { EmptyDemo } from "./demos/empty";
 import { FieldDemo } from "./demos/field";
 import { InputDemo } from "./demos/input";
@@ -241,6 +242,12 @@ export const NAV_GROUPS: NavGroup[] = [
         name: "Dropdown menu",
         description: "Actions, choices, shortcuts, and submenus.",
         Page: DropdownMenuDemo,
+      },
+      {
+        id: "theme-toggle",
+        name: "Theme toggle",
+        description: "Light, Dark, or System theme, stored per browser.",
+        Page: ThemeToggleDemo,
       },
       {
         id: "tabs",

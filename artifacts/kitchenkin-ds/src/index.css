@@ -115,6 +115,8 @@
 
 /* LIGHT MODE */
 :root {
+  /* Native controls, scrollbars and form autofill follow the theme. */
+  color-scheme: light;
   --button-outline: rgba(0,0,0, .10);
   /* Outline badges carry text; keep the edge visible (≥3:1) like form controls. */
   --badge-outline: hsl(var(--input));
@@ -188,6 +190,7 @@
 }
 
 .dark {
+  color-scheme: dark;
   --button-outline: rgba(255,255,255, .10);
   --badge-outline: hsl(var(--input));
 

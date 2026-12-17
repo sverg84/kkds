@@ -43,6 +43,8 @@ Published entry points (from kkds-react `package.json`):
 
 ```jsonc
 ".":              { "types": "./dist/index.d.ts", "import": "./dist/index.js", "require": "./dist/index.cjs" },
+"./server":       { "types": "./dist/server.d.ts", "import": "./dist/server.js", "require": "./dist/server.cjs" },
+"./theme-script": { "types": "./dist/theme-script.d.ts", "import": "./dist/theme-script.js", "require": "./dist/theme-script.cjs" },
 "./tokens":       { "types": "./dist/tokens.d.ts", "import": "./dist/tokens.js", "require": "./dist/tokens.cjs" },
 "./tokens.json":  "./tokens.json",
 "./styles.css":   "./dist/styles.css",

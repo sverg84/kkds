@@ -74,12 +74,23 @@ describe("@sverg84/kkds-react/server", () => {
     expect(server).toHaveProperty("ButtonLink");
     expect(server).toHaveProperty("isDietaryTag");
     expect(server).not.toHaveProperty("FavoriteButton");
+    // Theme setup: ThemeScript renders on the server; the provider and toggle
+    // are client references to the main entry; the hook stays client-only.
+    expect(server).toHaveProperty("ThemeScript");
+    expect(server.ThemeProvider).toBe(client.ThemeProvider);
+    expect(server.ThemeToggle).toBe(client.ThemeToggle);
+    expect(server).not.toHaveProperty("useTheme");
 
     const pkg = JSON.parse(readFileSync(resolve(root, "package.json"), "utf8"));
     expect(pkg.exports["./server"]).toEqual({
       types: "./dist/server.d.ts",
       import: "./dist/server.js",
       require: "./dist/server.cjs",
+    });
+    expect(pkg.exports["./theme-script"]).toEqual({
+      types: "./dist/theme-script.d.ts",
+      import: "./dist/theme-script.js",
+      require: "./dist/theme-script.cjs",
     });
   });
 

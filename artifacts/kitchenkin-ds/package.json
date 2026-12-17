@@ -18,6 +18,11 @@
       "import": "./dist/server.js",
       "require": "./dist/server.cjs"
     },
+    "./theme-script": {
+      "types": "./dist/theme-script.d.ts",
+      "import": "./dist/theme-script.js",
+      "require": "./dist/theme-script.cjs"
+    },
     "./tokens": {
       "types": "./dist/tokens.d.ts",
       "import": "./dist/tokens.js",
@@ -65,7 +70,6 @@
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "lucide-react": "^0.545.0",
-    "next-themes": "^0.4.6",
     "tailwind-merge": "^3.3.1"
   },
   "devDependencies": {

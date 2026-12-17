@@ -46,6 +46,19 @@ consumer.
 **Tailwind v3 consumers:** keep your existing `@tailwind` directives and add
 `node_modules/@sverg84/kkds-react/dist/components` to your `content` array.
 
+### Dark mode
+
+Render `ThemeScript` in `<head>`, add `suppressHydrationWarning` to `<html>`,
+wrap the app in `ThemeProvider`, and place `ThemeToggle` where users can reach
+it (all three are importable from `@sverg84/kkds-react/server` in a root
+layout). See the package README "Dark mode" section for the full example and
+the SPA variant. If the app defines its own Tailwind `dark:` utilities, point
+the variant at the class, or they will follow the OS instead of the toggle:
+
+```css
+@custom-variant dark (&:where(.dark, .dark *));
+```
+
 ## Components and helpers
 
 Import primitives, semantic components, `cn`, and hooks from the package root
