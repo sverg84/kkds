@@ -5,11 +5,14 @@
  * Domain-specific building blocks for KitchenKin UIs. These are the primary
  * reason to install this package.
  *   AllergenBadge, AllergenList, CategoryBadge, DietaryBadge, RecipeAuthor, RecipeCard,
- *   RecipeCardSkeleton, RecipeImage, RecipeMetadata, RecipeSearchBar
+ *   RecipeCardSkeleton, RecipeImage, RecipeMetadata, RecipeSearchBar,
+ *   IngredientList, RecipeSteps, FavoriteButton, ServingsStepper, TagPicker,
+ *   LoadMore, RepeatableFieldList, IngredientEditor, StepEditor, ImageDropzone
  *
  * ─── KKDS Custom Primitives (Layer 2) ────────────────────────────────────────
  * Custom components built for KKDS, not part of upstream shadcn/ui:
- *   Empty, Field, InputGroup, Spinner
+ *   Alert, Empty, Field, InputGroup, Spinner, Toast (ToastProvider, useToast),
+ *   VisuallyHidden
  *
  * ─── Curated shadcn/ui Primitives (Layer 1) ──────────────────────────────────
  * A deliberately small subset of shadcn/ui — only components that are either
@@ -19,15 +22,15 @@
  * the API stable:
  *
  *   Included: AlertDialog, AspectRatio, Avatar, Badge, Button, Card,
- *     Combobox, Dialog, DropdownMenu, Input, Label, Popover, ScrollArea,
- *     Select, Separator, Skeleton, Switch, Tabs, Textarea, Toggle
+ *     Checkbox, Combobox, Dialog, DropdownMenu, Input, Label, Popover,
+ *     ScrollArea, Select, Separator, Skeleton, Switch, Tabs, Textarea, Toggle,
+ *     ToggleGroup
  *
  *   Excluded (too heavy, undocumented, or app-specific):
- *     Accordion, Alert, Breadcrumb, Calendar, Carousel, Chart, Checkbox,
- *     Collapsible, Command, ContextMenu, Drawer, Form, HoverCard, InputOtp,
- *     Menubar, NavigationMenu, Pagination, Progress, RadioGroup, Resizable,
- *     Sheet, Sidebar, Slider, Sonner, Table, Toast / Toaster, ToggleGroup,
- *     Tooltip
+ *     Accordion, Breadcrumb, Calendar, Carousel, Chart, Collapsible, Command,
+ *     ContextMenu, Drawer, Form, HoverCard, InputOtp, Menubar, NavigationMenu,
+ *     Pagination, Progress, RadioGroup, Resizable, Sheet, Sidebar, Slider,
+ *     Sonner, Table, Tooltip
  *
  * ─── Hooks ───────────────────────────────────────────────────────────────────
  *   useIsMobile
@@ -62,6 +65,15 @@ export * from "./components/kkds/allergen-badge";
 export * from "./components/kkds/allergen-list";
 export * from "./components/kkds/category-badge";
 export * from "./components/kkds/dietary-badge";
+export * from "./components/kkds/favorite-button";
+export * from "./components/kkds/image-dropzone";
+export * from "./components/kkds/ingredient-list";
+export * from "./components/kkds/load-more";
+export * from "./components/kkds/recipe-editors";
+export * from "./components/kkds/recipe-steps";
+export * from "./components/kkds/repeatable-field-list";
+export * from "./components/kkds/servings-stepper";
+export * from "./components/kkds/tag-picker";
 export * from "./components/kkds/recipe-author";
 export * from "./components/kkds/recipe-card";
 export * from "./components/kkds/recipe-card-skeleton";
@@ -70,10 +82,13 @@ export * from "./components/kkds/recipe-metadata";
 export * from "./components/kkds/recipe-search-bar";
 
 // ── Layer 2: KKDS custom primitives ──────────────────────────────────────────
+export * from "./components/ui/alert";
 export * from "./components/ui/empty";
 export * from "./components/ui/field";
 export * from "./components/ui/input-group";
 export * from "./components/ui/spinner";
+export * from "./components/ui/toast";
+export * from "./components/ui/visually-hidden";
 
 // ── Layer 1: Curated shadcn/ui primitives ────────────────────────────────────
 export * from "./components/ui/alert-dialog";
@@ -82,6 +97,7 @@ export * from "./components/ui/avatar";
 export * from "./components/ui/badge";
 export * from "./components/ui/button";
 export * from "./components/ui/card";
+export * from "./components/ui/checkbox";
 export * from "./components/ui/combobox";
 export * from "./components/ui/dialog";
 export * from "./components/ui/dropdown-menu";
@@ -96,6 +112,7 @@ export * from "./components/ui/switch";
 export * from "./components/ui/tabs";
 export * from "./components/ui/textarea";
 export * from "./components/ui/toggle";
+export * from "./components/ui/toggle-group";
 
 // ── Hooks ─────────────────────────────────────────────────────────────────────
 export * from "./hooks/use-mobile";
@@ -124,6 +141,9 @@ export {
   categoryLabel,
   ingredientQuantity,
   normalizeRecipeSteps,
+  parseQuantity,
+  formatQuantity,
+  scaleQuantity,
 } from "@sverg84/kkds-common";
 export type {
   AllergenTag,
@@ -152,5 +172,11 @@ export type {
   CategoryBadgeContract,
   DietaryBadgeContract,
   EmptyContract,
+  IngredientListContract,
+  RecipeStepsContract,
+  FavoriteButtonContract,
+  ServingsStepperContract,
+  TagPickerContract,
+  LoadMoreContract,
   SpinnerContract,
 } from "@sverg84/kkds-common";

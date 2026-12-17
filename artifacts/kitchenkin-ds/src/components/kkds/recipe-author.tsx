@@ -1,8 +1,16 @@
+import type { ReactNode } from 'react';
 import { User } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
 import { cn } from '../../lib/utils';
 
 export type RecipeAuthorSize = 'default' | 'sm';
+
+export interface RecipeAuthorLinkRenderProps {
+  href: string;
+  className: string;
+  children: ReactNode;
+  'data-slot': 'recipe-author-link';
+}
 
 export interface RecipeAuthorProps {
   /**
@@ -18,6 +26,10 @@ export interface RecipeAuthorProps {
   subtitle?: string | null;
   /** Visual size. `sm` is used inline (e.g. inside a card); `default` is used on profile headers. */
   size?: RecipeAuthorSize;
+  /** Profile URL. Makes the whole row a single link named by the author's name. */
+  href?: string;
+  /** Framework link override (e.g. Next.js `Link`), same pattern as RecipeCard. */
+  renderLink?: (props: RecipeAuthorLinkRenderProps) => ReactNode;
   className?: string;
 }
 
@@ -53,7 +65,8 @@ export function getInitials(name: string | null | undefined): string {
  * - `sm` — 32px avatar, `text-sm` name. Used inline on recipe cards or lists.
  *
  * **Accessibility:** Avatar images use `alt=""` because the author `name` is
- * rendered as adjacent visible text (avoids duplicate announcements).
+ * rendered as adjacent visible text (avoids duplicate announcements). With
+ * `href`, the row is one link whose name is the author's name (plus subtitle).
  *
  * **RSC compatible:** Yes. The `Avatar` primitive owns its own `"use client"`
  * boundary.
@@ -64,15 +77,18 @@ export function RecipeAuthor({
   avatarUrl,
   subtitle,
   size = 'default',
+  href,
+  renderLink,
   className,
 }: RecipeAuthorProps) {
   const isSm = size === 'sm';
   const displayName = name?.trim() || fallbackName;
   const initials = getInitials(name);
 
-  return (
-    <div className={cn('flex items-center gap-3', className)}>
-      <Avatar className={cn(isSm ? 'size-8' : 'size-10')}>
+  const content = (
+    <>
+      {/* Decorative: the name is visible text, so initials would be read twice. */}
+      <Avatar aria-hidden="true" className={cn(isSm ? 'size-8' : 'size-10')}>
         {avatarUrl && <AvatarImage src={avatarUrl} alt="" />}
         <AvatarFallback className={cn(isSm ? 'text-xs' : 'text-sm')}>
           {initials || <User aria-hidden="true" className="size-1/2" />}
@@ -92,6 +108,30 @@ export function RecipeAuthor({
           <p className="truncate text-xs text-muted-foreground">{subtitle}</p>
         )}
       </div>
-    </div>
+    </>
+  );
+
+  const rowClassName = cn('flex items-center gap-3', className);
+
+  if (!href) {
+    return <div className={rowClassName}>{content}</div>;
+  }
+
+  const linkClassName = cn(
+    rowClassName,
+    'w-fit rounded-md outline-none hover:[&_p:first-child]:underline focus-visible:ring-3 focus-visible:ring-ring/50',
+  );
+
+  return renderLink ? (
+    renderLink({
+      href,
+      className: linkClassName,
+      children: content,
+      'data-slot': 'recipe-author-link',
+    })
+  ) : (
+    <a data-slot="recipe-author-link" href={href} className={linkClassName}>
+      {content}
+    </a>
   );
 }

@@ -1,6 +1,6 @@
 import { RecipeCard } from "@sverg84/kkds-react";
 import { DocBlock, Stack } from "../../parts";
-import { FavoriteButton } from "./favorite-button";
+import { FavoriteButton } from "@sverg84/kkds-react";
 
 const SAMPLE_RECIPES = [
   {
@@ -13,7 +13,7 @@ const SAMPLE_RECIPES = [
     allergens: ["Dairy", "Eggs", "Wheat"],
     prepTime: "10 min",
     cookTime: "20 min",
-    action: <FavoriteButton />,
+    action: <FavoriteButton recipeTitle="Pasta Carbonara" />,
   },
   {
     id: "recipe-mango-avocado-salad",
@@ -25,7 +25,7 @@ const SAMPLE_RECIPES = [
     tags: ["VEGAN", "GLUTEN_FREE", "Salad"],
     prepTime: "15 min",
     cookTime: null,
-    action: <FavoriteButton />,
+    action: <FavoriteButton recipeTitle="Mango Avocado Salad" />,
   },
   {
     title: "Chocolate Lava Cake",
@@ -35,7 +35,7 @@ const SAMPLE_RECIPES = [
     tags: ["Dessert", "French"],
     prepTime: "15 min",
     cookTime: "12 min",
-    action: <FavoriteButton />,
+    action: <FavoriteButton recipeTitle="Chocolate Lava Cake" />,
   },
 ];
 

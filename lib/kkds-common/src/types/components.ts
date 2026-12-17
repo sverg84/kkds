@@ -18,7 +18,7 @@
  */
 
 import type { AllergenTag, DietaryTag } from "./allergens";
-import type { RecipeCategory } from "./recipe";
+import type { RecipeCategory, RecipeIngredient, RecipeStepInput } from "./recipe";
 
 // ─── Layer 3: KitchenKin Semantic Components ──────────────────────────────────
 
@@ -140,4 +140,54 @@ export interface SpinnerContract {
   size?: "sm" | "default" | "lg";
   /** Accessible label for screen readers. */
   label?: string;
+}
+
+// ─── Recipe detail and editing composites ─────────────────────────────────────
+
+/** IngredientList — measured ingredients, optionally scaled and checkable. */
+export interface IngredientListContract {
+  ingredients: RecipeIngredient[];
+  /** Multiplier applied to parseable quantities, e.g. 1.5 for 6 of 4 servings. */
+  scale?: number;
+  /** Lets cooks tick ingredients off. */
+  checkable?: boolean;
+  title?: string;
+}
+
+/** RecipeSteps — ordered instructions with optional tips. */
+export interface RecipeStepsContract {
+  steps: RecipeStepInput[];
+  title?: string;
+}
+
+/** FavoriteButton — save/unsave toggle for a recipe. */
+export interface FavoriteButtonContract {
+  recipeTitle: string;
+  pressed?: boolean;
+  onPressedChange?: (pressed: boolean) => void | Promise<void>;
+}
+
+/** ServingsStepper — numeric servings control. */
+export interface ServingsStepperContract {
+  value?: number;
+  onValueChange?: (value: number) => void;
+  min?: number;
+  max?: number;
+  label?: string;
+}
+
+/** TagPicker — multi-select of tags as toggle chips. */
+export interface TagPickerContract {
+  legend: string;
+  options: { value: string; label: string }[];
+  value?: string[];
+  onValueChange?: (value: string[]) => void;
+}
+
+/** LoadMore — paged list continuation with announced results. */
+export interface LoadMoreContract {
+  hasMore: boolean;
+  loading?: boolean;
+  onLoadMore: () => void;
+  statusMessage?: string;
 }

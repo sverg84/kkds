@@ -21,6 +21,17 @@ import { SwitchDemo } from "./demos/switch";
 import { TabsDemo } from "./demos/tabs";
 import { TextareaDemo } from "./demos/textarea";
 import { ToggleDemo } from "./demos/toggle";
+import { ToggleGroupDemo } from "./demos/toggle-group";
+import { CheckboxDemo } from "./demos/checkbox";
+import { AlertDemo } from "./demos/alert";
+import { ToastDemo } from "./demos/toast";
+import { IngredientListDemo } from "./demos/kkds/ingredient-list";
+import { RecipeStepsDemo } from "./demos/kkds/recipe-steps";
+import { FavoriteButtonDemo } from "./demos/kkds/favorite-button";
+import { TagPickerDemo } from "./demos/kkds/tag-picker";
+import { RecipeEditorsDemo } from "./demos/kkds/recipe-editors";
+import { ImageDropzoneDemo } from "./demos/kkds/image-dropzone";
+import { LoadMoreDemo } from "./demos/kkds/load-more";
 import { AllergenBadgeDemo } from "./demos/kkds/allergen-badge";
 import { DietaryBadgeDemo } from "./demos/kkds/dietary-badge";
 import { CategoryBadgeDemo } from "./demos/kkds/category-badge";
@@ -180,6 +191,18 @@ export const NAV_GROUPS: NavGroup[] = [
         Page: ToggleDemo,
       },
       {
+        id: "toggle-group",
+        name: "Toggle group",
+        description: "Related toggles with one tab stop and arrow-key movement.",
+        Page: ToggleGroupDemo,
+      },
+      {
+        id: "checkbox",
+        name: "Checkbox",
+        description: "Binary choices for forms and checklists.",
+        Page: CheckboxDemo,
+      },
+      {
         id: "field",
         name: "Field",
         description: "Labels, descriptions, errors, and grouped fields.",
@@ -277,6 +300,18 @@ export const NAV_GROUPS: NavGroup[] = [
         description: "Indeterminate loading indicators.",
         Page: SpinnerDemo,
       },
+      {
+        id: "alert",
+        name: "Alert",
+        description: "Inline notices, banners, and form-level errors.",
+        Page: AlertDemo,
+      },
+      {
+        id: "toast",
+        name: "Toast",
+        description: "Brief, non-blocking notifications with pause-on-hover.",
+        Page: ToastDemo,
+      },
     ],
   },
   {
@@ -355,6 +390,48 @@ export const NAV_GROUPS: NavGroup[] = [
         description:
           "Controlled search input with Search icon prefix and inline clear button.",
         Page: RecipeSearchBarDemo,
+      },
+      {
+        id: "kkds-ingredient-list",
+        name: "Ingredient list",
+        description: "Ingredients with servings scaling and a checkable cooking mode.",
+        Page: IngredientListDemo,
+      },
+      {
+        id: "kkds-recipe-steps",
+        name: "Recipe steps",
+        description: "Numbered instructions with optional tips.",
+        Page: RecipeStepsDemo,
+      },
+      {
+        id: "kkds-favorite-button",
+        name: "Favorite button",
+        description: "Optimistic save-to-favorites toggle with announcements.",
+        Page: FavoriteButtonDemo,
+      },
+      {
+        id: "kkds-load-more",
+        name: "Load more",
+        description: "Paged list continuation with infinite-scroll option.",
+        Page: LoadMoreDemo,
+      },
+      {
+        id: "kkds-tag-picker",
+        name: "Tag picker",
+        description: "Multi-select tag chips for recipe forms.",
+        Page: TagPickerDemo,
+      },
+      {
+        id: "kkds-recipe-editors",
+        name: "Ingredient & step editors",
+        description: "Add/remove row editors with managed focus.",
+        Page: RecipeEditorsDemo,
+      },
+      {
+        id: "kkds-image-dropzone",
+        name: "Image dropzone",
+        description: "Keyboard-accessible photo picker with drop, preview, and remove.",
+        Page: ImageDropzoneDemo,
       },
     ],
   },

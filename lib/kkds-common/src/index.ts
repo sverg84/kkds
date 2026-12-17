@@ -20,13 +20,16 @@
  *     isDietaryTag, normalizeTagKey
  *   RecipeCategory, RECIPE_CATEGORIES, categoryLabel
  *   RecipeSummary, RecipeDetail, RecipeAuthor, RecipeIngredient, RecipeStep,
- *     RecipeStepInput, ingredientQuantity, normalizeRecipeSteps
+ *     RecipeStepInput, ingredientQuantity, normalizeRecipeSteps,
+ *     parseQuantity, formatQuantity, scaleQuantity
  *
  * ─── Component contracts ─────────────────────────────────────────────────────
  *   RecipeCardContract, RecipeImageContract, RecipeMetadataContract,
  *   RecipeAuthorContract, RecipeSearchBarContract,
  *   AllergenBadgeContract, AllergenListContract, CategoryBadgeContract,
- *   DietaryBadgeContract,
+ *   DietaryBadgeContract, IngredientListContract, RecipeStepsContract,
+ *   FavoriteButtonContract, ServingsStepperContract, TagPickerContract,
+ *   LoadMoreContract,
  *   EmptyContract, SpinnerContract
  */
 
@@ -59,6 +62,9 @@ export {
   categoryLabel,
   ingredientQuantity,
   normalizeRecipeSteps,
+  parseQuantity,
+  formatQuantity,
+  scaleQuantity,
   type RecipeCategory,
   type RecipeSummary,
   type RecipeDetail,
@@ -80,5 +86,11 @@ export type {
   CategoryBadgeContract,
   DietaryBadgeContract,
   EmptyContract,
+  IngredientListContract,
+  RecipeStepsContract,
+  FavoriteButtonContract,
+  ServingsStepperContract,
+  TagPickerContract,
+  LoadMoreContract,
   SpinnerContract,
 } from "./types/components";
