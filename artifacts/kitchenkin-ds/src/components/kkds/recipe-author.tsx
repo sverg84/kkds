@@ -1,11 +1,17 @@
+import { User } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
 import { cn } from '../../lib/utils';
 
 export type RecipeAuthorSize = 'default' | 'sm';
 
 export interface RecipeAuthorProps {
-  /** Display name of the author. Used for the initials fallback. */
-  name: string;
+  /**
+   * Display name of the author. Used for the initials fallback. `null` or empty
+   * (users who never set a name) renders `fallbackName` with a generic avatar.
+   */
+  name: string | null | undefined;
+  /** Shown when `name` is missing. Default: "Unknown cook". */
+  fallbackName?: string;
   /** URL of the author's profile image. Falls back to initials when omitted. */
   avatarUrl?: string | null;
   /** Secondary line below the name — email, username, or role. */
@@ -15,9 +21,13 @@ export interface RecipeAuthorProps {
   className?: string;
 }
 
-function getInitials(name: string): string {
-  return name
-    .split(' ')
+/**
+ * Up to two initials from a display name: "Ada Lovelace" → "AL",
+ * "cher" → "C". Returns `""` for a missing or blank name.
+ */
+export function getInitials(name: string | null | undefined): string {
+  return (name ?? '')
+    .split(/\s+/)
     .filter(Boolean)
     .map((n) => n[0])
     .join('')
@@ -46,23 +56,26 @@ function getInitials(name: string): string {
  * rendered as adjacent visible text (avoids duplicate announcements).
  *
  * **RSC compatible:** Yes. The `Avatar` primitive owns its own `"use client"`
- * boundary (Radix UI).
+ * boundary.
  */
 export function RecipeAuthor({
   name,
+  fallbackName = 'Unknown cook',
   avatarUrl,
   subtitle,
   size = 'default',
   className,
 }: RecipeAuthorProps) {
   const isSm = size === 'sm';
+  const displayName = name?.trim() || fallbackName;
+  const initials = getInitials(name);
 
   return (
     <div className={cn('flex items-center gap-3', className)}>
       <Avatar className={cn(isSm ? 'size-8' : 'size-10')}>
         {avatarUrl && <AvatarImage src={avatarUrl} alt="" />}
         <AvatarFallback className={cn(isSm ? 'text-xs' : 'text-sm')}>
-          {getInitials(name)}
+          {initials || <User aria-hidden="true" className="size-1/2" />}
         </AvatarFallback>
       </Avatar>
 
@@ -73,7 +86,7 @@ export function RecipeAuthor({
             isSm ? 'text-sm' : 'text-base',
           )}
         >
-          {name}
+          {displayName}
         </p>
         {subtitle && (
           <p className="truncate text-xs text-muted-foreground">{subtitle}</p>

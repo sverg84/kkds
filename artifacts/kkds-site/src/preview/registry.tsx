@@ -22,6 +22,7 @@ import { TabsDemo } from "./demos/tabs";
 import { TextareaDemo } from "./demos/textarea";
 import { ToggleDemo } from "./demos/toggle";
 import { AllergenBadgeDemo } from "./demos/kkds/allergen-badge";
+import { DietaryBadgeDemo } from "./demos/kkds/dietary-badge";
 import { CategoryBadgeDemo } from "./demos/kkds/category-badge";
 import { RecipeAuthorDemo } from "./demos/kkds/recipe-author";
 import { RecipeCardDemo } from "./demos/kkds/recipe-card";
@@ -303,22 +304,29 @@ export const NAV_GROUPS: NavGroup[] = [
         id: "kkds-recipe-metadata",
         name: "Recipe metadata",
         description:
-          "Compact prep time, cook time, and servings row with Clock and Users icons.",
+          "Description list of prep time, cook time, and servings with distinct icons.",
         Page: RecipeMetadataDemo,
       },
       {
         id: "kkds-category-badge",
         name: "Category badge",
         description:
-          "Warm secondary badge for recipe categories, cuisines, and dietary styles.",
+          "Warm secondary badge for recipe categories, cuisines, and meal types.",
         Page: CategoryBadgeDemo,
       },
       {
         id: "kkds-allergen-badge",
         name: "Allergen badge",
         description:
-          "Muted outline badge for dietary constraints and allergen warnings.",
+          "Warning-icon badge and AllergenList for allergens a recipe contains.",
         Page: AllergenBadgeDemo,
+      },
+      {
+        id: "kkds-dietary-badge",
+        name: "Dietary badge",
+        description:
+          "Leaf-icon badge for diets and free-from labels (Vegan, Gluten free).",
+        Page: DietaryBadgeDemo,
       },
       {
         id: "kkds-recipe-author",

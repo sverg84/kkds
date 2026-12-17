@@ -12,7 +12,7 @@ This package has **zero framework dependencies** — no React, no React Native, 
 |---|---|
 | `tokens` | Color (hex), typography, spacing, radius, and motion tokens — one source of truth for every platform |
 | `motion` | Semantic motion intents (`overlay.enter`, `feedback.fast`, etc.) composed from token primitives |
-| Domain types | `RecipeSummary`, `RecipeDetail`, `AllergenTag`, `RecipeCategory`, etc. |
+| Domain types | `RecipeSummary`, `RecipeDetail`, `AllergenTag` (contains), `DietaryTag` (suitable for / free from), `RecipeCategory`, etc. |
 | Component contracts | Platform-neutral prop interfaces that web and mobile implementations extend |
 
 ## What does NOT live here

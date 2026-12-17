@@ -1,7 +1,7 @@
 "use client";
 
 import {
-  AllergenBadge,
+  AllergenList,
   CategoryBadge,
   RecipeAuthor,
   RecipeImage,
@@ -75,7 +75,7 @@ export function RecipeDetailPattern() {
             CategoryBadge
           </code>
           <code className="rounded bg-muted px-2 py-0.5 text-xs">
-            AllergenBadge
+            AllergenList
           </code>
           <code className="rounded bg-muted px-2 py-0.5 text-xs">
             Separator
@@ -137,16 +137,7 @@ export function RecipeDetailPattern() {
           </p>
 
           {/* Allergen row */}
-          <div className="space-y-1.5">
-            <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
-              Contains
-            </p>
-            <div className="flex flex-wrap gap-1.5">
-              {RECIPE.allergens.map((a) => (
-                <AllergenBadge key={a} label={a} />
-              ))}
-            </div>
-          </div>
+          <AllergenList allergens={RECIPE.allergens} headingLevel={2} />
 
           <Separator />
 

@@ -15,14 +15,18 @@
  *   Motion    — typeof motion
  *
  * ─── Domain types ────────────────────────────────────────────────────────────
- *   AllergenTag, AllergenTagMeta, ALLERGEN_META, allergenLabel
+ *   AllergenTag, AllergenTagMeta, ALLERGEN_META, allergenLabel, allergenMeta
+ *   DietaryTag, DietaryTagMeta, DIETARY_META, dietaryLabel, dietaryMeta,
+ *     isDietaryTag, normalizeTagKey
  *   RecipeCategory, RECIPE_CATEGORIES, categoryLabel
- *   RecipeSummary, RecipeDetail, RecipeAuthor, RecipeIngredient, RecipeStep
+ *   RecipeSummary, RecipeDetail, RecipeAuthor, RecipeIngredient, RecipeStep,
+ *     RecipeStepInput, ingredientQuantity, normalizeRecipeSteps
  *
  * ─── Component contracts ─────────────────────────────────────────────────────
  *   RecipeCardContract, RecipeImageContract, RecipeMetadataContract,
  *   RecipeAuthorContract, RecipeSearchBarContract,
- *   AllergenBadgeContract, CategoryBadgeContract,
+ *   AllergenBadgeContract, AllergenListContract, CategoryBadgeContract,
+ *   DietaryBadgeContract,
  *   EmptyContract, SpinnerContract
  */
 
@@ -37,20 +41,31 @@ export { motion, type Motion, type MotionSpec } from "./motion";
 export {
   ALLERGEN_META,
   allergenLabel,
+  allergenMeta,
+  DIETARY_META,
+  dietaryLabel,
+  dietaryMeta,
+  isDietaryTag,
+  normalizeTagKey,
   type AllergenTag,
   type AllergenTagMeta,
+  type DietaryTag,
+  type DietaryTagMeta,
 } from "./types/allergens";
 
 // ── Recipe domain ──────────────────────────────────────────────────────────────
 export {
   RECIPE_CATEGORIES,
   categoryLabel,
+  ingredientQuantity,
+  normalizeRecipeSteps,
   type RecipeCategory,
   type RecipeSummary,
   type RecipeDetail,
   type RecipeAuthor,
   type RecipeIngredient,
   type RecipeStep,
+  type RecipeStepInput,
 } from "./types/recipe";
 
 // ── Component contracts ────────────────────────────────────────────────────────
@@ -61,7 +76,9 @@ export type {
   RecipeAuthorContract,
   RecipeSearchBarContract,
   AllergenBadgeContract,
+  AllergenListContract,
   CategoryBadgeContract,
+  DietaryBadgeContract,
   EmptyContract,
   SpinnerContract,
 } from "./types/components";

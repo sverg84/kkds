@@ -17,7 +17,7 @@
  * RecipeCardContract and adds href, className, etc.).
  */
 
-import type { AllergenTag } from "./allergens";
+import type { AllergenTag, DietaryTag } from "./allergens";
 import type { RecipeCategory } from "./recipe";
 
 // ─── Layer 3: KitchenKin Semantic Components ──────────────────────────────────
@@ -42,7 +42,9 @@ export interface RecipeCardContract {
   title: string;
   description?: string | null;
   imageUrl?: string | null;
-  tags?: (RecipeCategory | AllergenTag)[];
+  tags?: (RecipeCategory | DietaryTag)[];
+  /** Allergens the recipe contains. */
+  allergens?: AllergenTag[];
   prepTime?: string | null;
   cookTime?: string | null;
 }
@@ -72,7 +74,8 @@ export interface RecipeMetadataContract {
 
 /** RecipeAuthor — avatar and display name identity row. */
 export interface RecipeAuthorContract {
-  name: string;
+  /** Display name. `null`/empty renders the fallback name ("Unknown cook"). */
+  name: string | null;
   avatarUrl?: string | null;
   /** Short subtitle, e.g. "Home baker · 42 recipes". */
   subtitle?: string | null;
@@ -90,8 +93,21 @@ export interface RecipeSearchBarContract {
 
 /** AllergenBadge — dietary constraint and allergen warning label. */
 export interface AllergenBadgeContract {
-  /** Raw allergen tag identifier, e.g. `"GLUTEN_FREE"`. */
-  label: string;
+  /** Allergen identifier the recipe contains, e.g. `"DAIRY"` or `"TreeNuts"`. */
+  tag: string;
+}
+
+/** DietaryBadge — what a recipe is suitable for or free from. */
+export interface DietaryBadgeContract {
+  /** Dietary identifier, e.g. `"VEGAN"` or `"GLUTEN_FREE"`. */
+  tag: string;
+}
+
+/** AllergenList — grouped "Contains" allergen summary. */
+export interface AllergenListContract {
+  allergens: string[];
+  /** Group heading. Default: "Contains". */
+  title?: string;
 }
 
 /** CategoryBadge — recipe category / cuisine label. */

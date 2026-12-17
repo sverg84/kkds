@@ -3,7 +3,9 @@ import { cn } from "../../lib/utils";
 import { RecipeImage, type RecipeImageProps } from "./recipe-image";
 import { RecipeMetadata } from "./recipe-metadata";
 import { CategoryBadge } from "./category-badge";
-import { AllergenBadge } from "./allergen-badge";
+import { DietaryBadge } from "./dietary-badge";
+import { AllergenList } from "./allergen-list";
+import { isDietaryTag } from "@sverg84/kkds-common";
 
 export type RecipeCardHeadingLevel = 2 | 3 | 4 | 5 | 6;
 
@@ -24,11 +26,14 @@ export interface RecipeCardProps {
   description?: string | null;
   /** URL of the food photograph. Falls back to a branded placeholder. */
   imageUrl?: string | null;
-  /** Category/tag labels, e.g. `["Italian", "Weeknight"]`. Each rendered as a CategoryBadge. */
+  /**
+   * Category and dietary labels, e.g. `["Italian", "Weeknight", "VEGAN"]`.
+   * Known dietary tags render as DietaryBadge; everything else as CategoryBadge.
+   */
   tags?: string[];
   /**
    * Allergens the recipe contains, e.g. `["Dairy", "TREE_NUTS"]`. Rendered as
-   * AllergenBadges in a list named "Contains".
+   * AllergenBadges via `AllergenList` (inline, named "Contains").
    */
   allergens?: string[];
   /**
@@ -172,21 +177,21 @@ export function RecipeCard({
             <ul className="mt-2 flex flex-wrap gap-1.5" aria-label="Tags">
               {tags.map((tag) => (
                 <li key={tag}>
-                  <CategoryBadge label={tag} />
+                  {isDietaryTag(tag) ? (
+                    <DietaryBadge tag={tag} />
+                  ) : (
+                    <CategoryBadge label={tag} />
+                  )}
                 </li>
               ))}
             </ul>
           )}
 
-          {allergens.length > 0 && (
-            <ul className="mt-2 flex flex-wrap gap-1.5" aria-label="Contains">
-              {allergens.map((allergen) => (
-                <li key={allergen}>
-                  <AllergenBadge label={allergen} />
-                </li>
-              ))}
-            </ul>
-          )}
+          <AllergenList
+            allergens={allergens}
+            variant="inline"
+            className="mt-2"
+          />
         </CardHeader>
 
         {description && (
