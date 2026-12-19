@@ -89,10 +89,15 @@ function ComboboxInput({
       />
       <InputGroupAddon align="inline-end">
         {showTrigger && (
+          // Out of the Tab order, as Base UI intends when the input sits
+          // outside the popup (Button would otherwise reset it to 0): the
+          // input already opens the list with the Arrow keys, and while the
+          // popup is open Base UI hides this addon from assistive tech.
           <InputGroupButton
             size="icon-xs"
             variant="ghost"
             render={<ComboboxTrigger />}
+            tabIndex={-1}
             data-slot="input-group-button"
             className="group-has-data-[slot=combobox-clear]/input-group:hidden data-pressed:bg-transparent"
             disabled={disabled}
@@ -223,6 +228,11 @@ function ComboboxEmpty({ className, ...props }: ComboboxPrimitive.Empty.Props) {
   );
 }
 
+/**
+ * A visual divider between groups. Hidden from assistive tech: a listbox may
+ * only contain options and groups, so `role="separator"` there is invalid
+ * ARIA.
+ */
 function ComboboxSeparator({
   className,
   ...props
@@ -230,6 +240,7 @@ function ComboboxSeparator({
   return (
     <ComboboxPrimitive.Separator
       data-slot="combobox-separator"
+      aria-hidden="true"
       className={cn("-mx-1 my-1 h-px bg-border", className)}
       {...props}
     />

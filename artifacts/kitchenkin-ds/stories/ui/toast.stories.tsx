@@ -2,7 +2,6 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, userEvent, waitFor, within } from "storybook/test";
 
 import { Button, useToast } from "../../src";
-import { knownA11yIssue } from "../known-a11y-issues";
 
 interface ToastTriggerProps {
   /** Text of the trigger button. */
@@ -149,7 +148,6 @@ export const WithAction: Story = {
 };
 
 export const ErrorToast: Story = {
-  parameters: knownA11yIssue("toast-high-priority-hidden-focusable"),
   args: {
     trigger: "Upload photo",
     title: "Upload failed",
