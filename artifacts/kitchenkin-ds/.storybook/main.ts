@@ -35,6 +35,9 @@ const config: StorybookConfig = {
   async viteFinal(config) {
     const { mergeConfig } = await import("vite");
     return mergeConfig(config, {
+      // tsconfig uses jsx: "preserve" for the library build; Storybook needs
+      // the automatic runtime (as vitest.config.ts does for the tests).
+      esbuild: { jsx: "automatic" },
       plugins: [tailwindcss()],
       resolve: {
         alias: {

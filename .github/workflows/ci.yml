@@ -38,4 +38,18 @@ jobs:
       # Accessibility (axe), keyboard/focus behaviour, and WCAG token contrast.
       - run: pnpm --filter @sverg84/kkds-react run test
 
+      # Storybook: every story runs in headless Chromium, in light and dark,
+      # with axe (color contrast included) and its play function.
+      - name: Cache Playwright browsers
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
+
+      - run: pnpm --filter @sverg84/kkds-react exec playwright install --with-deps chromium
+
+      - run: pnpm --filter @sverg84/kkds-react run test:stories
+
+      - run: pnpm --filter @sverg84/kkds-react run build-storybook
+
       - run: pnpm --filter @workspace/kkds-site run build
