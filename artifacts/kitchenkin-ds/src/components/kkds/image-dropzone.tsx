@@ -29,13 +29,35 @@ export interface ImageDropzoneProps {
   className?: string;
 }
 
+/** Image types by extension, for files the browser reports with no MIME type. */
+const IMAGE_TYPES_BY_EXTENSION: Record<string, string> = {
+  avif: "image/avif",
+  gif: "image/gif",
+  jpeg: "image/jpeg",
+  jpg: "image/jpeg",
+  png: "image/png",
+  svg: "image/svg+xml",
+  webp: "image/webp",
+};
+
+/**
+ * The file's MIME type. Some browser and OS combinations report an empty
+ * `type` (seen for SVG on Linux Chromium), so fall back to the extension.
+ */
+function fileType(file: File): string {
+  if (file.type) return file.type;
+  const extension = file.name.toLowerCase().split(".").pop() ?? "";
+  return IMAGE_TYPES_BY_EXTENSION[extension] ?? "";
+}
+
 function matchesAccept(file: File, accept: string): boolean {
+  const type = fileType(file);
   return accept.split(",").some((rule) => {
     const pattern = rule.trim();
     if (!pattern) return false;
     if (pattern.startsWith(".")) return file.name.toLowerCase().endsWith(pattern.toLowerCase());
-    if (pattern.endsWith("/*")) return file.type.startsWith(pattern.slice(0, -1));
-    return file.type === pattern;
+    if (pattern.endsWith("/*")) return type.startsWith(pattern.slice(0, -1));
+    return type === pattern;
   });
 }
 

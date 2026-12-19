@@ -16,8 +16,10 @@ const PNG_BASE64 =
   "iVBORw0KGgoAAAANSUhEUgAAAAQAAAAECAIAAAAmkwkpAAAAEElEQVR4nGO4WWUHRwzEcQCVohkRMtc/EgAAAABJRU5ErkJggg==";
 
 /**
- * A PNG, not an SVG: on Linux Chromium (CI) an `image/svg+xml` File loses its
- * type once it is put on a file input, so `accept="image/*"` rejects it.
+ * A PNG keeps a real MIME type everywhere. On Linux Chromium (CI) an SVG File
+ * arrives with an empty type; the dropzone falls back to the extension for
+ * that (covered in test/recipe-interactive.test.tsx), but this story tests the
+ * common path.
  */
 function fixtureFile(name = "carbonara.png"): File {
   const bytes = Uint8Array.from(atob(PNG_BASE64), (c) => c.charCodeAt(0));

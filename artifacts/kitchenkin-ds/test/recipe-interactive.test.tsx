@@ -200,6 +200,32 @@ describe("ImageDropzone", () => {
     expect(container.querySelector("img")).toBeNull();
     await expectNoAxeViolations(container);
   });
+
+  it("falls back to the extension when the browser reports no type", async () => {
+    const user = userEvent.setup({ applyAccept: false });
+    const { container } = render(<Harness />);
+    const input = screen.getByLabelText("Recipe photo");
+
+    // Linux Chromium can report SVGs with an empty `type`.
+    await user.upload(input, new File(["<svg/>"], "Pasta.SVG", { type: "" }));
+    expect(input).not.toHaveAttribute("aria-invalid");
+    expect(liveText(container)).toContain("Pasta.SVG selected.");
+
+    // An unknown extension with no type is still rejected.
+    await user.upload(input, new File(["x"], "notes", { type: "" }));
+    expect(input).toHaveAttribute("aria-invalid", "true");
+    expect(input).toHaveAccessibleDescription(/notes isn't a supported image type/);
+  });
+
+  it("matches exact MIME accept rules through the fallback", async () => {
+    const user = userEvent.setup({ applyAccept: false });
+    const onValueChange = vi.fn();
+    render(<ImageDropzone onValueChange={onValueChange} accept="image/svg+xml" />);
+    const input = screen.getByLabelText("Recipe photo");
+
+    await user.upload(input, new File(["<svg/>"], "logo.svg", { type: "" }));
+    expect(onValueChange).toHaveBeenCalledWith(expect.any(File));
+  });
 });
 
 describe("LoadMore", () => {
