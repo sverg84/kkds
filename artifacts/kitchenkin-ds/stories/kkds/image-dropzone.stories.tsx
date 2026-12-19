@@ -6,7 +6,9 @@ import { ImageDropzone, type ImageDropzoneProps } from "../../src";
 import { IMAGES } from "../fixtures";
 
 const liveText = (root: HTMLElement) =>
-  [...root.querySelectorAll("[aria-live]")].map((el) => el.textContent).join(" ");
+  [...root.querySelectorAll("[aria-live]")]
+    .map((el) => el.textContent)
+    .join(" ");
 
 /** A real image File built from an offline fixture (an SVG data URI). */
 function fixtureFile(name = "carbonara.svg"): File {
@@ -77,7 +79,9 @@ export const Empty: Story = {
 export const WithExistingImage: Story = {
   args: { existingImageUrl: IMAGES.carbonara },
   play: async ({ canvas }) => {
-    await expect(canvas.getByRole("button", { name: "Remove photo" })).toBeVisible();
+    await expect(
+      canvas.getByRole("button", { name: "Remove photo" }),
+    ).toBeVisible();
     await expect(canvas.getByText("Replace photo")).toBeVisible();
   },
 };
@@ -86,7 +90,9 @@ export const Disabled: Story = {
   args: { disabled: true, existingImageUrl: IMAGES.salad },
   play: async ({ canvas }) => {
     await expect(canvas.getByLabelText("Recipe photo")).toBeDisabled();
-    await expect(canvas.getByRole("button", { name: "Remove photo" })).toBeDisabled();
+    await expect(
+      canvas.getByRole("button", { name: "Remove photo" }),
+    ).toBeDisabled();
   },
 };
 
@@ -115,17 +121,28 @@ export const PickPreviewAndRemove: Story = {
 
     // Validation: a non-image is rejected, flagged, and announced.
     const user = userEvent.setup({ applyAccept: false });
-    await user.upload(input, new File(["notes"], "notes.txt", { type: "text/plain" }));
+    await user.upload(
+      input,
+      new File(["notes"], "notes.txt", { type: "text/plain" }),
+    );
     await expect(input).toHaveAttribute("aria-invalid", "true");
-    await expect(input).toHaveAccessibleDescription(/notes\.txt isn't a supported image type/);
-    await waitFor(() => expect(liveText(canvasElement)).toContain("isn't a supported image type"));
+    await expect(input).toHaveAccessibleDescription(
+      /notes\.txt isn't a supported image type/,
+    );
+    await waitFor(() =>
+      expect(liveText(canvasElement)).toContain("isn't a supported image type"),
+    );
 
     // A real image previews, clears the error, and is announced.
     await user.upload(input, fixtureFile());
     await expect(args.onValueChange).toHaveBeenCalledWith(expect.any(File));
     await expect(input).not.toHaveAttribute("aria-invalid");
-    await waitFor(() => expect(liveText(canvasElement)).toContain("carbonara.svg selected."));
-    await waitFor(() => expect(canvasElement.querySelector("img")).toHaveAttribute("alt", ""));
+    await waitFor(() =>
+      expect(liveText(canvasElement)).toContain("carbonara.svg selected."),
+    );
+    await waitFor(() =>
+      expect(canvasElement.querySelector("img")).toHaveAttribute("alt", ""),
+    );
 
     // Remove returns focus to the input.
     await user.click(canvas.getByRole("button", { name: "Remove photo" }));

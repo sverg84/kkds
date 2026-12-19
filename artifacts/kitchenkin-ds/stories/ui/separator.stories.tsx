@@ -16,7 +16,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "A thin rule between groups of content, exposed as `role=\"separator\"` with `aria-orientation`. Vertical separators stretch to the height of a flex row.",
+          'A thin rule between groups of content, exposed as `role="separator"` with `aria-orientation`. Vertical separators stretch to the height of a flex row.',
       },
     },
   },
@@ -28,11 +28,18 @@ type Story = StoryObj<typeof meta>;
 export const Playground: Story = {
   render: (args) => (
     <div
-      className={args.orientation === "vertical" ? "flex h-6 items-center gap-4 text-sm" : "max-w-md"}
+      className={
+        args.orientation === "vertical"
+          ? "flex h-6 items-center gap-4 text-sm"
+          : "max-w-md"
+      }
       style={args.orientation === "vertical" ? { height: "1.5rem" } : undefined}
     >
       <span className="text-sm">Ingredients</span>
-      <Separator {...args} className={args.orientation === "vertical" ? undefined : "my-4"} />
+      <Separator
+        {...args}
+        className={args.orientation === "vertical" ? undefined : "my-4"}
+      />
       <span className="text-sm">Method</span>
     </div>
   ),
@@ -43,9 +50,16 @@ export const Horizontal: Story = {
     <div className="max-w-md">
       <div className="grid gap-1">
         <p className="font-medium">Pasta Carbonara</p>
-        <p className="text-sm text-muted-foreground">A classic Roman pasta dish.</p>
+        <p className="text-sm text-muted-foreground">
+          A classic Roman pasta dish.
+        </p>
       </div>
-      <Separator {...args} orientation="horizontal" className="my-4" style={{ margin: "1rem 0" }} />
+      <Separator
+        {...args}
+        orientation="horizontal"
+        className="my-4"
+        style={{ margin: "1rem 0" }}
+      />
       <p className="text-sm">Serves 4 · 30 minutes · Easy</p>
     </div>
   ),
@@ -58,7 +72,10 @@ export const Horizontal: Story = {
 
 export const Vertical: Story = {
   render: (args) => (
-    <div className="flex items-center gap-4 text-sm" style={{ height: "1.25rem" }}>
+    <div
+      className="flex items-center gap-4 text-sm"
+      style={{ height: "1.25rem" }}
+    >
       <span>Recipes</span>
       <Separator {...args} orientation="vertical" />
       <span>Collections</span>
@@ -83,9 +100,14 @@ export const Combined: Story = {
   render: () => (
     <div className="max-w-md rounded-xl border p-6">
       <p className="font-medium">Weeknight dinners</p>
-      <p className="text-sm text-muted-foreground">12 recipes · updated today</p>
+      <p className="text-sm text-muted-foreground">
+        12 recipes · updated today
+      </p>
       <Separator className="my-4" style={{ margin: "1rem 0" }} />
-      <div className="flex items-center gap-4 text-sm" style={{ height: "1.25rem" }}>
+      <div
+        className="flex items-center gap-4 text-sm"
+        style={{ height: "1.25rem" }}
+      >
         <span>4 vegan</span>
         <Separator orientation="vertical" />
         <span>7 under 30 min</span>

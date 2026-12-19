@@ -6,7 +6,9 @@ import { RecipeSearchBar, type RecipeSearchBarProps } from "../../src";
 import { RECIPES } from "../fixtures";
 
 const liveText = (root: HTMLElement) =>
-  [...root.querySelectorAll("[aria-live]")].map((el) => el.textContent).join(" ");
+  [...root.querySelectorAll("[aria-live]")]
+    .map((el) => el.textContent)
+    .join(" ");
 
 /** Keeps the query in state and announces a live result count. */
 function SearchHarness(props: RecipeSearchBarProps) {
@@ -23,7 +25,9 @@ function SearchHarness(props: RecipeSearchBarProps) {
           props.onValueChange(next);
         }}
         statusMessage={
-          q ? `${matches.length} ${matches.length === 1 ? "recipe" : "recipes"} found` : ""
+          q
+            ? `${matches.length} ${matches.length === 1 ? "recipe" : "recipes"} found`
+            : ""
         }
       />
       {q && (
@@ -62,7 +66,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "A controlled search input with a Search icon and an inline clear button once there is a value. `type=\"search\"` with an accessible name (default \"Search recipes\"); Escape clears; the clear button returns focus to the input. Pass `onSubmit` for a `role=\"search\"` landmark and `statusMessage` to announce result counts.",
+          'A controlled search input with a Search icon and an inline clear button once there is a value. `type="search"` with an accessible name (default "Search recipes"); Escape clears; the clear button returns focus to the input. Pass `onSubmit` for a `role="search"` landmark and `statusMessage` to announce result counts.',
       },
     },
   },
@@ -77,9 +81,13 @@ export const Playground: Story = {
 
 export const Empty: Story = {
   play: async ({ canvas }) => {
-    await expect(canvas.getByRole("searchbox", { name: "Search recipes" })).toHaveValue("");
+    await expect(
+      canvas.getByRole("searchbox", { name: "Search recipes" }),
+    ).toHaveValue("");
     // No clear button until there is something to clear.
-    await expect(canvas.queryByRole("button", { name: "Clear search" })).toBeNull();
+    await expect(
+      canvas.queryByRole("button", { name: "Clear search" }),
+    ).toBeNull();
   },
 };
 
@@ -87,7 +95,9 @@ export const WithValue: Story = {
   args: { value: "chicken pasta" },
   play: async ({ canvas }) => {
     await expect(canvas.getByRole("searchbox")).toHaveValue("chicken pasta");
-    await expect(canvas.getByRole("button", { name: "Clear search" })).toBeVisible();
+    await expect(
+      canvas.getByRole("button", { name: "Clear search" }),
+    ).toBeVisible();
   },
 };
 
@@ -107,7 +117,9 @@ export const Controlled: Story = {
     await userEvent.type(input, "cake");
     await expect(args.onValueChange).toHaveBeenLastCalledWith("cake");
     await expect(args.onValueChange).toHaveBeenCalledTimes(4);
-    await waitFor(() => expect(liveText(canvasElement)).toContain("1 recipe found"));
+    await waitFor(() =>
+      expect(liveText(canvasElement)).toContain("1 recipe found"),
+    );
 
     // The clear button clears and returns focus to the input.
     await userEvent.click(canvas.getByRole("button", { name: "Clear search" }));
@@ -115,7 +127,9 @@ export const Controlled: Story = {
     await expect(args.onClear).toHaveBeenCalledTimes(1);
     await waitFor(() => expect(input).toHaveFocus());
     await expect(input).toHaveValue("");
-    await expect(canvas.queryByRole("button", { name: "Clear search" })).toBeNull();
+    await expect(
+      canvas.queryByRole("button", { name: "Clear search" }),
+    ).toBeNull();
   },
 };
 

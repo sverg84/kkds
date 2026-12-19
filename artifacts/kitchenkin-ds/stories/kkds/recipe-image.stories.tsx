@@ -37,7 +37,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Aspect-ratio-constrained recipe photo with object-cover framing and a warm branded placeholder. Give a meaningful `alt`, or `alt=\"\"` when decorative (as in `RecipeCard`). Without `src`, the placeholder is a `role=\"img\"` named \"No photo: {alt}\" (or hidden when `alt` is empty); it also sits beneath real photos, so slow loads show brand art.",
+          'Aspect-ratio-constrained recipe photo with object-cover framing and a warm branded placeholder. Give a meaningful `alt`, or `alt=""` when decorative (as in `RecipeCard`). Without `src`, the placeholder is a `role="img"` named "No photo: {alt}" (or hidden when `alt` is empty); it also sits beneath real photos, so slow loads show brand art.',
       },
     },
   },
@@ -50,7 +50,9 @@ export const Playground: Story = {};
 
 export const WithImage: Story = {
   play: async ({ canvas }) => {
-    const img = canvas.getByRole("img", { name: "Pasta Carbonara in a white bowl" });
+    const img = canvas.getByRole("img", {
+      name: "Pasta Carbonara in a white bowl",
+    });
     await expect(img).toHaveAttribute("loading", "lazy");
   },
 };
@@ -66,14 +68,22 @@ export const Priority: Story = {
 export const Placeholder: Story = {
   args: { src: null, alt: "Chocolate Lava Cake" },
   play: async ({ canvas }) => {
-    await expect(canvas.getByRole("img", { name: "No photo: Chocolate Lava Cake" })).toBeVisible();
+    await expect(
+      canvas.getByRole("img", { name: "No photo: Chocolate Lava Cake" }),
+    ).toBeVisible();
   },
 };
 
 export const PlaceholderCustomLabel: Story = {
-  args: { src: null, alt: "Chocolate Lava Cake", placeholderLabel: "Photo coming soon" },
+  args: {
+    src: null,
+    alt: "Chocolate Lava Cake",
+    placeholderLabel: "Photo coming soon",
+  },
   play: async ({ canvas }) => {
-    await expect(canvas.getByRole("img", { name: "Photo coming soon" })).toBeVisible();
+    await expect(
+      canvas.getByRole("img", { name: "Photo coming soon" }),
+    ).toBeVisible();
   },
 };
 
@@ -98,7 +108,9 @@ export const AspectRatios: Story = {
       {RATIOS.map(({ label, value }) => (
         <figure key={label} className="flex flex-col gap-2">
           <RecipeImage {...args} aspectRatio={value} />
-          <figcaption className="text-xs text-muted-foreground">{label}</figcaption>
+          <figcaption className="text-xs text-muted-foreground">
+            {label}
+          </figcaption>
         </figure>
       ))}
     </div>
@@ -112,7 +124,9 @@ export const PlaceholderAspectRatios: Story = {
       {RATIOS.map(({ label, value }) => (
         <figure key={label} className="flex flex-col gap-2">
           <RecipeImage {...args} aspectRatio={value} />
-          <figcaption className="text-xs text-muted-foreground">{label}</figcaption>
+          <figcaption className="text-xs text-muted-foreground">
+            {label}
+          </figcaption>
         </figure>
       ))}
     </div>
@@ -133,6 +147,9 @@ export const RenderImage: Story = {
     ),
   },
   play: async ({ canvas }) => {
-    await expect(canvas.getByRole("img")).toHaveAttribute("data-framework-image", "true");
+    await expect(canvas.getByRole("img")).toHaveAttribute(
+      "data-framework-image",
+      "true",
+    );
   },
 };

@@ -14,6 +14,7 @@ import {
   SelectValue,
 } from "../../src";
 import { CUISINES } from "../fixtures";
+import { knownA11yIssue } from "../known-a11y-issues";
 
 const meta = {
   title: "Primitives/Select",
@@ -59,20 +60,24 @@ type Story = StoryObj<typeof meta>;
 
 const body = within(document.body);
 
-export const Playground: Story = {};
+export const Playground: Story = {
+  parameters: knownA11yIssue("dark-muted-on-input"),
+};
 
 export const ManyOptions: Story = {
+  parameters: knownA11yIssue("dark-accent-highlight"),
   args: { defaultValue: "Italian" },
   play: async ({ canvas }) => {
     const trigger = canvas.getByRole("combobox", { name: "Cuisine" });
     await expect(trigger).toHaveTextContent("Italian");
     await userEvent.click(trigger);
     const listbox = await body.findByRole("listbox");
-    await expect(within(listbox).getAllByRole("option")).toHaveLength(CUISINES.length);
-    await expect(within(listbox).getByRole("option", { name: "Italian" })).toHaveAttribute(
-      "aria-selected",
-      "true",
+    await expect(within(listbox).getAllByRole("option")).toHaveLength(
+      CUISINES.length,
     );
+    await expect(
+      within(listbox).getByRole("option", { name: "Italian" }),
+    ).toHaveAttribute("aria-selected", "true");
   },
 };
 
@@ -94,12 +99,19 @@ export const KeyboardSelection: Story = {
 
     // Arrow to the next option and pick it with Enter.
     await userEvent.keyboard("{ArrowDown}");
-    await waitFor(() => expect(body.getByRole("option", { name: "Greek" })).toHaveFocus());
+    await waitFor(() =>
+      expect(body.getByRole("option", { name: "Greek" })).toHaveFocus(),
+    );
     await userEvent.keyboard("{Enter}");
 
-    await waitFor(() => expect(trigger).toHaveAttribute("aria-expanded", "false"));
+    await waitFor(() =>
+      expect(trigger).toHaveAttribute("aria-expanded", "false"),
+    );
     await expect(trigger).toHaveTextContent("Greek");
-    await expect(args.onValueChange).toHaveBeenLastCalledWith("Greek", expect.anything());
+    await expect(args.onValueChange).toHaveBeenLastCalledWith(
+      "Greek",
+      expect.anything(),
+    );
     // Focus returns to the trigger.
     await waitFor(() => expect(trigger).toHaveFocus());
   },
@@ -113,7 +125,9 @@ export const EscapeCloses: Story = {
     await userEvent.keyboard("{Enter}");
     await body.findByRole("listbox");
     await userEvent.keyboard("{ArrowDown}{Escape}");
-    await waitFor(() => expect(trigger).toHaveAttribute("aria-expanded", "false"));
+    await waitFor(() =>
+      expect(trigger).toHaveAttribute("aria-expanded", "false"),
+    );
     await expect(trigger).toHaveTextContent("Thai");
     await expect(args.onValueChange).not.toHaveBeenCalled();
   },
@@ -124,9 +138,15 @@ export const Sizes: Story = {
     <div className="flex flex-wrap items-end gap-4">
       {(["sm", "default"] as const).map((size) => (
         <div key={size} className="flex flex-col gap-2">
-          <Label htmlFor={`story-select-${size}`}>{size === "sm" ? "Small" : "Default"}</Label>
+          <Label htmlFor={`story-select-${size}`}>
+            {size === "sm" ? "Small" : "Default"}
+          </Label>
           <Select {...args} defaultValue="Korean">
-            <SelectTrigger id={`story-select-${size}`} size={size} className="w-44">
+            <SelectTrigger
+              id={`story-select-${size}`}
+              size={size}
+              className="w-44"
+            >
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -149,6 +169,11 @@ const COURSES = {
 };
 
 export const GroupedWithDisabledItem: Story = {
+  parameters: knownA11yIssue(
+    "dark-muted-on-input",
+    "dark-accent-highlight",
+    "select-separator-in-listbox",
+  ),
   render: (args) => (
     <div className="flex flex-col gap-2">
       <Label htmlFor="story-select-course">Dish</Label>
@@ -184,19 +209,26 @@ export const GroupedWithDisabledItem: Story = {
   play: async ({ canvas }) => {
     await userEvent.click(canvas.getByRole("combobox", { name: "Dish" }));
     const listbox = await body.findByRole("listbox");
-    await expect(within(listbox).getByRole("group", { name: "Starters" })).toBeVisible();
-    await expect(within(listbox).getByRole("group", { name: "Mains" })).toBeVisible();
     await expect(
-      within(listbox).getByRole("option", { name: "Beef Wellington (sold out)" }),
+      within(listbox).getByRole("group", { name: "Starters" }),
+    ).toBeVisible();
+    await expect(
+      within(listbox).getByRole("group", { name: "Mains" }),
+    ).toBeVisible();
+    await expect(
+      within(listbox).getByRole("option", {
+        name: "Beef Wellington (sold out)",
+      }),
     ).toHaveAttribute("aria-disabled", "true");
   },
 };
 
 export const Placeholder: Story = {
+  parameters: knownA11yIssue("dark-muted-on-input"),
   play: async ({ canvas }) => {
-    await expect(canvas.getByRole("combobox", { name: "Cuisine" })).toHaveTextContent(
-      "Choose a cuisine",
-    );
+    await expect(
+      canvas.getByRole("combobox", { name: "Cuisine" }),
+    ).toHaveTextContent("Choose a cuisine");
   },
 };
 
@@ -219,6 +251,7 @@ export const ReadOnly: Story = {
 };
 
 export const Required: Story = {
+  parameters: knownA11yIssue("dark-muted-on-input"),
   args: { required: true },
   render: (args) => (
     <div className="flex flex-col gap-2">
@@ -243,14 +276,14 @@ export const Required: Story = {
     </div>
   ),
   play: async ({ canvas }) => {
-    await expect(canvas.getByRole("combobox", { name: /Cuisine/ })).toHaveAttribute(
-      "aria-required",
-      "true",
-    );
+    await expect(
+      canvas.getByRole("combobox", { name: /Cuisine/ }),
+    ).toHaveAttribute("aria-required", "true");
   },
 };
 
 export const Invalid: Story = {
+  parameters: knownA11yIssue("dark-muted-on-input"),
   render: (args) => (
     <div className="flex flex-col gap-2">
       <Label htmlFor="story-select-invalid">Cuisine</Label>
@@ -279,7 +312,9 @@ export const Invalid: Story = {
   play: async ({ canvas }) => {
     const trigger = canvas.getByRole("combobox", { name: "Cuisine" });
     await expect(trigger).toHaveAttribute("aria-invalid", "true");
-    await expect(trigger).toHaveAccessibleDescription("Choose a cuisine to publish this recipe.");
+    await expect(trigger).toHaveAccessibleDescription(
+      "Choose a cuisine to publish this recipe.",
+    );
   },
 };
 
@@ -316,9 +351,13 @@ export const Controlled: Story = {
   },
   play: async ({ canvas }) => {
     await userEvent.click(canvas.getByRole("combobox", { name: "Cuisine" }));
-    await userEvent.click(await body.findByRole("option", { name: "Peruvian" }));
+    await userEvent.click(
+      await body.findByRole("option", { name: "Peruvian" }),
+    );
     await waitFor(() =>
-      expect(canvas.getByTestId("status")).toHaveTextContent("Showing Peruvian recipes"),
+      expect(canvas.getByTestId("status")).toHaveTextContent(
+        "Showing Peruvian recipes",
+      ),
     );
   },
 };
@@ -349,8 +388,8 @@ export const LongOptions: Story = {
   ),
   play: async ({ canvas }) => {
     // `items` maps the stored value to its visible label in the trigger.
-    await expect(canvas.getByRole("combobox", { name: "Cooking style" })).toHaveTextContent(
-      LONG_OPTIONS.weekend,
-    );
+    await expect(
+      canvas.getByRole("combobox", { name: "Cooking style" }),
+    ).toHaveTextContent(LONG_OPTIONS.weekend);
   },
 };

@@ -6,7 +6,9 @@ import { LoadMore, RecipeCard, type LoadMoreProps } from "../../src";
 import { RECIPES } from "../fixtures";
 
 const liveText = (root: HTMLElement) =>
-  [...root.querySelectorAll("[aria-live]")].map((el) => el.textContent).join(" ");
+  [...root.querySelectorAll("[aria-live]")]
+    .map((el) => el.textContent)
+    .join(" ");
 
 const PAGE = 2;
 const TOTAL = 6;
@@ -24,7 +26,9 @@ function PagedRecipes(props: LoadMoreProps & { delay?: number }) {
     setLoading(true);
     setTimeout(() => {
       const next = Math.min(count + PAGE, TOTAL);
-      setStatus(`Loaded ${next - count} more recipes. Showing ${next} of ${TOTAL}.`);
+      setStatus(
+        `Loaded ${next - count} more recipes. Showing ${next} of ${TOTAL}.`,
+      );
       setCount(next);
       setLoading(false);
     }, delay);
@@ -136,10 +140,16 @@ export const PagedList: Story = {
     const button = canvas.getByRole("button", { name: "Load more recipes" });
     await userEvent.click(button);
     await expect(args.onLoadMore).toHaveBeenCalledTimes(1);
-    await waitFor(() => expect(canvas.getAllByRole("heading", { level: 3 })).toHaveLength(4));
+    await waitFor(() =>
+      expect(canvas.getAllByRole("heading", { level: 3 })).toHaveLength(4),
+    );
     // Focus stays on the button so keyboard users continue from where they were.
-    await expect(canvas.getByRole("button", { name: "Load more recipes" })).toHaveFocus();
-    await waitFor(() => expect(liveText(canvasElement)).toContain("Showing 4 of 6"));
+    await expect(
+      canvas.getByRole("button", { name: "Load more recipes" }),
+    ).toHaveFocus();
+    await waitFor(() =>
+      expect(liveText(canvasElement)).toContain("Showing 4 of 6"),
+    );
 
     // The last page removes the button; focus moves to the end message.
     await userEvent.keyboard("{Enter}");

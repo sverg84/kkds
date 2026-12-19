@@ -54,10 +54,16 @@ function page(canvasElement: HTMLElement) {
   return within(canvasElement.ownerDocument.body);
 }
 
-async function choose(canvasElement: HTMLElement, label: string, option: string) {
+async function choose(
+  canvasElement: HTMLElement,
+  label: string,
+  option: string,
+) {
   const body = page(canvasElement);
   await userEvent.click(body.getByRole("button", { name: label }));
-  await userEvent.click(await body.findByRole("menuitemradio", { name: option }));
+  await userEvent.click(
+    await body.findByRole("menuitemradio", { name: option }),
+  );
   await waitFor(() => expect(body.queryByRole("menu")).toBeNull());
 }
 
@@ -74,12 +80,17 @@ export const MenuOpen: Story = {
     await userEvent.click(trigger);
     await body.findByRole("menu");
     const items = body.getAllByRole("menuitemradio");
-    await expect(items.map((item) => item.textContent)).toEqual(["Light", "Dark", "System"]);
-    await expect(body.getByRole("menuitemradio", { name: "Light" })).toHaveAttribute(
-      "aria-checked",
-      "true",
-    );
-    await expect(body.getByRole("group", { name: "Color theme" })).toBeInTheDocument();
+    await expect(items.map((item) => item.textContent)).toEqual([
+      "Light",
+      "Dark",
+      "System",
+    ]);
+    await expect(
+      body.getByRole("menuitemradio", { name: "Light" }),
+    ).toHaveAttribute("aria-checked", "true");
+    await expect(
+      body.getByRole("group", { name: "Color theme" }),
+    ).toBeInTheDocument();
     // Left open, so axe checks the open menu too.
   },
 };
@@ -93,14 +104,18 @@ export const ChooseDarkThenLight: Story = {
     await choose(canvasElement, "Color theme", "Dark");
     await expect(root).toHaveClass("dark");
     await expect(root.style.colorScheme).toBe("dark");
-    await expect(canvas.getByTestId("theme-preference")).toHaveTextContent("dark");
+    await expect(canvas.getByTestId("theme-preference")).toHaveTextContent(
+      "dark",
+    );
     await expect(canvas.getByTestId("theme-applied")).toHaveTextContent("dark");
 
     // Leave <html> light for the next story.
     await choose(canvasElement, "Color theme", "Light");
     await expect(root).not.toHaveClass("dark");
     await expect(root.style.colorScheme).toBe("light");
-    await expect(canvas.getByTestId("theme-preference")).toHaveTextContent("light");
+    await expect(canvas.getByTestId("theme-preference")).toHaveTextContent(
+      "light",
+    );
   },
 };
 
@@ -126,6 +141,8 @@ export const KeyboardNavigation: Story = {
 export const CustomLabel: Story = {
   args: { label: "Appearance" },
   play: async ({ canvas }) => {
-    await expect(canvas.getByRole("button", { name: "Appearance" })).toBeVisible();
+    await expect(
+      canvas.getByRole("button", { name: "Appearance" }),
+    ).toBeVisible();
   },
 };

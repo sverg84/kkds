@@ -15,7 +15,17 @@ const meta = {
   argTypes: {
     type: {
       control: "select",
-      options: ["text", "email", "password", "number", "search", "url", "tel", "date", "file"],
+      options: [
+        "text",
+        "email",
+        "password",
+        "number",
+        "search",
+        "url",
+        "tel",
+        "date",
+        "file",
+      ],
     },
     placeholder: { control: "text" },
     disabled: { control: "boolean" },
@@ -49,8 +59,16 @@ const TYPES = [
   { type: "email", label: "Email", placeholder: "name@example.com" },
   { type: "password", label: "Password", placeholder: "" },
   { type: "number", label: "Servings", placeholder: "4" },
-  { type: "search", label: "Search recipes", placeholder: "Search by name or ingredient" },
-  { type: "url", label: "Source URL", placeholder: "https://example.com/recipe" },
+  {
+    type: "search",
+    label: "Search recipes",
+    placeholder: "Search by name or ingredient",
+  },
+  {
+    type: "url",
+    label: "Source URL",
+    placeholder: "https://example.com/recipe",
+  },
   { type: "tel", label: "Phone", placeholder: "+1 555 0100" },
   { type: "date", label: "Cook on", placeholder: "" },
   { type: "file", label: "Recipe photo", placeholder: "" },
@@ -87,19 +105,38 @@ export const States: Story = {
       </div>
       <div className="flex flex-col gap-2">
         <Label htmlFor="story-input-filled">With a value</Label>
-        <Input {...args} id="story-input-filled" defaultValue="Weeknight Chickpea Curry" />
+        <Input
+          {...args}
+          id="story-input-filled"
+          defaultValue="Weeknight Chickpea Curry"
+        />
       </div>
       <div className="flex flex-col gap-2">
         <Label htmlFor="story-input-readonly">Read-only</Label>
-        <Input {...args} id="story-input-readonly" defaultValue="maria-rossi" readOnly />
+        <Input
+          {...args}
+          id="story-input-readonly"
+          defaultValue="maria-rossi"
+          readOnly
+        />
       </div>
       <div className="flex flex-col gap-2">
         <Label htmlFor="story-input-disabled">Disabled</Label>
-        <Input {...args} id="story-input-disabled" defaultValue="Locked while saving" disabled />
+        <Input
+          {...args}
+          id="story-input-disabled"
+          defaultValue="Locked while saving"
+          disabled
+        />
       </div>
       <div className="flex flex-col gap-2">
         <Label htmlFor="story-input-invalid">Invalid</Label>
-        <Input {...args} id="story-input-invalid" defaultValue="a" aria-invalid />
+        <Input
+          {...args}
+          id="story-input-invalid"
+          defaultValue="a"
+          aria-invalid
+        />
       </div>
       <div className="flex flex-col gap-2">
         <Label htmlFor="story-input-required">
@@ -113,10 +150,18 @@ export const States: Story = {
     </div>
   ),
   play: async ({ canvas }) => {
-    await expect(canvas.getByRole("textbox", { name: "Disabled" })).toBeDisabled();
-    await expect(canvas.getByRole("textbox", { name: "Read-only" })).toHaveAttribute("readonly");
-    await expect(canvas.getByRole("textbox", { name: "Invalid" })).toBeInvalid();
-    await expect(canvas.getByRole("textbox", { name: /Required/ })).toBeRequired();
+    await expect(
+      canvas.getByRole("textbox", { name: "Disabled" }),
+    ).toBeDisabled();
+    await expect(
+      canvas.getByRole("textbox", { name: "Read-only" }),
+    ).toHaveAttribute("readonly");
+    await expect(
+      canvas.getByRole("textbox", { name: "Invalid" }),
+    ).toBeInvalid();
+    await expect(
+      canvas.getByRole("textbox", { name: /Required/ }),
+    ).toBeRequired();
   },
 };
 
@@ -172,7 +217,9 @@ export const Invalid: Story = {
   play: async ({ canvas }) => {
     const input = canvas.getByRole("textbox", { name: "Recipe title" });
     await expect(input).toHaveAttribute("aria-invalid", "true");
-    await expect(input).toHaveAccessibleDescription("Use at least three characters.");
+    await expect(input).toHaveAccessibleDescription(
+      "Use at least three characters.",
+    );
   },
 };
 
@@ -200,7 +247,10 @@ export const Controlled: Story = {
     );
   },
   play: async ({ canvas }) => {
-    await userEvent.type(canvas.getByRole("textbox", { name: "Recipe title" }), "Dal");
+    await userEvent.type(
+      canvas.getByRole("textbox", { name: "Recipe title" }),
+      "Dal",
+    );
     await expect(canvas.getByText("3/60 characters")).toBeVisible();
   },
 };

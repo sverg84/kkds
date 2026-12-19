@@ -23,13 +23,18 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {
-  render: (args) => <Skeleton {...args} style={{ height: "1rem", width: "12rem" }} />,
+  render: (args) => (
+    <Skeleton {...args} style={{ height: "1rem", width: "12rem" }} />
+  ),
 };
 
 export const Shapes: Story = {
   render: () => (
     <div className="flex items-center gap-4">
-      <Skeleton className="size-12 rounded-full" style={{ width: "3rem", height: "3rem", borderRadius: "9999px" }} />
+      <Skeleton
+        className="size-12 rounded-full"
+        style={{ width: "3rem", height: "3rem", borderRadius: "9999px" }}
+      />
       <div className="grid gap-2" style={{ flex: 1, maxWidth: "20rem" }}>
         <Skeleton style={{ height: "1rem", width: "66%" }} />
         <Skeleton style={{ height: "1rem", width: "100%" }} />
@@ -63,13 +68,20 @@ export const LoadingCard: Story = {
     </div>
   ),
   play: async ({ canvas }) => {
-    await expect(canvas.getByRole("status")).toHaveTextContent("Loading recipe…");
+    await expect(canvas.getByRole("status")).toHaveTextContent(
+      "Loading recipe…",
+    );
   },
 };
 
 export const List: Story = {
   render: () => (
-    <ul aria-busy="true" aria-label="Recipes" className="grid gap-4" style={{ maxWidth: "24rem" }}>
+    <ul
+      aria-busy="true"
+      aria-label="Recipes"
+      className="grid gap-4"
+      style={{ maxWidth: "24rem" }}
+    >
       {[0, 1, 2].map((item) => (
         <li key={item} className="flex items-center gap-3">
           <Skeleton style={{ width: "4rem", height: "3rem" }} />

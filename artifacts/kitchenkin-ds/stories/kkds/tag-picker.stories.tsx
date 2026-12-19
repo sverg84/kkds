@@ -14,12 +14,24 @@ const FEW = [
 const MANY = CUISINES.map((label) => ({ value: label.toUpperCase(), label }));
 
 /** Raw tag codes from the data layer, labelled with `formatTagLabel`. */
-const RAW_TAGS = ["GLUTEN_FREE", "VEGAN", "OnePot", "kid_friendly", "BREAKFAST", "DESSERT"];
-const FORMATTED = RAW_TAGS.map((value) => ({ value, label: formatTagLabel(value) }));
+const RAW_TAGS = [
+  "GLUTEN_FREE",
+  "VEGAN",
+  "OnePot",
+  "kid_friendly",
+  "BREAKFAST",
+  "DESSERT",
+];
+const FORMATTED = RAW_TAGS.map((value) => ({
+  value,
+  label: formatTagLabel(value),
+}));
 
 /** Keeps the selection in state and shows it, so the controls stay live. */
 function Controlled(props: TagPickerProps) {
-  const [value, setValue] = React.useState<string[]>(props.value ?? props.defaultValue ?? []);
+  const [value, setValue] = React.useState<string[]>(
+    props.value ?? props.defaultValue ?? [],
+  );
   return (
     <div className="max-w-xl space-y-2">
       <TagPicker
@@ -30,7 +42,9 @@ function Controlled(props: TagPickerProps) {
           props.onValueChange?.(next);
         }}
       />
-      <p className="text-xs text-muted-foreground">Selected: {value.join(", ") || "none"}</p>
+      <p className="text-xs text-muted-foreground">
+        Selected: {value.join(", ") || "none"}
+      </p>
     </div>
   );
 }
@@ -71,31 +85,34 @@ export const FewOptions: Story = {
 };
 
 export const ManyOptions: Story = {
-  args: { legend: "Cuisines", options: MANY, description: "Choose up to three." },
+  args: {
+    legend: "Cuisines",
+    options: MANY,
+    description: "Choose up to three.",
+  },
 };
 
 export const Preselected: Story = {
   args: { value: ["WEEKNIGHT", "SPICY"] },
   play: async ({ canvas }) => {
-    await expect(canvas.getByRole("button", { name: "Weeknight" })).toHaveAttribute(
-      "aria-pressed",
-      "true",
-    );
-    await expect(canvas.getByRole("button", { name: "One pot" })).toHaveAttribute(
-      "aria-pressed",
-      "false",
-    );
+    await expect(
+      canvas.getByRole("button", { name: "Weeknight" }),
+    ).toHaveAttribute("aria-pressed", "true");
+    await expect(
+      canvas.getByRole("button", { name: "One pot" }),
+    ).toHaveAttribute("aria-pressed", "false");
   },
 };
 
 export const FormattedTagLabels: Story = {
   args: { legend: "Tags", options: FORMATTED, value: ["GLUTEN_FREE"] },
   play: async ({ canvas }) => {
-    await expect(canvas.getByRole("button", { name: formatTagLabel("GLUTEN_FREE") })).toHaveAttribute(
-      "aria-pressed",
-      "true",
-    );
-    await expect(canvas.getByRole("button", { name: formatTagLabel("OnePot") })).toBeVisible();
+    await expect(
+      canvas.getByRole("button", { name: formatTagLabel("GLUTEN_FREE") }),
+    ).toHaveAttribute("aria-pressed", "true");
+    await expect(
+      canvas.getByRole("button", { name: formatTagLabel("OnePot") }),
+    ).toBeVisible();
   },
 };
 
@@ -106,11 +123,15 @@ export const Disabled: Story = {
 export const KeyboardSelection: Story = {
   play: async ({ canvasElement, args }) => {
     const canvas = within(canvasElement);
-    await expect(canvas.getByRole("group", { name: "Tags" })).toBeInTheDocument();
+    await expect(
+      canvas.getByRole("group", { name: "Tags" }),
+    ).toBeInTheDocument();
 
     // One tab stop: Tab lands on the first chip, Arrow keys move, Space toggles.
     await userEvent.tab();
-    await expect(canvas.getByRole("button", { name: "Weeknight" })).toHaveFocus();
+    await expect(
+      canvas.getByRole("button", { name: "Weeknight" }),
+    ).toHaveFocus();
     await userEvent.keyboard("{ArrowRight}");
     await expect(canvas.getByRole("button", { name: "One pot" })).toHaveFocus();
     await userEvent.keyboard("{ArrowRight} ");
@@ -121,11 +142,13 @@ export const KeyboardSelection: Story = {
     await expect(args.onValueChange).toHaveBeenLastCalledWith(["SPICY"]);
 
     await userEvent.keyboard("{ArrowLeft}{ArrowLeft} ");
-    await expect(canvas.getByRole("button", { name: "Weeknight" })).toHaveAttribute(
-      "aria-pressed",
-      "true",
-    );
-    await expect(args.onValueChange).toHaveBeenLastCalledWith(["SPICY", "WEEKNIGHT"]);
+    await expect(
+      canvas.getByRole("button", { name: "Weeknight" }),
+    ).toHaveAttribute("aria-pressed", "true");
+    await expect(args.onValueChange).toHaveBeenLastCalledWith([
+      "SPICY",
+      "WEEKNIGHT",
+    ]);
   },
 };
 

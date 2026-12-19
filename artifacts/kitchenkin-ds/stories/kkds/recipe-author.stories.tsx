@@ -22,7 +22,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Avatar + name identity row. `default` (40px) for profile headers, `sm` (32px) inline on cards and lists. The avatar is decorative (`alt=\"\"`, `aria-hidden`) because the name is visible text. With `href`, the whole row is one link named by the author's name. A missing name renders `fallbackName` with a generic avatar.",
+          'Avatar + name identity row. `default` (40px) for profile headers, `sm` (32px) inline on cards and lists. The avatar is decorative (`alt=""`, `aria-hidden`) because the name is visible text. With `href`, the whole row is one link named by the author\'s name. A missing name renders `fallbackName` with a generic avatar.',
       },
     },
   },
@@ -65,7 +65,11 @@ export const NullDisplayName: Story = {
     <div className="flex flex-col gap-6">
       <RecipeAuthor {...args} />
       <RecipeAuthor {...args} name="   " size="sm" />
-      <RecipeAuthor {...args} fallbackName="A KitchenKin cook" subtitle={null} />
+      <RecipeAuthor
+        {...args}
+        fallbackName="A KitchenKin cook"
+        subtitle={null}
+      />
     </div>
   ),
   play: async ({ canvas }) => {
@@ -92,7 +96,9 @@ export const WithLink: Story = {
 export const WithLinkSmall: Story = {
   args: { href: "#profile/maria-rossi", size: "sm", subtitle: null },
   play: async ({ canvas }) => {
-    await expect(canvas.getByRole("link", { name: "Maria Rossi" })).toBeVisible();
+    await expect(
+      canvas.getByRole("link", { name: "Maria Rossi" }),
+    ).toBeVisible();
   },
 };
 
@@ -107,10 +113,9 @@ export const RenderLink: Story = {
     ),
   },
   play: async ({ canvas }) => {
-    await expect(canvas.getByRole("link", { name: /^Maria Rossi/ })).toHaveAttribute(
-      "data-router-link",
-      "true",
-    );
+    await expect(
+      canvas.getByRole("link", { name: /^Maria Rossi/ }),
+    ).toHaveAttribute("data-router-link", "true");
   },
 };
 

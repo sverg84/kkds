@@ -17,8 +17,17 @@ import {
   useComboboxAnchor,
 } from "../../src";
 import { CUISINES } from "../fixtures";
+import { knownA11yIssue } from "../known-a11y-issues";
 
-const DIETARY = ["Vegetarian", "Vegan", "Gluten-free", "Dairy-free", "Nut-free", "Halal", "Kosher"];
+const DIETARY = [
+  "Vegetarian",
+  "Vegan",
+  "Gluten-free",
+  "Dairy-free",
+  "Nut-free",
+  "Halal",
+  "Kosher",
+];
 
 const meta = {
   title: "Primitives/Combobox",
@@ -77,9 +86,11 @@ export const FilterAndSelect: Story = {
     // Typing filters the list down to matching options.
     const listbox = await body.findByRole("listbox");
     await waitFor(() =>
-      expect(within(listbox).getAllByRole("option").map((o) => o.textContent)).toEqual([
-        "Korean",
-      ]),
+      expect(
+        within(listbox)
+          .getAllByRole("option")
+          .map((o) => o.textContent),
+      ).toEqual(["Korean"]),
     );
 
     // ArrowDown highlights the match; Enter selects it and closes the list.
@@ -91,9 +102,14 @@ export const FilterAndSelect: Story = {
       ),
     );
     await userEvent.keyboard("{Enter}");
-    await waitFor(() => expect(input).toHaveAttribute("aria-expanded", "false"));
+    await waitFor(() =>
+      expect(input).toHaveAttribute("aria-expanded", "false"),
+    );
     await expect(input).toHaveValue("Korean");
-    await expect(args.onValueChange).toHaveBeenLastCalledWith("Korean", expect.anything());
+    await expect(args.onValueChange).toHaveBeenLastCalledWith(
+      "Korean",
+      expect.anything(),
+    );
   },
 };
 
@@ -114,7 +130,9 @@ export const FilterMatchesSubstring: Story = {
     });
     // Escape closes the list.
     await userEvent.keyboard("{Escape}");
-    await waitFor(() => expect(input).toHaveAttribute("aria-expanded", "false"));
+    await waitFor(() =>
+      expect(input).toHaveAttribute("aria-expanded", "false"),
+    );
   },
 };
 
@@ -125,14 +143,19 @@ export const OpensFromKeyboard: Story = {
     await expect(input).toHaveFocus();
     await userEvent.keyboard("{ArrowDown}");
     const listbox = await body.findByRole("listbox");
-    await expect(within(listbox).getAllByRole("option")).toHaveLength(CUISINES.length);
+    await expect(within(listbox).getAllByRole("option")).toHaveLength(
+      CUISINES.length,
+    );
     await userEvent.keyboard("{Escape}");
-    await waitFor(() => expect(input).toHaveAttribute("aria-expanded", "false"));
+    await waitFor(() =>
+      expect(input).toHaveAttribute("aria-expanded", "false"),
+    );
     await expect(input).toHaveFocus();
   },
 };
 
 export const EmptyResults: Story = {
+  parameters: knownA11yIssue("combobox-hidden-focusable-trigger"),
   play: async ({ canvas }) => {
     await userEvent.click(canvas.getByRole("combobox", { name: "Cuisine" }));
     await userEvent.keyboard("zzz");
@@ -144,7 +167,9 @@ export const EmptyResults: Story = {
 export const DefaultValue: Story = {
   args: { defaultValue: "Italian" },
   play: async ({ canvas }) => {
-    await expect(canvas.getByRole("combobox", { name: "Cuisine" })).toHaveValue("Italian");
+    await expect(canvas.getByRole("combobox", { name: "Cuisine" })).toHaveValue(
+      "Italian",
+    );
   },
 };
 
@@ -154,7 +179,11 @@ export const Clearable: Story = {
     <div className="flex max-w-xs flex-col gap-2">
       <Label htmlFor="story-combobox-clear">Cuisine</Label>
       <Combobox {...args}>
-        <ComboboxInput id="story-combobox-clear" placeholder="Choose a cuisine" showClear />
+        <ComboboxInput
+          id="story-combobox-clear"
+          placeholder="Choose a cuisine"
+          showClear
+        />
         <ComboboxContent>
           <ComboboxEmpty>No cuisines match.</ComboboxEmpty>
           <ComboboxList>
@@ -171,9 +200,14 @@ export const Clearable: Story = {
   play: async ({ canvas, args }) => {
     const input = canvas.getByRole("combobox", { name: "Cuisine" });
     await expect(input).toHaveValue("Italian");
-    await userEvent.click(canvas.getByRole("button", { name: "Clear selection" }));
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Clear selection" }),
+    );
     await waitFor(() => expect(input).toHaveValue(""));
-    await expect(args.onValueChange).toHaveBeenLastCalledWith(null, expect.anything());
+    await expect(args.onValueChange).toHaveBeenLastCalledWith(
+      null,
+      expect.anything(),
+    );
   },
 };
 
@@ -183,7 +217,11 @@ export const Disabled: Story = {
     <div className="flex max-w-xs flex-col gap-2">
       <Label htmlFor="story-combobox-disabled">Cuisine</Label>
       <Combobox {...args}>
-        <ComboboxInput id="story-combobox-disabled" placeholder="Choose a cuisine" disabled />
+        <ComboboxInput
+          id="story-combobox-disabled"
+          placeholder="Choose a cuisine"
+          disabled
+        />
         <ComboboxContent>
           <ComboboxList>
             {(item: string) => (
@@ -197,8 +235,12 @@ export const Disabled: Story = {
     </div>
   ),
   play: async ({ canvas }) => {
-    await expect(canvas.getByRole("combobox", { name: "Cuisine" })).toBeDisabled();
-    await expect(canvas.getByRole("button", { name: "Open options" })).toBeDisabled();
+    await expect(
+      canvas.getByRole("combobox", { name: "Cuisine" }),
+    ).toBeDisabled();
+    await expect(
+      canvas.getByRole("button", { name: "Open options" }),
+    ).toBeDisabled();
   },
 };
 
@@ -232,7 +274,9 @@ export const Invalid: Story = {
   play: async ({ canvas }) => {
     const input = canvas.getByRole("combobox", { name: "Cuisine" });
     await expect(input).toHaveAttribute("aria-invalid", "true");
-    await expect(input).toHaveAccessibleDescription("Pick a cuisine from the list.");
+    await expect(input).toHaveAccessibleDescription(
+      "Pick a cuisine from the list.",
+    );
   },
 };
 
@@ -250,7 +294,10 @@ export const Controlled: Story = {
             args.onValueChange?.(next, details);
           }}
         >
-          <ComboboxInput id="story-combobox-controlled" placeholder="Choose a cuisine" />
+          <ComboboxInput
+            id="story-combobox-controlled"
+            placeholder="Choose a cuisine"
+          />
           <ComboboxContent>
             <ComboboxEmpty>No cuisines match.</ComboboxEmpty>
             <ComboboxList>
@@ -271,14 +318,20 @@ export const Controlled: Story = {
   play: async ({ canvas }) => {
     await userEvent.click(canvas.getByRole("combobox", { name: "Cuisine" }));
     await userEvent.keyboard("viet");
-    await userEvent.click(await body.findByRole("option", { name: "Vietnamese" }));
+    await userEvent.click(
+      await body.findByRole("option", { name: "Vietnamese" }),
+    );
     await waitFor(() =>
-      expect(canvas.getByTestId("status")).toHaveTextContent("Showing Vietnamese recipes"),
+      expect(canvas.getByTestId("status")).toHaveTextContent(
+        "Showing Vietnamese recipes",
+      ),
     );
   },
 };
 
-function ChipsCombobox(props: React.ComponentProps<typeof Combobox<string, true>>) {
+function ChipsCombobox(
+  props: React.ComponentProps<typeof Combobox<string, true>>,
+) {
   const anchor = useComboboxAnchor();
   return (
     <div className="flex max-w-sm flex-col gap-2">
@@ -287,10 +340,15 @@ function ChipsCombobox(props: React.ComponentProps<typeof Combobox<string, true>
         <ComboboxChips ref={anchor}>
           <ComboboxValue>
             {(selected: string[]) =>
-              selected.map((item) => <ComboboxChip key={item}>{item}</ComboboxChip>)
+              selected.map((item) => (
+                <ComboboxChip key={item}>{item}</ComboboxChip>
+              ))
             }
           </ComboboxValue>
-          <ComboboxChipsInput id="story-combobox-chips" placeholder="Add dietary tags" />
+          <ComboboxChipsInput
+            id="story-combobox-chips"
+            placeholder="Add dietary tags"
+          />
         </ComboboxChips>
         <ComboboxContent anchor={anchor}>
           <ComboboxEmpty>No tags match.</ComboboxEmpty>
@@ -309,7 +367,10 @@ function ChipsCombobox(props: React.ComponentProps<typeof Combobox<string, true>
 
 export const MultipleChips: Story = {
   render: function Render(args) {
-    const [value, setValue] = React.useState<string[]>(["Vegetarian", "Nut-free"]);
+    const [value, setValue] = React.useState<string[]>([
+      "Vegetarian",
+      "Nut-free",
+    ]);
     return (
       <ChipsCombobox
         items={DIETARY}
@@ -330,7 +391,9 @@ export const MultipleChips: Story = {
     await userEvent.click(input);
     await userEvent.keyboard("hal");
     await waitFor(() =>
-      expect(body.getAllByRole("option").map((o) => o.textContent)).toEqual(["Halal"]),
+      expect(body.getAllByRole("option").map((o) => o.textContent)).toEqual([
+        "Halal",
+      ]),
     );
     await userEvent.keyboard("{ArrowDown}{Enter}");
     await waitFor(() => expect(canvas.getByText("Halal")).toBeVisible());
@@ -346,14 +409,20 @@ export const MultipleChips: Story = {
 
 export const LongOptionList: Story = {
   args: {
-    items: [...CUISINES, ...CUISINES.map((c) => `${c} street food`), ...CUISINES.map((c) => `Modern ${c}`)],
+    items: [
+      ...CUISINES,
+      ...CUISINES.map((c) => `${c} street food`),
+      ...CUISINES.map((c) => `Modern ${c}`),
+    ],
   },
   play: async ({ canvas }) => {
     const input = canvas.getByRole("combobox", { name: "Cuisine" });
     await userEvent.click(input);
     await userEvent.keyboard("{ArrowDown}");
     const listbox = await body.findByRole("listbox");
-    await expect(within(listbox).getAllByRole("option").length).toBe(CUISINES.length * 3);
+    await expect(within(listbox).getAllByRole("option").length).toBe(
+      CUISINES.length * 3,
+    );
     await userEvent.keyboard("{Escape}");
   },
 };

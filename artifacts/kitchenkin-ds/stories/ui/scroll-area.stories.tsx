@@ -22,7 +22,11 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {
   render: (args) => (
-    <ScrollArea {...args} className="w-56 rounded-md border" style={{ height: "18rem" }}>
+    <ScrollArea
+      {...args}
+      className="w-56 rounded-md border"
+      style={{ height: "18rem" }}
+    >
       <div className="p-4">
         <h2 className="mb-4 text-sm font-medium">Cuisines</h2>
         {CUISINES.map((cuisine, index) => (
@@ -44,8 +48,12 @@ export const Playground: Story = {
 export const KeyboardScrolling: Story = {
   ...Playground,
   play: async ({ canvasElement }) => {
-    const viewport = canvasElement.querySelector<HTMLElement>("[data-slot=scroll-area-viewport]")!;
-    await waitFor(() => expect(viewport.scrollHeight).toBeGreaterThan(viewport.clientHeight));
+    const viewport = canvasElement.querySelector<HTMLElement>(
+      "[data-slot=scroll-area-viewport]",
+    )!;
+    await waitFor(() =>
+      expect(viewport.scrollHeight).toBeGreaterThan(viewport.clientHeight),
+    );
     await userEvent.tab();
     await expect(viewport).toHaveFocus();
     viewport.scrollTop = viewport.scrollHeight;
@@ -56,7 +64,11 @@ export const KeyboardScrolling: Story = {
 
 export const Horizontal: Story = {
   render: (args) => (
-    <ScrollArea {...args} className="w-96 rounded-md border" style={{ maxWidth: "100%" }}>
+    <ScrollArea
+      {...args}
+      className="w-96 rounded-md border"
+      style={{ maxWidth: "100%" }}
+    >
       <ul className="flex w-max gap-4 p-4">
         {RECIPES.concat(RECIPES).map((recipe, index) => (
           <li key={`${recipe.id}-${index}`} className="shrink-0">
@@ -65,7 +77,11 @@ export const Horizontal: Story = {
                 src={recipe.imageUrl ?? IMAGES.soup}
                 alt=""
                 className="aspect-video w-full rounded-md object-cover"
-                style={{ width: "10rem", aspectRatio: "16 / 9", objectFit: "cover" }}
+                style={{
+                  width: "10rem",
+                  aspectRatio: "16 / 9",
+                  objectFit: "cover",
+                }}
               />
               <figcaption className="pt-2 text-xs text-muted-foreground">
                 {recipe.title}

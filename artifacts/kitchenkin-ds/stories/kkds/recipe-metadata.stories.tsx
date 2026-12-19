@@ -31,8 +31,12 @@ export const Playground: Story = {};
 
 export const All: Story = {
   play: async ({ canvasElement }) => {
-    const terms = [...canvasElement.querySelectorAll("dt")].map((dt) => dt.textContent?.trim());
-    const values = [...canvasElement.querySelectorAll("dd")].map((dd) => dd.textContent);
+    const terms = [...canvasElement.querySelectorAll("dt")].map((dt) =>
+      dt.textContent?.trim(),
+    );
+    const values = [...canvasElement.querySelectorAll("dd")].map(
+      (dd) => dd.textContent,
+    );
     await expect(terms).toEqual(["Prep:", "Cook:", "Servings"]);
     await expect(values).toEqual(["15 min", "30 min", "4 servings"]);
     for (const svg of canvasElement.querySelectorAll("svg")) {
@@ -44,7 +48,9 @@ export const All: Story = {
 export const WithMachineReadableTimes: Story = {
   args: { prepDateTime: "PT15M", cookDateTime: "PT30M" },
   play: async ({ canvasElement }) => {
-    const times = [...canvasElement.querySelectorAll("time")].map((t) => t.dateTime);
+    const times = [...canvasElement.querySelectorAll("time")].map(
+      (t) => t.dateTime,
+    );
     await expect(times).toEqual(["PT15M", "PT30M"]);
   },
 };
@@ -63,7 +69,9 @@ export const CookAndServingsLabel: Story = {
 export const OneServing: Story = {
   args: { prepTime: null, cookTime: null, servings: 1 },
   play: async ({ canvasElement }) => {
-    await expect(canvasElement.querySelector("dd")).toHaveTextContent(/^1 serving$/);
+    await expect(canvasElement.querySelector("dd")).toHaveTextContent(
+      /^1 serving$/,
+    );
   },
 };
 
@@ -71,12 +79,18 @@ export const OneServing: Story = {
 export const Empty: Story = {
   args: { prepTime: null, cookTime: null, servings: null },
   play: async ({ canvasElement }) => {
-    await expect(canvasElement.querySelector("[data-slot=recipe-metadata]")).toBeNull();
+    await expect(
+      canvasElement.querySelector("[data-slot=recipe-metadata]"),
+    ).toBeNull();
   },
 };
 
 export const WrapsWhenNarrow: Story = {
-  args: { prepTime: "1 hr 15 min", cookTime: "2 hr 45 min", servings: "6 to 8 servings" },
+  args: {
+    prepTime: "1 hr 15 min",
+    cookTime: "2 hr 45 min",
+    servings: "6 to 8 servings",
+  },
   render: (args) => (
     <div className="max-w-48">
       <RecipeMetadata {...args} />

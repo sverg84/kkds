@@ -21,7 +21,10 @@ const meta = {
   // so the outline is valid.
   decorators: [
     (Story) => (
-      <article aria-labelledby="allergen-list-recipe" className="max-w-md space-y-3">
+      <article
+        aria-labelledby="allergen-list-recipe"
+        className="max-w-md space-y-3"
+      >
         <h2 id="allergen-list-recipe" className="text-xl font-semibold">
           Pasta Carbonara
         </h2>
@@ -33,7 +36,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Groups `AllergenBadge`s under a \"Contains\" name. `section` renders a `<section>` labelled by a real heading (detail pages); `inline` renders just the list, named by `title` (compact surfaces such as `RecipeCard`). Duplicates in any casing are removed. Badges are list items, so the count is announced.",
+          'Groups `AllergenBadge`s under a "Contains" name. `section` renders a `<section>` labelled by a real heading (detail pages); `inline` renders just the list, named by `title` (compact surfaces such as `RecipeCard`). Duplicates in any casing are removed. Badges are list items, so the count is announced.',
       },
     },
   },
@@ -57,7 +60,9 @@ export const Section: Story = {
 export const Inline: Story = {
   args: { variant: "inline" },
   play: async ({ canvas }) => {
-    await expect(canvas.queryByRole("heading", { name: "Contains" })).toBeNull();
+    await expect(
+      canvas.queryByRole("heading", { name: "Contains" }),
+    ).toBeNull();
     await expect(canvas.getByRole("list", { name: "Contains" })).toBeVisible();
   },
 };
@@ -77,13 +82,17 @@ export const CustomTitleAndHeadingLevel: Story = {
     </section>
   ),
   play: async ({ canvas }) => {
-    await expect(canvas.getByRole("heading", { level: 4, name: "Allergens" })).toBeVisible();
+    await expect(
+      canvas.getByRole("heading", { level: 4, name: "Allergens" }),
+    ).toBeVisible();
   },
 };
 
 /** "Dairy", "DAIRY", and "dairy" are one allergen. */
 export const DuplicatesRemoved: Story = {
-  args: { allergens: ["Dairy", "DAIRY", "dairy", "TreeNuts", "TREE_NUTS", "EGGS"] },
+  args: {
+    allergens: ["Dairy", "DAIRY", "dairy", "TreeNuts", "TREE_NUTS", "EGGS"],
+  },
   play: async ({ canvas }) => {
     await expect(canvas.getAllByRole("listitem")).toHaveLength(3);
   },
@@ -101,7 +110,9 @@ export const EmptyWithText: Story = {
 export const EmptyRendersNothing: Story = {
   args: { allergens: [] },
   play: async ({ canvasElement }) => {
-    await expect(canvasElement.querySelector("[data-slot=allergen-list]")).toBeNull();
+    await expect(
+      canvasElement.querySelector("[data-slot=allergen-list]"),
+    ).toBeNull();
   },
 };
 

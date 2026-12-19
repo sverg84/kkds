@@ -47,7 +47,11 @@ export const States: Story = {
     <div className="flex max-w-md flex-col gap-4">
       <div className="flex flex-col gap-2">
         <Label htmlFor="story-ta-filled">With a value</Label>
-        <Textarea {...args} id="story-ta-filled" defaultValue="Rich, silky, and deeply satisfying." />
+        <Textarea
+          {...args}
+          id="story-ta-filled"
+          defaultValue="Rich, silky, and deeply satisfying."
+        />
       </div>
       <div className="flex flex-col gap-2">
         <Label htmlFor="story-ta-readonly">Read-only</Label>
@@ -60,11 +64,21 @@ export const States: Story = {
       </div>
       <div className="flex flex-col gap-2">
         <Label htmlFor="story-ta-disabled">Disabled</Label>
-        <Textarea {...args} id="story-ta-disabled" disabled defaultValue="Locked while saving." />
+        <Textarea
+          {...args}
+          id="story-ta-disabled"
+          disabled
+          defaultValue="Locked while saving."
+        />
       </div>
       <div className="flex flex-col gap-2">
         <Label htmlFor="story-ta-invalid">Invalid</Label>
-        <Textarea {...args} id="story-ta-invalid" aria-invalid defaultValue="Too short" />
+        <Textarea
+          {...args}
+          id="story-ta-invalid"
+          aria-invalid
+          defaultValue="Too short"
+        />
       </div>
       <div className="flex flex-col gap-2">
         <Label htmlFor="story-ta-required">
@@ -78,10 +92,18 @@ export const States: Story = {
     </div>
   ),
   play: async ({ canvas }) => {
-    await expect(canvas.getByRole("textbox", { name: "Disabled" })).toBeDisabled();
-    await expect(canvas.getByRole("textbox", { name: "Read-only" })).toHaveAttribute("readonly");
-    await expect(canvas.getByRole("textbox", { name: "Invalid" })).toBeInvalid();
-    await expect(canvas.getByRole("textbox", { name: /Required/ })).toBeRequired();
+    await expect(
+      canvas.getByRole("textbox", { name: "Disabled" }),
+    ).toBeDisabled();
+    await expect(
+      canvas.getByRole("textbox", { name: "Read-only" }),
+    ).toHaveAttribute("readonly");
+    await expect(
+      canvas.getByRole("textbox", { name: "Invalid" }),
+    ).toBeInvalid();
+    await expect(
+      canvas.getByRole("textbox", { name: /Required/ }),
+    ).toBeRequired();
   },
 };
 
@@ -98,11 +120,15 @@ export const MultilineTyping: Story = {
 };
 
 export const LongContent: Story = {
-  args: { defaultValue: `${LONG_RECIPE.description}\n\n${LONG_RECIPE.description}` },
+  args: {
+    defaultValue: `${LONG_RECIPE.description}\n\n${LONG_RECIPE.description}`,
+  },
   play: async ({ canvas }) => {
     // Grows with content instead of clipping it behind a scrollbar.
     const textarea = canvas.getByRole("textbox", { name: "Description" });
-    await expect(textarea.scrollHeight).toBeLessThanOrEqual(textarea.clientHeight + 2);
+    await expect(textarea.scrollHeight).toBeLessThanOrEqual(
+      textarea.clientHeight + 2,
+    );
   },
 };
 

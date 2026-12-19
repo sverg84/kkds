@@ -87,17 +87,19 @@ export const AsLink: Story = {
     children: "#italian",
   },
   play: async ({ canvas }) => {
-    await expect(canvas.getByRole("link", { name: "#italian" })).toHaveAttribute(
-      "href",
-      "#tag-italian",
-    );
+    await expect(
+      canvas.getByRole("link", { name: "#italian" }),
+    ).toHaveAttribute("href", "#tag-italian");
   },
 };
 
 export const LongLabel: Story = {
   args: { children: "Gluten free on request" },
   render: (args) => (
-    <div className="flex flex-col items-start gap-2" style={{ maxWidth: "8rem" }}>
+    <div
+      className="flex flex-col items-start gap-2"
+      style={{ maxWidth: "8rem" }}
+    >
       {VARIANTS.map((variant) => (
         <Badge key={variant} {...args} variant={variant} />
       ))}

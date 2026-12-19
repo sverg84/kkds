@@ -5,7 +5,14 @@ import { expect, fn, userEvent } from "storybook/test";
 
 import { ButtonLink } from "../../src";
 
-const VARIANTS = ["default", "secondary", "outline", "ghost", "link", "destructive"] as const;
+const VARIANTS = [
+  "default",
+  "secondary",
+  "outline",
+  "ghost",
+  "link",
+  "destructive",
+] as const;
 const SIZES = ["sm", "default", "lg"] as const;
 
 /** Stories never navigate the preview iframe away. */
@@ -28,7 +35,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "A link styled as a button, for navigation (\"New recipe\", \"Back to recipes\"). Keeps the native link role, so it's announced as a link and opens with Enter (not Space). Pass your router's link through `render`. Links can't be disabled: render text or a disabled `Button` instead. Icon-only links need an `aria-label`.",
+          'A link styled as a button, for navigation ("New recipe", "Back to recipes"). Keeps the native link role, so it\'s announced as a link and opens with Enter (not Space). Pass your router\'s link through `render`. Links can\'t be disabled: render text or a disabled `Button` instead. Icon-only links need an `aria-label`.',
       },
     },
   },
@@ -43,7 +50,12 @@ export const Variants: Story = {
   render: (args) => (
     <div className="flex flex-wrap items-center gap-3">
       {VARIANTS.map((variant) => (
-        <ButtonLink key={variant} {...args} variant={variant} href={`#${variant}`}>
+        <ButtonLink
+          key={variant}
+          {...args}
+          variant={variant}
+          href={`#${variant}`}
+        >
           {variant[0].toUpperCase() + variant.slice(1)}
         </ButtonLink>
       ))}
@@ -62,10 +74,19 @@ export const Sizes: Story = {
         <div key={variant} className="flex flex-wrap items-center gap-3">
           {SIZES.map((size) => (
             <ButtonLink key={size} {...args} variant={variant} size={size}>
-              {size === "default" ? "Default" : size === "sm" ? "Small" : "Large"}
+              {size === "default"
+                ? "Default"
+                : size === "sm"
+                  ? "Small"
+                  : "Large"}
             </ButtonLink>
           ))}
-          <ButtonLink {...args} variant={variant} size="icon" aria-label="Create a recipe">
+          <ButtonLink
+            {...args}
+            variant={variant}
+            size="icon"
+            aria-label="Create a recipe"
+          >
             <Plus />
           </ButtonLink>
         </div>
@@ -100,7 +121,9 @@ export const WithIcons: Story = {
   ),
   play: async ({ canvas }) => {
     await expect(
-      canvas.getByRole("link", { name: "Original recipe (opens in a new tab)" }),
+      canvas.getByRole("link", {
+        name: "Original recipe (opens in a new tab)",
+      }),
     ).toHaveAttribute("target", "_blank");
   },
 };
@@ -113,7 +136,9 @@ export const IconOnly: Story = {
     children: <Plus />,
   },
   play: async ({ canvas }) => {
-    await expect(canvas.getByRole("link", { name: "Create a recipe" })).toBeVisible();
+    await expect(
+      canvas.getByRole("link", { name: "Create a recipe" }),
+    ).toBeVisible();
   },
 };
 
@@ -140,11 +165,12 @@ export const LinkSemantics: Story = {
 };
 
 /** Stand-in for a router link (next/link, React Router) passed through `render`. */
-const RouterLink = React.forwardRef<HTMLAnchorElement, React.ComponentProps<"a">>(
-  function RouterLink(props, ref) {
-    return <a data-router-link="" ref={ref} {...props} />;
-  },
-);
+const RouterLink = React.forwardRef<
+  HTMLAnchorElement,
+  React.ComponentProps<"a">
+>(function RouterLink(props, ref) {
+  return <a data-router-link="" ref={ref} {...props} />;
+});
 
 export const WithRouterLink: Story = {
   args: {

@@ -29,7 +29,8 @@ const ALL_RECIPES: RecipeSummary[] = [
   {
     id: "mushroom-risotto",
     title: "Mushroom Risotto",
-    description: "Silky arborio rice with wild mushrooms, white wine, and aged Parmesan.",
+    description:
+      "Silky arborio rice with wild mushrooms, white wine, and aged Parmesan.",
     imageUrl: IMAGES.soup,
     tags: ["ITALIAN", "DINNER", "VEGETARIAN"],
     allergens: ["DAIRY"],
@@ -39,7 +40,8 @@ const ALL_RECIPES: RecipeSummary[] = [
   {
     id: "avocado-toast",
     title: "Avocado Toast",
-    description: "Creamy avocado on sourdough with chilli flakes and a squeeze of lemon.",
+    description:
+      "Creamy avocado on sourdough with chilli flakes and a squeeze of lemon.",
     imageUrl: IMAGES.salad,
     tags: ["BREAKFAST", "VEGAN", "QUICK"],
     allergens: ["WHEAT"],
@@ -49,7 +51,8 @@ const ALL_RECIPES: RecipeSummary[] = [
   {
     id: "tikka-masala",
     title: "Chicken Tikka Masala",
-    description: "Tender chicken in a rich, spiced tomato-cream sauce. A Friday night favourite.",
+    description:
+      "Tender chicken in a rich, spiced tomato-cream sauce. A Friday night favourite.",
     imageUrl: IMAGES.curry,
     tags: ["INDIAN", "DINNER"],
     allergens: ["DAIRY"],
@@ -59,7 +62,8 @@ const ALL_RECIPES: RecipeSummary[] = [
   {
     id: "lemon-tart",
     title: "Lemon Tart",
-    description: "Crisp pastry and a sharp, silky lemon curd. Make it the day before.",
+    description:
+      "Crisp pastry and a sharp, silky lemon curd. Make it the day before.",
     imageUrl: IMAGES.cake,
     tags: ["DESSERT", "FRENCH", "BAKING"],
     allergens: ["DAIRY", "EGGS", "WHEAT"],
@@ -77,15 +81,20 @@ function RecipeDiscoveryPage() {
   const [visible, setVisible] = React.useState(PAGE_SIZE * 2);
   const [loading, setLoading] = React.useState(false);
   const [loadStatus, setLoadStatus] = React.useState("");
-  const [favorites, setFavorites] = React.useState<Set<string>>(() => new Set(["mango-avocado-salad"]));
+  const [favorites, setFavorites] = React.useState<Set<string>>(
+    () => new Set(["mango-avocado-salad"]),
+  );
 
   const q = query.trim().toLowerCase();
   const filtered = ALL_RECIPES.filter((recipe) => {
     const matchesQuery =
       !q ||
       recipe.title.toLowerCase().includes(q) ||
-      (recipe.tags ?? []).some((tag) => formatTagLabel(tag).toLowerCase().includes(q));
-    const matchesCategory = category === "ALL" || (recipe.tags ?? []).includes(category);
+      (recipe.tags ?? []).some((tag) =>
+        formatTagLabel(tag).toLowerCase().includes(q),
+      );
+    const matchesCategory =
+      category === "ALL" || (recipe.tags ?? []).includes(category);
     return matchesQuery && matchesCategory;
   });
   const shown = filtered.slice(0, visible);
@@ -154,9 +163,14 @@ function RecipeDiscoveryPage() {
         </ToggleGroup>
       </div>
 
-      <section aria-labelledby="results-heading" className="flex flex-col gap-4">
+      <section
+        aria-labelledby="results-heading"
+        className="flex flex-col gap-4"
+      >
         <h2 id="results-heading" className="text-xl font-semibold">
-          {category === "ALL" ? "All recipes" : `${formatTagLabel(category)} recipes`}
+          {category === "ALL"
+            ? "All recipes"
+            : `${formatTagLabel(category)} recipes`}
         </h2>
 
         {filtered.length === 0 ? (
@@ -166,9 +180,13 @@ function RecipeDiscoveryPage() {
                 <Search aria-hidden="true" />
               </EmptyMedia>
               <EmptyTitle render={<h3 />}>
-                {q ? `No recipes match “${query.trim()}”` : "No recipes in this category yet"}
+                {q
+                  ? `No recipes match “${query.trim()}”`
+                  : "No recipes in this category yet"}
               </EmptyTitle>
-              <EmptyDescription>Try a different ingredient or browse by category.</EmptyDescription>
+              <EmptyDescription>
+                Try a different ingredient or browse by category.
+              </EmptyDescription>
             </EmptyHeader>
             <EmptyContent>
               <Button variant="outline" onClick={reset}>
@@ -243,12 +261,16 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {
   play: async ({ canvas }) => {
     await expect(canvas.getByRole("main")).toBeInTheDocument();
-    await expect(canvas.getByRole("heading", { level: 1, name: "Discover recipes" })).toBeVisible();
+    await expect(
+      canvas.getByRole("heading", { level: 1, name: "Discover recipes" }),
+    ).toBeVisible();
     await expect(canvas.getByRole("search")).toBeInTheDocument();
     await expect(canvas.getAllByRole("heading", { level: 3 })).toHaveLength(6);
     // Each card's favorite toggle is a separate control, named for its recipe.
     await expect(
-      canvas.getByRole("button", { name: "Save Mango Avocado Salad to favorites" }),
+      canvas.getByRole("button", {
+        name: "Save Mango Avocado Salad to favorites",
+      }),
     ).toHaveAttribute("aria-pressed", "true");
   },
 };
@@ -260,8 +282,13 @@ export const Mobile: Story = {
 export const SearchAndFavorite: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await userEvent.type(canvas.getByRole("searchbox", { name: "Search recipes" }), "curry");
-    await waitFor(() => expect(canvas.getAllByRole("heading", { level: 3 })).toHaveLength(1));
+    await userEvent.type(
+      canvas.getByRole("searchbox", { name: "Search recipes" }),
+      "curry",
+    );
+    await waitFor(() =>
+      expect(canvas.getAllByRole("heading", { level: 3 })).toHaveLength(1),
+    );
     const favorite = canvas.getByRole("button", {
       name: "Save Weeknight Chickpea Curry to favorites",
     });
@@ -274,8 +301,12 @@ export const FilterByCategory: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await userEvent.click(canvas.getByRole("button", { name: "Dessert" }));
-    await expect(canvas.getByRole("heading", { level: 2, name: "Dessert recipes" })).toBeVisible();
-    await waitFor(() => expect(canvas.getAllByRole("heading", { level: 3 })).toHaveLength(2));
+    await expect(
+      canvas.getByRole("heading", { level: 2, name: "Dessert recipes" }),
+    ).toBeVisible();
+    await waitFor(() =>
+      expect(canvas.getAllByRole("heading", { level: 3 })).toHaveLength(2),
+    );
   },
 };
 
@@ -285,19 +316,30 @@ export const NoResults: Story = {
     const input = canvas.getByRole("searchbox", { name: "Search recipes" });
     await userEvent.type(input, "quinoa");
     await expect(
-      await canvas.findByRole("heading", { level: 3, name: "No recipes match “quinoa”" }),
+      await canvas.findByRole("heading", {
+        level: 3,
+        name: "No recipes match “quinoa”",
+      }),
     ).toBeVisible();
-    await userEvent.click(canvas.getByRole("button", { name: "Clear filters" }));
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Clear filters" }),
+    );
     await expect(input).toHaveValue("");
-    await waitFor(() => expect(canvas.getAllByRole("heading", { level: 3 })).toHaveLength(6));
+    await waitFor(() =>
+      expect(canvas.getAllByRole("heading", { level: 3 })).toHaveLength(6),
+    );
   },
 };
 
 export const LoadAllPages: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await userEvent.click(canvas.getByRole("button", { name: "Load more recipes" }));
-    await waitFor(() => expect(canvas.getAllByRole("heading", { level: 3 })).toHaveLength(9));
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Load more recipes" }),
+    );
+    await waitFor(() =>
+      expect(canvas.getAllByRole("heading", { level: 3 })).toHaveLength(9),
+    );
     await waitFor(() =>
       expect(canvasElement.ownerDocument.activeElement).toHaveTextContent(
         "You've seen every recipe.",

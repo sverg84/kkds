@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, userEvent, waitFor, within } from "storybook/test";
 
 import { Button, useToast } from "../../src";
+import { knownA11yIssue } from "../known-a11y-issues";
 
 interface ToastTriggerProps {
   /** Text of the trigger button. */
@@ -67,7 +68,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Brief, non-blocking notifications. Wrap the app once in `ToastProvider` and call `useToast().add({ title, description, actionProps, type, priority })`. Toasts are announced in a live region (assertively with `priority: \"high\"`); timers pause while hovered or focused; F6 moves focus into the toasts; every toast has a labelled Dismiss button. Never put the only path to an action in a toast.",
+          'Brief, non-blocking notifications. Wrap the app once in `ToastProvider` and call `useToast().add({ title, description, actionProps, type, priority })`. Toasts are announced in a live region (assertively with `priority: "high"`); timers pause while hovered or focused; F6 moves focus into the toasts; every toast has a labelled Dismiss button. Never put the only path to an action in a toast.',
       },
     },
   },
@@ -91,12 +92,16 @@ export const ShowsMessage: Story = {
     // The toast is rendered inside the labelled notifications region.
     const region = await body.findByRole("region", { name: "Notifications" });
     await waitFor(() => expect(region).toHaveTextContent("Recipe saved"));
-    await expect(region).toHaveTextContent("Pasta Carbonara is in your recipes.");
+    await expect(region).toHaveTextContent(
+      "Pasta Carbonara is in your recipes.",
+    );
 
     // Base UI keeps Dismiss out of the announcement until focus enters the
     // toasts; F6 moves focus there, and the close button is labelled.
     await userEvent.keyboard("{F6}");
-    const close = await body.findByRole("button", { name: "Dismiss notification" });
+    const close = await body.findByRole("button", {
+      name: "Dismiss notification",
+    });
     await expect(close).toHaveAccessibleName("Dismiss notification");
     // Wait out the enter transition (it starts at opacity 0).
     await waitFor(() => expect(close).toBeVisible());
@@ -108,9 +113,15 @@ export const Dismiss: Story = {
     const body = page(canvasElement);
     await userEvent.click(canvas.getByRole("button", { name: "Save recipe" }));
     await userEvent.keyboard("{F6}");
-    const close = await body.findByRole("button", { name: "Dismiss notification" });
+    const close = await body.findByRole("button", {
+      name: "Dismiss notification",
+    });
     await userEvent.click(close);
-    await waitFor(() => expect(body.queryByText("Pasta Carbonara is in your recipes.")).toBeNull());
+    await waitFor(() =>
+      expect(
+        body.queryByText("Pasta Carbonara is in your recipes."),
+      ).toBeNull(),
+    );
   },
 };
 
@@ -123,19 +134,22 @@ export const WithAction: Story = {
   },
   play: async ({ canvas, canvasElement }) => {
     const body = page(canvasElement);
-    await userEvent.click(canvas.getByRole("button", { name: "Remove from favorites" }));
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Remove from favorites" }),
+    );
     await userEvent.keyboard("{F6}");
     const undo = await body.findByRole("button", { name: "Undo" });
     await userEvent.click(undo);
     await waitFor(() =>
-      expect(body.getByRole("region", { name: "Notifications" })).toHaveTextContent(
-        "Restored to favorites",
-      ),
+      expect(
+        body.getByRole("region", { name: "Notifications" }),
+      ).toHaveTextContent("Restored to favorites"),
     );
   },
 };
 
 export const ErrorToast: Story = {
+  parameters: knownA11yIssue("toast-high-priority-hidden-focusable"),
   args: {
     trigger: "Upload photo",
     title: "Upload failed",
@@ -149,7 +163,9 @@ export const ErrorToast: Story = {
     const region = await body.findByRole("region", { name: "Notifications" });
     await waitFor(() => expect(region).toHaveTextContent("Upload failed"));
     await expect(
-      canvasElement.ownerDocument.querySelector("[data-slot=toast][data-type=error]"),
+      canvasElement.ownerDocument.querySelector(
+        "[data-slot=toast][data-type=error]",
+      ),
     ).not.toBeNull();
   },
 };
@@ -164,10 +180,13 @@ export const Stacked: Story = {
     await userEvent.click(button);
     await waitFor(() =>
       expect(
-        canvasElement.ownerDocument.querySelectorAll("[data-slot=toast]").length,
+        canvasElement.ownerDocument.querySelectorAll("[data-slot=toast]")
+          .length,
       ).toBeGreaterThanOrEqual(3),
     );
-    await expect(body.getByRole("region", { name: "Notifications" })).toBeInTheDocument();
+    await expect(
+      body.getByRole("region", { name: "Notifications" }),
+    ).toBeInTheDocument();
   },
 };
 
@@ -176,9 +195,9 @@ export const Mobile: Story = {
   play: async ({ canvas, canvasElement }) => {
     await userEvent.click(canvas.getByRole("button", { name: "Save recipe" }));
     await waitFor(() =>
-      expect(page(canvasElement).getByRole("region", { name: "Notifications" })).toHaveTextContent(
-        "Recipe saved",
-      ),
+      expect(
+        page(canvasElement).getByRole("region", { name: "Notifications" }),
+      ).toHaveTextContent("Recipe saved"),
     );
   },
 };

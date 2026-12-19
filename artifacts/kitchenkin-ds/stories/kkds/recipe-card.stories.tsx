@@ -25,7 +25,9 @@ function cardProps(recipe: RecipeFixture): RecipeCardProps {
 }
 
 const [CARBONARA, SALAD, CURRY, LAVA_CAKE] = RECIPES;
-const HEADING_LEVELS = [2, 3, 4, 5, 6] as const satisfies readonly RecipeCardHeadingLevel[];
+const HEADING_LEVELS = [
+  2, 3, 4, 5, 6,
+] as const satisfies readonly RecipeCardHeadingLevel[];
 
 const meta = {
   title: "KitchenKin/RecipeCard",
@@ -60,7 +62,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "The primary recipe content unit. With `href`, one stretched link covers the card, named by the title (`aria-labelledby` when `id` is set, otherwise visually hidden \"View recipe: {title}\"). The photo is decorative. Put controls such as `FavoriteButton` in `action`, which sits above the link and outside it (no nested interactive elements). Match `headingLevel` to the page outline. Always render in the grid `grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3`.",
+          'The primary recipe content unit. With `href`, one stretched link covers the card, named by the title (`aria-labelledby` when `id` is set, otherwise visually hidden "View recipe: {title}"). The photo is decorative. Put controls such as `FavoriteButton` in `action`, which sits above the link and outside it (no nested interactive elements). Match `headingLevel` to the page outline. Always render in the grid `grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3`.',
       },
     },
   },
@@ -107,9 +109,13 @@ export const WithAllergens: Story = {
   },
   play: async ({ canvas }) => {
     const tags = canvas.getByRole("list", { name: "Tags" });
-    await expect(tags.querySelectorAll("[data-slot=dietary-badge]")).toHaveLength(2);
+    await expect(
+      tags.querySelectorAll("[data-slot=dietary-badge]"),
+    ).toHaveLength(2);
     const contains = canvas.getByRole("list", { name: "Contains" });
-    await expect(contains.querySelectorAll("[data-slot=allergen-badge]")).toHaveLength(3);
+    await expect(
+      contains.querySelectorAll("[data-slot=allergen-badge]"),
+    ).toHaveLength(3);
   },
 };
 
@@ -121,7 +127,9 @@ export const NoDescriptionOrTimes: Story = {
 export const WithHref: Story = {
   args: { href: `#recipe/${CARBONARA.id}` },
   play: async ({ canvas }) => {
-    const link = canvas.getByRole("link", { name: "View recipe: Pasta Carbonara" });
+    const link = canvas.getByRole("link", {
+      name: "View recipe: Pasta Carbonara",
+    });
     await expect(link).toHaveAttribute("href", `#recipe/${CARBONARA.id}`);
     await expect(canvas.getAllByRole("link")).toHaveLength(1);
     // The photo is decorative: the title names the card.
@@ -135,7 +143,10 @@ export const WithHref: Story = {
 export const WithIdLabelledLink: Story = {
   args: { id: CARBONARA.id, href: `#recipe/${CARBONARA.id}` },
   play: async ({ canvas }) => {
-    const heading = canvas.getByRole("heading", { level: 3, name: CARBONARA.title });
+    const heading = canvas.getByRole("heading", {
+      level: 3,
+      name: CARBONARA.title,
+    });
     const link = canvas.getByRole("link", { name: CARBONARA.title });
     await expect(link).toHaveAttribute("aria-labelledby", heading.id);
     // One naming strategy only: no hidden text when labelled by the title.
@@ -173,7 +184,9 @@ export const WithAction: Story = {
 export const WithoutLink: Story = {
   play: async ({ canvas }) => {
     await expect(canvas.queryByRole("link")).toBeNull();
-    await expect(canvas.getByRole("heading", { name: CARBONARA.title })).toBeVisible();
+    await expect(
+      canvas.getByRole("heading", { name: CARBONARA.title }),
+    ).toBeVisible();
   },
 };
 
@@ -204,7 +217,10 @@ export const HeadingLevels: Story = {
   play: async ({ canvas }) => {
     for (const level of HEADING_LEVELS) {
       await expect(
-        canvas.getByRole("heading", { level, name: `${CARBONARA.title} (h${level})` }),
+        canvas.getByRole("heading", {
+          level,
+          name: `${CARBONARA.title} (h${level})`,
+        }),
       ).toBeVisible();
     }
   },

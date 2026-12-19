@@ -43,15 +43,25 @@ type Story = StoryObj<typeof meta>;
 export const Playground: Story = {
   render: (args) => (
     <Popover {...args}>
-      <PopoverTrigger render={<Button variant="outline" />}>Adjust servings</PopoverTrigger>
+      <PopoverTrigger render={<Button variant="outline" />}>
+        Adjust servings
+      </PopoverTrigger>
       <PopoverContent>
         <PopoverHeader>
           <PopoverTitle>Servings</PopoverTitle>
-          <PopoverDescription>Ingredient amounts scale to match.</PopoverDescription>
+          <PopoverDescription>
+            Ingredient amounts scale to match.
+          </PopoverDescription>
         </PopoverHeader>
         <Field orientation="horizontal">
           <FieldLabel>People</FieldLabel>
-          <FieldControl render={<Input />} type="number" min={1} max={24} defaultValue={4} />
+          <FieldControl
+            render={<Input />}
+            type="number"
+            min={1}
+            max={24}
+            defaultValue={4}
+          />
         </Field>
       </PopoverContent>
     </Popover>
@@ -72,10 +82,17 @@ export const OpenAndClose: Story = {
     await userEvent.keyboard("{Enter}");
 
     const popover = await body.findByRole("dialog", { name: "Servings" });
-    await expect(popover).toHaveAccessibleDescription("Ingredient amounts scale to match.");
-    await expect(args.onOpenChange).toHaveBeenCalledWith(true, expect.anything());
+    await expect(popover).toHaveAccessibleDescription(
+      "Ingredient amounts scale to match.",
+    );
+    await expect(args.onOpenChange).toHaveBeenCalledWith(
+      true,
+      expect.anything(),
+    );
     await expect(trigger).toHaveAttribute("aria-expanded", "true");
-    await waitFor(() => expect(popover).toContainElement(document.activeElement as HTMLElement));
+    await waitFor(() =>
+      expect(popover).toContainElement(document.activeElement as HTMLElement),
+    );
 
     const input = within(popover).getByRole("spinbutton", { name: "People" });
     await userEvent.clear(input);
@@ -94,11 +111,15 @@ export const ClickOutside: Story = {
   render: (args) => (
     <div className="flex flex-col items-start gap-6">
       <Popover {...args}>
-        <PopoverTrigger render={<Button variant="outline" />}>Adjust servings</PopoverTrigger>
+        <PopoverTrigger render={<Button variant="outline" />}>
+          Adjust servings
+        </PopoverTrigger>
         <PopoverContent>
           <PopoverHeader>
             <PopoverTitle>Servings</PopoverTitle>
-            <PopoverDescription>Ingredient amounts scale to match.</PopoverDescription>
+            <PopoverDescription>
+              Ingredient amounts scale to match.
+            </PopoverDescription>
           </PopoverHeader>
         </PopoverContent>
       </Popover>
@@ -108,7 +129,9 @@ export const ClickOutside: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const body = within(document.body);
-    await userEvent.click(canvas.getByRole("button", { name: "Adjust servings" }));
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Adjust servings" }),
+    );
     await body.findByRole("dialog", { name: "Servings" });
     await userEvent.click(canvas.getByText("Ingredients for 4 people"));
     await waitFor(() => expect(body.queryByRole("dialog")).toBeNull());
@@ -118,7 +141,10 @@ export const ClickOutside: Story = {
 /** Placement on each side of the trigger. Open one to see it. */
 export const Sides: Story = {
   render: (args) => (
-    <div className="flex flex-wrap items-center gap-3" style={{ padding: "6rem 1rem" }}>
+    <div
+      className="flex flex-wrap items-center gap-3"
+      style={{ padding: "6rem 1rem" }}
+    >
       {SIDES.map((side) => (
         <Popover key={side} {...args}>
           <PopoverTrigger render={<Button variant="outline" />}>
@@ -127,7 +153,9 @@ export const Sides: Story = {
           <PopoverContent side={side} className="w-56">
             <PopoverHeader>
               <PopoverTitle>Opens {side}</PopoverTitle>
-              <PopoverDescription>Flips if there isn't room.</PopoverDescription>
+              <PopoverDescription>
+                Flips if there isn't room.
+              </PopoverDescription>
             </PopoverHeader>
           </PopoverContent>
         </Popover>
@@ -137,9 +165,14 @@ export const Sides: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await userEvent.click(canvas.getByRole("button", { name: "Right" }));
-    const popover = await within(document.body).findByRole("dialog", { name: "Opens right" });
+    const popover = await within(document.body).findByRole("dialog", {
+      name: "Opens right",
+    });
     await waitFor(() =>
-      expect(popover).toHaveAttribute("data-side", expect.stringMatching(/right|left/)),
+      expect(popover).toHaveAttribute(
+        "data-side",
+        expect.stringMatching(/right|left/),
+      ),
     );
   },
 };
@@ -151,13 +184,16 @@ export const IconTrigger: Story = {
       <span>Prep time</span>
       <Popover {...args}>
         <PopoverTrigger
-          render={<Button variant="ghost" size="icon" aria-label="About prep time" />}
+          render={
+            <Button variant="ghost" size="icon" aria-label="About prep time" />
+          }
         >
           <Info />
         </PopoverTrigger>
         <PopoverContent side="top" className="w-64">
           <PopoverDescription>
-            Hands-on time before cooking starts: chopping, measuring and marinating.
+            Hands-on time before cooking starts: chopping, measuring and
+            marinating.
           </PopoverDescription>
         </PopoverContent>
       </Popover>
@@ -167,7 +203,9 @@ export const IconTrigger: Story = {
     const canvas = within(canvasElement);
     const trigger = canvas.getByRole("button", { name: "About prep time" });
     await userEvent.click(trigger);
-    await within(document.body).findByText(/Hands-on time before cooking starts/);
+    await within(document.body).findByText(
+      /Hands-on time before cooking starts/,
+    );
     await userEvent.keyboard("{Escape}");
     await waitFor(() => expect(trigger).toHaveFocus());
   },

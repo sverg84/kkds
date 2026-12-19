@@ -1,5 +1,11 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { AlignCenter, AlignLeft, AlignRight, LayoutGrid, List } from "lucide-react";
+import {
+  AlignCenter,
+  AlignLeft,
+  AlignRight,
+  LayoutGrid,
+  List,
+} from "lucide-react";
 import * as React from "react";
 import { expect, fn, userEvent } from "storybook/test";
 
@@ -73,7 +79,10 @@ export const SingleChoice: Story = {
     // Single mode: pressing one releases the other.
     await expect(right).toHaveAttribute("aria-pressed", "true");
     await expect(left).toHaveAttribute("aria-pressed", "false");
-    await expect(args.onValueChange).toHaveBeenLastCalledWith(["right"], expect.anything());
+    await expect(args.onValueChange).toHaveBeenLastCalledWith(
+      ["right"],
+      expect.anything(),
+    );
   },
 };
 
@@ -129,7 +138,9 @@ export const RovingFocus: Story = {
 
     // Tab leaves the group instead of visiting every item.
     await userEvent.tab();
-    await expect(canvas.getByRole("button", { name: "Next field" })).toHaveFocus();
+    await expect(
+      canvas.getByRole("button", { name: "Next field" }),
+    ).toHaveFocus();
 
     // Shift+Tab returns to the last focused item, not the first.
     await userEvent.tab({ shift: true });
@@ -204,7 +215,9 @@ export const DisabledItem: Story = {
   ),
   play: async ({ canvas }) => {
     await userEvent.tab();
-    await expect(canvas.getByRole("button", { name: "Breakfast" })).toHaveFocus();
+    await expect(
+      canvas.getByRole("button", { name: "Breakfast" }),
+    ).toHaveFocus();
     // Arrow keys skip the disabled item.
     await userEvent.keyboard("{ArrowRight}");
     await expect(canvas.getByRole("button", { name: "Dinner" })).toHaveFocus();
@@ -215,7 +228,9 @@ export const Vertical: Story = {
   args: { orientation: "vertical", className: "flex-col items-stretch" },
   play: async ({ canvas }) => {
     await userEvent.tab();
-    await expect(canvas.getByRole("button", { name: "Breakfast" })).toHaveFocus();
+    await expect(
+      canvas.getByRole("button", { name: "Breakfast" }),
+    ).toHaveFocus();
     await userEvent.keyboard("{ArrowDown}");
     await expect(canvas.getByRole("button", { name: "Lunch" })).toHaveFocus();
   },
@@ -250,7 +265,9 @@ export const Controlled: Story = {
   },
   play: async ({ canvas }) => {
     await userEvent.click(canvas.getByRole("button", { name: "List" }));
-    await expect(canvas.getByTestId("status")).toHaveTextContent("Layout: list");
+    await expect(canvas.getByTestId("status")).toHaveTextContent(
+      "Layout: list",
+    );
   },
 };
 

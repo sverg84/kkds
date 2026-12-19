@@ -25,7 +25,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Loading placeholder that matches `RecipeCard` exactly, so content loading in causes no layout shift. `count > 1` renders the standard 1 → 2 → 3 column grid. The root is a polite `role=\"status\"` with visually hidden `label` text; the shapes are `aria-hidden`.",
+          'Loading placeholder that matches `RecipeCard` exactly, so content loading in causes no layout shift. `count > 1` renders the standard 1 → 2 → 3 column grid. The root is a polite `role="status"` with visually hidden `label` text; the shapes are `aria-hidden`.',
       },
     },
   },
@@ -38,9 +38,13 @@ export const Playground: Story = {};
 
 export const Single: Story = {
   play: async ({ canvas, canvasElement }) => {
-    await expect(canvas.getByRole("status")).toHaveTextContent("Loading recipes");
+    await expect(canvas.getByRole("status")).toHaveTextContent(
+      "Loading recipes",
+    );
     await expect(
-      canvasElement.querySelector("[data-slot=recipe-card-skeleton] > [aria-hidden=true]"),
+      canvasElement.querySelector(
+        "[data-slot=recipe-card-skeleton] > [aria-hidden=true]",
+      ),
     ).not.toBeNull();
   },
 };
@@ -50,7 +54,9 @@ export const Count: Story = {
   play: async ({ canvas, canvasElement }) => {
     // One status for the whole grid, not one per card.
     await expect(canvas.getAllByRole("status")).toHaveLength(1);
-    await expect(canvasElement.querySelectorAll("[data-slot=card]")).toHaveLength(6);
+    await expect(
+      canvasElement.querySelectorAll("[data-slot=card]"),
+    ).toHaveLength(6);
   },
 };
 
@@ -62,7 +68,9 @@ export const CountOnMobile: Story = {
 export const CustomLabel: Story = {
   args: { label: "Loading your favorites" },
   play: async ({ canvas }) => {
-    await expect(canvas.getByRole("status")).toHaveTextContent("Loading your favorites");
+    await expect(canvas.getByRole("status")).toHaveTextContent(
+      "Loading your favorites",
+    );
   },
 };
 
@@ -77,7 +85,14 @@ export const NextToRecipeCard: Story = {
       <h2 id="skeleton-compare" className="text-xl font-semibold">
         Recipes
       </h2>
-      <div style={{ display: "flex", flexWrap: "wrap", alignItems: "flex-start", gap: "1.5rem" }}>
+      <div
+        style={{
+          display: "flex",
+          flexWrap: "wrap",
+          alignItems: "flex-start",
+          gap: "1.5rem",
+        }}
+      >
         {/* Inline widths: the comparison must not depend on story-only utilities. */}
         <div style={{ width: "20rem" }} data-testid="real">
           <RecipeCard
@@ -94,7 +109,9 @@ export const NextToRecipeCard: Story = {
   ),
   play: async ({ canvas }) => {
     const real = canvas.getByTestId("real").querySelector("[data-slot=card]")!;
-    const skeleton = canvas.getByTestId("skeleton").querySelector("[data-slot=card]")!;
+    const skeleton = canvas
+      .getByTestId("skeleton")
+      .querySelector("[data-slot=card]")!;
     const realHeight = real.getBoundingClientRect().height;
     const skeletonHeight = skeleton.getBoundingClientRect().height;
     await expect(skeletonHeight).toBeCloseTo(realHeight, 0);

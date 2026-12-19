@@ -12,9 +12,13 @@ import {
 import { STEPS } from "../fixtures";
 
 const liveText = (root: HTMLElement) =>
-  [...root.querySelectorAll("[aria-live]")].map((el) => el.textContent).join(" ");
+  [...root.querySelectorAll("[aria-live]")]
+    .map((el) => el.textContent)
+    .join(" ");
 
-const FILLED: StepEditorItem[] = STEPS.map(({ instruction }) => ({ instruction }));
+const FILLED: StepEditorItem[] = STEPS.map(({ instruction }) => ({
+  instruction,
+}));
 
 function stepErrors(step: StepEditorItem): RepeatableFieldRowErrors {
   return {
@@ -62,7 +66,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Numbered instruction rows on top of `RepeatableFieldList`. Each textarea is named \"Step 3\" (the visible number is decorative), remove buttons include the start of the step text, and row errors are linked to the textarea and announced politely.",
+          'Numbered instruction rows on top of `RepeatableFieldList`. Each textarea is named "Step 3" (the visible number is decorative), remove buttons include the start of the step text, and row errors are linked to the textarea and announced politely.',
       },
     },
   },
@@ -79,9 +83,15 @@ export const Empty: Story = {
     description: "One action per step reads best while cooking.",
   },
   play: async ({ canvas }) => {
-    await expect(canvas.getByRole("group", { name: "Instructions" })).toBeInTheDocument();
-    await expect(canvas.getByRole("textbox", { name: "Step 1" })).toHaveValue("");
-    await expect(canvas.getByRole("button", { name: "Remove step 1" })).toBeDisabled();
+    await expect(
+      canvas.getByRole("group", { name: "Instructions" }),
+    ).toBeInTheDocument();
+    await expect(canvas.getByRole("textbox", { name: "Step 1" })).toHaveValue(
+      "",
+    );
+    await expect(
+      canvas.getByRole("button", { name: "Remove step 1" }),
+    ).toBeDisabled();
   },
 };
 
@@ -89,7 +99,9 @@ export const Filled: Story = {
   play: async ({ canvas }) => {
     // Long steps are shortened in the Remove button's name.
     await expect(
-      canvas.getByRole("button", { name: /^Remove step 1: Bring a large pot of .*…$/ }),
+      canvas.getByRole("button", {
+        name: /^Remove step 1: Bring a large pot of .*…$/,
+      }),
     ).toBeInTheDocument();
   },
 };
@@ -107,19 +119,23 @@ export const FromStrings: Story = {
 
 export const RowErrors: Story = {
   args: {
-    steps: [{ instruction: "Boil the pasta in salted water." }, { instruction: "" }, { instruction: "Stir" }],
+    steps: [
+      { instruction: "Boil the pasta in salted water." },
+      { instruction: "" },
+      { instruction: "Stir" },
+    ],
     getRowErrors: stepErrors,
   },
   play: async ({ canvas }) => {
     const step2 = canvas.getByRole("textbox", { name: "Step 2" });
     await expect(step2).toHaveAttribute("aria-invalid", "true");
     await expect(step2).toHaveAccessibleDescription("Describe this step.");
-    await expect(canvas.getByRole("textbox", { name: "Step 3" })).toHaveAccessibleDescription(
-      "Add a little more detail.",
-    );
-    await expect(canvas.getByRole("textbox", { name: "Step 1" })).not.toHaveAttribute(
-      "aria-invalid",
-    );
+    await expect(
+      canvas.getByRole("textbox", { name: "Step 3" }),
+    ).toHaveAccessibleDescription("Add a little more detail.");
+    await expect(
+      canvas.getByRole("textbox", { name: "Step 1" }),
+    ).not.toHaveAttribute("aria-invalid");
 
     await userEvent.type(step2, "Crisp the guanciale.");
     await expect(step2).not.toHaveAttribute("aria-invalid");
@@ -138,8 +154,14 @@ export const AddAndRemove: Story = {
     );
 
     // Removing the last row moves focus to the previous row.
-    await userEvent.click(canvas.getByRole("button", { name: /^Remove step 5/ }));
-    await waitFor(() => expect(canvas.getByRole("textbox", { name: "Step 4" })).toHaveFocus());
-    await waitFor(() => expect(liveText(canvasElement)).toContain("Step 5 removed. 4 steps."));
+    await userEvent.click(
+      canvas.getByRole("button", { name: /^Remove step 5/ }),
+    );
+    await waitFor(() =>
+      expect(canvas.getByRole("textbox", { name: "Step 4" })).toHaveFocus(),
+    );
+    await waitFor(() =>
+      expect(liveText(canvasElement)).toContain("Step 5 removed. 4 steps."),
+    );
   },
 };

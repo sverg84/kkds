@@ -4,7 +4,14 @@ import { expect, fn, userEvent, within } from "storybook/test";
 
 import { Button } from "../../src";
 
-const VARIANTS = ["default", "secondary", "outline", "ghost", "link", "destructive"] as const;
+const VARIANTS = [
+  "default",
+  "secondary",
+  "outline",
+  "ghost",
+  "link",
+  "destructive",
+] as const;
 const SIZES = ["sm", "default", "lg"] as const;
 
 const meta = {
@@ -55,10 +62,19 @@ export const Sizes: Story = {
         <div key={variant} className="flex flex-wrap items-center gap-3">
           {SIZES.map((size) => (
             <Button key={size} {...args} variant={variant} size={size}>
-              {size === "default" ? "Default" : size === "sm" ? "Small" : "Large"}
+              {size === "default"
+                ? "Default"
+                : size === "sm"
+                  ? "Small"
+                  : "Large"}
             </Button>
           ))}
-          <Button {...args} variant={variant} size="icon" aria-label="Email recipe">
+          <Button
+            {...args}
+            variant={variant}
+            size="icon"
+            aria-label="Email recipe"
+          >
             <Mail />
           </Button>
         </div>
@@ -92,7 +108,9 @@ export const IconOnly: Story = {
   },
   play: async ({ canvas }) => {
     // The accessible name comes from aria-label; the icon is decorative.
-    await expect(canvas.getByRole("button", { name: "Email recipe" })).toBeVisible();
+    await expect(
+      canvas.getByRole("button", { name: "Email recipe" }),
+    ).toBeVisible();
   },
 };
 
@@ -123,7 +141,9 @@ export const Loading: Story = {
 };
 
 export const LongLabel: Story = {
-  args: { children: "Add every ingredient from this recipe to my shopping list" },
+  args: {
+    children: "Add every ingredient from this recipe to my shopping list",
+  },
   render: (args) => (
     <div className="max-w-xs">
       <Button {...args} />

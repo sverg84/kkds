@@ -5,11 +5,15 @@ import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 import { ServingsStepper, type ServingsStepperProps } from "../../src";
 
 const liveText = (root: HTMLElement) =>
-  [...root.querySelectorAll("[aria-live]")].map((el) => el.textContent).join(" ");
+  [...root.querySelectorAll("[aria-live]")]
+    .map((el) => el.textContent)
+    .join(" ");
 
 /** Keeps the value in state so the controls and the buttons stay in sync. */
 function Controlled(props: ServingsStepperProps) {
-  const [value, setValue] = React.useState(props.value ?? props.defaultValue ?? 4);
+  const [value, setValue] = React.useState(
+    props.value ?? props.defaultValue ?? 4,
+  );
   return (
     <ServingsStepper
       {...props}
@@ -45,7 +49,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "A number field with − / + buttons for choosing servings. Typing, Arrow Up/Down, and Home/End work on the input; the buttons are named \"Decrease servings\" / \"Increase servings\" and their changes are announced politely (\"6 servings\"). The buttons disable at `min` and `max`.",
+          'A number field with − / + buttons for choosing servings. Typing, Arrow Up/Down, and Home/End work on the input; the buttons are named "Decrease servings" / "Increase servings" and their changes are announced politely ("6 servings"). The buttons disable at `min` and `max`.',
       },
     },
   },
@@ -62,16 +66,26 @@ export const IncrementAndDecrement: Story = {
     const input = canvas.getByRole("textbox", { name: "Servings" });
     await expect(input).toHaveValue("4");
 
-    await userEvent.click(canvas.getByRole("button", { name: "Increase servings" }));
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Increase servings" }),
+    );
     await expect(input).toHaveValue("5");
     await expect(args.onValueChange).toHaveBeenLastCalledWith(5);
-    await waitFor(() => expect(liveText(canvasElement)).toContain("5 servings"));
+    await waitFor(() =>
+      expect(liveText(canvasElement)).toContain("5 servings"),
+    );
 
-    await userEvent.click(canvas.getByRole("button", { name: "Decrease servings" }));
-    await userEvent.click(canvas.getByRole("button", { name: "Decrease servings" }));
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Decrease servings" }),
+    );
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Decrease servings" }),
+    );
     await expect(input).toHaveValue("3");
     await expect(args.onValueChange).toHaveBeenLastCalledWith(3);
-    await waitFor(() => expect(liveText(canvasElement)).toContain("3 servings"));
+    await waitFor(() =>
+      expect(liveText(canvasElement)).toContain("3 servings"),
+    );
   },
 };
 
@@ -95,9 +109,13 @@ export const AtMinimum: Story = {
     const canvas = within(canvasElement);
     const decrease = canvas.getByRole("button", { name: "Decrease servings" });
     await expect(decrease).toBeDisabled();
-    await expect(canvas.getByRole("button", { name: "Increase servings" })).toBeEnabled();
+    await expect(
+      canvas.getByRole("button", { name: "Increase servings" }),
+    ).toBeEnabled();
     // The announcement uses the singular.
-    await userEvent.click(canvas.getByRole("button", { name: "Increase servings" }));
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Increase servings" }),
+    );
     await userEvent.click(decrease);
     await waitFor(() => expect(liveText(canvasElement)).toContain("1 serving"));
   },
@@ -106,8 +124,12 @@ export const AtMinimum: Story = {
 export const AtMaximum: Story = {
   args: { value: 12 },
   play: async ({ canvas }) => {
-    await expect(canvas.getByRole("button", { name: "Increase servings" })).toBeDisabled();
-    await expect(canvas.getByRole("button", { name: "Decrease servings" })).toBeEnabled();
+    await expect(
+      canvas.getByRole("button", { name: "Increase servings" }),
+    ).toBeDisabled();
+    await expect(
+      canvas.getByRole("button", { name: "Decrease servings" }),
+    ).toBeEnabled();
   },
 };
 
@@ -115,7 +137,9 @@ export const HiddenLabel: Story = {
   args: { hideLabel: true },
   play: async ({ canvas }) => {
     // Visually hidden but still the input's accessible name.
-    await expect(canvas.getByRole("textbox", { name: "Servings" })).toBeInTheDocument();
+    await expect(
+      canvas.getByRole("textbox", { name: "Servings" }),
+    ).toBeInTheDocument();
   },
 };
 
@@ -123,12 +147,17 @@ export const CustomLabel: Story = {
   args: {
     label: "Portions",
     value: 2,
-    formatAnnouncement: (n: number) => `${n} ${n === 1 ? "portion" : "portions"}`,
+    formatAnnouncement: (n: number) =>
+      `${n} ${n === 1 ? "portion" : "portions"}`,
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await userEvent.click(canvas.getByRole("button", { name: "Increase portions" }));
-    await waitFor(() => expect(liveText(canvasElement)).toContain("3 portions"));
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Increase portions" }),
+    );
+    await waitFor(() =>
+      expect(liveText(canvasElement)).toContain("3 portions"),
+    );
   },
 };
 

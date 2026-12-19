@@ -12,6 +12,7 @@ import {
   InputGroupTextarea,
   Label,
 } from "../../src";
+import { knownA11yIssue } from "../known-a11y-issues";
 
 const meta = {
   title: "Custom/InputGroup",
@@ -23,7 +24,10 @@ const meta = {
         <InputGroupAddon>
           <Search aria-hidden="true" />
         </InputGroupAddon>
-        <InputGroupInput aria-label="Search recipes" placeholder="Search recipes" />
+        <InputGroupInput
+          aria-label="Search recipes"
+          placeholder="Search recipes"
+        />
       </InputGroup>
     </div>
   ),
@@ -45,7 +49,9 @@ export const Playground: Story = {};
 export const AddonClickFocusesInput: Story = {
   play: async ({ canvas, canvasElement }) => {
     const input = canvas.getByRole("textbox", { name: "Search recipes" });
-    const addon = canvasElement.querySelector<HTMLElement>("[data-slot=input-group-addon]")!;
+    const addon = canvasElement.querySelector<HTMLElement>(
+      "[data-slot=input-group-addon]",
+    )!;
     await userEvent.click(addon);
     await expect(input).toHaveFocus();
     // Unnamed wrappers add no group role (no screen-reader noise).
@@ -54,6 +60,7 @@ export const AddonClickFocusesInput: Story = {
 };
 
 export const TextPrefixAndSuffix: Story = {
+  parameters: knownA11yIssue("dark-muted-on-input"),
   render: () => (
     <div className="flex max-w-sm flex-col gap-4">
       <div className="flex flex-col gap-2">
@@ -80,7 +87,11 @@ export const TextPrefixAndSuffix: Story = {
       <div className="flex flex-col gap-2">
         <Label htmlFor="story-ig-weight">Weight</Label>
         <InputGroup>
-          <InputGroupInput id="story-ig-weight" type="number" defaultValue={400} />
+          <InputGroupInput
+            id="story-ig-weight"
+            type="number"
+            defaultValue={400}
+          />
           <InputGroupAddon align="inline-end">
             <InputGroupText>grams</InputGroupText>
           </InputGroupAddon>
@@ -106,14 +117,22 @@ export const InlineEndButtons: Story = {
           />
           {query && (
             <InputGroupAddon align="inline-end">
-              <InputGroupButton size="icon-xs" aria-label="Clear search" onClick={() => setQuery("")}>
+              <InputGroupButton
+                size="icon-xs"
+                aria-label="Clear search"
+                onClick={() => setQuery("")}
+              >
                 <X />
               </InputGroupButton>
             </InputGroupAddon>
           )}
         </InputGroup>
         <InputGroup>
-          <InputGroupInput aria-label="Share link" readOnly defaultValue="https://kitchenkin.app/r/pasta-carbonara" />
+          <InputGroupInput
+            aria-label="Share link"
+            readOnly
+            defaultValue="https://kitchenkin.app/r/pasta-carbonara"
+          />
           <InputGroupAddon align="inline-end">
             <InputGroupButton size="xs" variant="secondary">
               <Copy /> Copy
@@ -127,7 +146,9 @@ export const InlineEndButtons: Story = {
     const input = canvas.getByRole("textbox", { name: "Search recipes" });
     await userEvent.click(canvas.getByRole("button", { name: "Clear search" }));
     await expect(input).toHaveValue("");
-    await expect(canvas.queryByRole("button", { name: "Clear search" })).toBeNull();
+    await expect(
+      canvas.queryByRole("button", { name: "Clear search" }),
+    ).toBeNull();
     await expect(canvas.getByRole("button", { name: "Copy" })).toBeVisible();
   },
 };
@@ -137,7 +158,10 @@ export const ButtonSizes: Story = {
     <div className="flex max-w-sm flex-col gap-4">
       {(["xs", "sm"] as const).map((size) => (
         <InputGroup key={size}>
-          <InputGroupInput aria-label={`Ingredient (${size})`} placeholder="Add an ingredient" />
+          <InputGroupInput
+            aria-label={`Ingredient (${size})`}
+            placeholder="Add an ingredient"
+          />
           <InputGroupAddon align="inline-end">
             <InputGroupButton size={size} variant="default">
               Add ({size})
@@ -147,7 +171,10 @@ export const ButtonSizes: Story = {
       ))}
       {(["icon-xs", "icon-sm"] as const).map((size) => (
         <InputGroup key={size}>
-          <InputGroupInput aria-label={`Message (${size})`} placeholder="Write a message" />
+          <InputGroupInput
+            aria-label={`Message (${size})`}
+            placeholder="Write a message"
+          />
           <InputGroupAddon align="inline-end">
             <InputGroupButton size={size} aria-label={`Send (${size})`}>
               <Send />
@@ -166,9 +193,15 @@ export const KeyboardShortcutHint: Story = {
         <InputGroupAddon>
           <Search aria-hidden="true" />
         </InputGroupAddon>
-        <InputGroupInput aria-label="Search recipes" aria-keyshortcuts="Meta+K" placeholder="Search recipes" />
+        <InputGroupInput
+          aria-label="Search recipes"
+          aria-keyshortcuts="Meta+K"
+          placeholder="Search recipes"
+        />
         <InputGroupAddon align="inline-end">
-          <kbd className="bg-muted px-1.5 font-sans text-xs text-foreground">⌘K</kbd>
+          <kbd className="bg-muted px-1.5 font-sans text-xs text-foreground">
+            ⌘K
+          </kbd>
         </InputGroupAddon>
       </InputGroup>
     </div>
@@ -176,16 +209,25 @@ export const KeyboardShortcutHint: Story = {
 };
 
 export const TextareaComposer: Story = {
+  parameters: knownA11yIssue("dark-muted-on-input"),
   args: { "aria-label": "Comment composer" },
   render: (args) => {
     const onSend = fn();
     return (
       <div className="max-w-md">
         <InputGroup {...args}>
-          <InputGroupTextarea aria-label="Comment" placeholder="Share a tip or a tweak you made" />
+          <InputGroupTextarea
+            aria-label="Comment"
+            placeholder="Share a tip or a tweak you made"
+          />
           <InputGroupAddon align="block-end" className="justify-between">
             <InputGroupText>Markdown supported</InputGroupText>
-            <InputGroupButton size="icon-xs" variant="default" aria-label="Post comment" onClick={onSend}>
+            <InputGroupButton
+              size="icon-xs"
+              variant="default"
+              aria-label="Post comment"
+              onClick={onSend}
+            >
               <Send />
             </InputGroupButton>
           </InputGroupAddon>
@@ -195,16 +237,21 @@ export const TextareaComposer: Story = {
   },
   play: async ({ canvas }) => {
     // Named wrappers become a group.
-    await expect(canvas.getByRole("group", { name: "Comment composer" })).toBeVisible();
+    await expect(
+      canvas.getByRole("group", { name: "Comment composer" }),
+    ).toBeVisible();
     const textarea = canvas.getByRole("textbox", { name: "Comment" });
     await userEvent.click(textarea);
     await userEvent.keyboard("Add chilli flakes{Enter}with the garlic");
     await expect(textarea).toHaveValue("Add chilli flakes\nwith the garlic");
-    await expect(canvas.getByRole("button", { name: "Post comment" })).toBeVisible();
+    await expect(
+      canvas.getByRole("button", { name: "Post comment" }),
+    ).toBeVisible();
   },
 };
 
 export const BlockStartHeader: Story = {
+  parameters: knownA11yIssue("dark-muted-on-input"),
   render: () => (
     <div className="max-w-md">
       <InputGroup>
@@ -213,7 +260,10 @@ export const BlockStartHeader: Story = {
             <label htmlFor="story-ig-notes">Cook's notes</label>
           </InputGroupText>
         </InputGroupAddon>
-        <InputGroupTextarea id="story-ig-notes" defaultValue="Start the guanciale in a cold pan." />
+        <InputGroupTextarea
+          id="story-ig-notes"
+          defaultValue="Start the guanciale in a cold pan."
+        />
       </InputGroup>
     </div>
   ),
@@ -242,7 +292,9 @@ export const Invalid: Story = {
   play: async ({ canvas }) => {
     const input = canvas.getByRole("textbox", { name: "Handle" });
     await expect(input).toHaveAttribute("aria-invalid", "true");
-    await expect(input).toHaveAccessibleDescription("Use at least three characters.");
+    await expect(input).toHaveAccessibleDescription(
+      "Use at least three characters.",
+    );
   },
 };
 
@@ -253,7 +305,11 @@ export const Disabled: Story = {
         <InputGroupAddon>
           <Search aria-hidden="true" />
         </InputGroupAddon>
-        <InputGroupInput aria-label="Search recipes" placeholder="Search recipes" disabled />
+        <InputGroupInput
+          aria-label="Search recipes"
+          placeholder="Search recipes"
+          disabled
+        />
         <InputGroupAddon align="inline-end">
           <InputGroupButton size="icon-xs" aria-label="Clear search" disabled>
             <X />
@@ -263,8 +319,12 @@ export const Disabled: Story = {
     </div>
   ),
   play: async ({ canvas }) => {
-    await expect(canvas.getByRole("textbox", { name: "Search recipes" })).toBeDisabled();
-    await expect(canvas.getByRole("button", { name: "Clear search" })).toBeDisabled();
+    await expect(
+      canvas.getByRole("textbox", { name: "Search recipes" }),
+    ).toBeDisabled();
+    await expect(
+      canvas.getByRole("button", { name: "Clear search" }),
+    ).toBeDisabled();
   },
 };
 
@@ -272,6 +332,8 @@ export const NamedGroup: Story = {
   args: { "aria-label": "Recipe search" },
   play: async ({ canvas }) => {
     const group = canvas.getByRole("group", { name: "Recipe search" });
-    await expect(group).toContainElement(canvas.getByRole("textbox", { name: "Search recipes" }));
+    await expect(group).toContainElement(
+      canvas.getByRole("textbox", { name: "Search recipes" }),
+    );
   },
 };

@@ -22,7 +22,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Indeterminate loading indicator. By default it is a polite `role=\"status\"` with visually hidden `label` text (default \"Loading\"). Pass `decorative` inside controls that already convey the busy state (e.g. `Button loading`) so the name is not doubled. Animation stops under reduced motion.",
+          'Indeterminate loading indicator. By default it is a polite `role="status"` with visually hidden `label` text (default "Loading"). Pass `decorative` inside controls that already convey the busy state (e.g. `Button loading`) so the name is not doubled. Animation stops under reduced motion.',
       },
     },
   },
@@ -72,7 +72,10 @@ export const Decorative: Story = {
   ),
   play: async ({ canvas, canvasElement }) => {
     await expect(canvas.queryByRole("status")).toBeNull();
-    await expect(canvasElement.querySelector("svg")).toHaveAttribute("aria-hidden", "true");
+    await expect(canvasElement.querySelector("svg")).toHaveAttribute(
+      "aria-hidden",
+      "true",
+    );
     await expect(canvas.queryByText("Loading")).toBeNull();
   },
 };

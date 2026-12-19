@@ -49,7 +49,10 @@ const meta = {
     error: "",
   },
   argTypes: {
-    orientation: { control: "radio", options: ["vertical", "horizontal", "responsive"] },
+    orientation: {
+      control: "radio",
+      options: ["vertical", "horizontal", "responsive"],
+    },
     invalid: { control: "boolean" },
     label: { control: "text" },
     description: { control: "text" },
@@ -99,7 +102,9 @@ export const LabelAndControl: Story = {
 
 export const WithDescription: Story = {
   play: async ({ canvas }) => {
-    await expect(canvas.getByRole("textbox", { name: "Handle" })).toHaveAccessibleDescription(
+    await expect(
+      canvas.getByRole("textbox", { name: "Handle" }),
+    ).toHaveAccessibleDescription(
       "Shown on your profile and in recipe credits.",
     );
   },
@@ -113,16 +118,14 @@ export const InvalidWithError: Story = {
     await expect(input).toHaveAccessibleDescription(
       "Shown on your profile and in recipe credits. Use at least three characters.",
     );
-    await expect(canvasElement.querySelector("[data-slot=field]")).toHaveAttribute(
-      "data-invalid",
-      "true",
-    );
+    await expect(
+      canvasElement.querySelector("[data-slot=field]"),
+    ).toHaveAttribute("data-invalid", "true");
     // A polite region, not role=alert (which fires on server-rendered errors).
     await expect(canvas.queryByRole("alert")).toBeNull();
-    await expect(canvas.getByText("Use at least three characters.")).toHaveAttribute(
-      "aria-live",
-      "polite",
-    );
+    await expect(
+      canvas.getByText("Use at least three characters."),
+    ).toHaveAttribute("aria-live", "polite");
   },
 };
 
@@ -131,7 +134,15 @@ export const ErrorList: Story = {
     <div className="max-w-sm">
       <Field invalid>
         <FieldLabel>Password</FieldLabel>
-        <FieldControl render={<Input type="password" defaultValue="abc" autoComplete="new-password" />} />
+        <FieldControl
+          render={
+            <Input
+              type="password"
+              defaultValue="abc"
+              autoComplete="new-password"
+            />
+          }
+        />
         <FieldError
           errors={[
             { message: "Use at least 12 characters." },
@@ -161,7 +172,10 @@ export const LiveValidation: Story = {
   render: function Render() {
     const [value, setValue] = React.useState("");
     const [touched, setTouched] = React.useState(false);
-    const error = touched && value.trim().length < 3 ? "Use at least three characters." : "";
+    const error =
+      touched && value.trim().length < 3
+        ? "Use at least three characters."
+        : "";
     return (
       <div className="max-w-sm">
         <Field invalid={Boolean(error)}>
@@ -172,7 +186,9 @@ export const LiveValidation: Story = {
             onChange={(event) => setValue(event.currentTarget.value)}
             onBlur={() => setTouched(true)}
           />
-          <FieldDescription>Validated when you leave the field.</FieldDescription>
+          <FieldDescription>
+            Validated when you leave the field.
+          </FieldDescription>
           <FieldError>{error}</FieldError>
         </Field>
       </div>
@@ -193,7 +209,9 @@ export const LiveValidation: Story = {
     await userEvent.click(input);
     await userEvent.keyboard("zza");
     await waitFor(() => expect(input).not.toHaveAttribute("aria-invalid"));
-    await expect(input).toHaveAccessibleDescription("Validated when you leave the field.");
+    await expect(input).toHaveAccessibleDescription(
+      "Validated when you leave the field.",
+    );
   },
 };
 
@@ -205,7 +223,9 @@ export const WithTextarea: Story = {
         <FieldControl
           render={<Textarea placeholder="What makes this recipe special?" />}
         />
-        <FieldDescription>Two or three sentences. Shown on the recipe card.</FieldDescription>
+        <FieldDescription>
+          Two or three sentences. Shown on the recipe card.
+        </FieldDescription>
         <FieldError />
       </Field>
     </div>
@@ -235,7 +255,9 @@ export const Required: Story = {
     </div>
   ),
   play: async ({ canvas }) => {
-    await expect(canvas.getByRole("textbox", { name: "Recipe title" })).toBeRequired();
+    await expect(
+      canvas.getByRole("textbox", { name: "Recipe title" }),
+    ).toBeRequired();
   },
 };
 
@@ -245,12 +267,16 @@ export const Disabled: Story = {
       <Field data-disabled="true">
         <FieldLabel>Handle</FieldLabel>
         <FieldControl render={<Input />} defaultValue="maria-rossi" disabled />
-        <FieldDescription>Handles can be changed once every 30 days.</FieldDescription>
+        <FieldDescription>
+          Handles can be changed once every 30 days.
+        </FieldDescription>
       </Field>
     </div>
   ),
   play: async ({ canvas }) => {
-    await expect(canvas.getByRole("textbox", { name: "Handle" })).toBeDisabled();
+    await expect(
+      canvas.getByRole("textbox", { name: "Handle" }),
+    ).toBeDisabled();
   },
 };
 
@@ -261,14 +287,20 @@ export const HorizontalCheckbox: Story = {
         <FieldControl render={<Checkbox />} />
         <FieldContent>
           <FieldLabel>Share with the community</FieldLabel>
-          <FieldDescription>Anyone can find and save this recipe.</FieldDescription>
+          <FieldDescription>
+            Anyone can find and save this recipe.
+          </FieldDescription>
         </FieldContent>
       </Field>
     </div>
   ),
   play: async ({ canvas }) => {
-    const checkbox = canvas.getByRole("checkbox", { name: "Share with the community" });
-    await expect(checkbox).toHaveAccessibleDescription("Anyone can find and save this recipe.");
+    const checkbox = canvas.getByRole("checkbox", {
+      name: "Share with the community",
+    });
+    await expect(checkbox).toHaveAccessibleDescription(
+      "Anyone can find and save this recipe.",
+    );
     await userEvent.click(canvas.getByText("Share with the community"));
     await expect(checkbox).toHaveAttribute("aria-checked", "true");
   },
@@ -284,7 +316,9 @@ export const HorizontalSwitch: Story = {
           defaultChecked
         />
         <FieldContent>
-          <FieldTitle id="story-field-updates-title">Product updates</FieldTitle>
+          <FieldTitle id="story-field-updates-title">
+            Product updates
+          </FieldTitle>
           <FieldDescription id="story-field-updates-desc">
             Monthly product and release notes.
           </FieldDescription>
@@ -294,7 +328,9 @@ export const HorizontalSwitch: Story = {
   ),
   play: async ({ canvas }) => {
     const toggle = canvas.getByRole("switch", { name: "Product updates" });
-    await expect(toggle).toHaveAccessibleDescription("Monthly product and release notes.");
+    await expect(toggle).toHaveAccessibleDescription(
+      "Monthly product and release notes.",
+    );
   },
 };
 
@@ -325,7 +361,13 @@ export const FieldSetWithLegend: Story = {
           <Field>
             <FieldLabel>Email</FieldLabel>
             <FieldControl
-              render={<Input type="email" defaultValue="maria@example.com" autoComplete="email" />}
+              render={
+                <Input
+                  type="email"
+                  defaultValue="maria@example.com"
+                  autoComplete="email"
+                />
+              }
             />
             <FieldDescription>Used for account notifications.</FieldDescription>
           </Field>
@@ -348,15 +390,18 @@ export const FieldSetWithLegend: Story = {
     </div>
   ),
   play: async ({ canvas }) => {
-    await expect(canvas.getByRole("group", { name: "Account details" })).toBeVisible();
-    await expect(canvas.getByRole("textbox", { name: "Handle" })).toHaveAttribute(
-      "aria-invalid",
-      "true",
-    );
-    await expect(canvas.getByRole("textbox", { name: "Email" })).not.toHaveAttribute(
-      "aria-invalid",
-    );
-    await expect(canvas.getByRole("checkbox", { name: "Weekly digest" })).toBeVisible();
+    await expect(
+      canvas.getByRole("group", { name: "Account details" }),
+    ).toBeVisible();
+    await expect(
+      canvas.getByRole("textbox", { name: "Handle" }),
+    ).toHaveAttribute("aria-invalid", "true");
+    await expect(
+      canvas.getByRole("textbox", { name: "Email" }),
+    ).not.toHaveAttribute("aria-invalid");
+    await expect(
+      canvas.getByRole("checkbox", { name: "Weekly digest" }),
+    ).toBeVisible();
   },
 };
 
@@ -366,7 +411,9 @@ export const ResponsiveOrientation: Story = {
       <Field orientation="responsive">
         <FieldContent>
           <FieldLabel>Display name</FieldLabel>
-          <FieldDescription>Stacks on narrow containers, sits beside the input on wide ones.</FieldDescription>
+          <FieldDescription>
+            Stacks on narrow containers, sits beside the input on wide ones.
+          </FieldDescription>
         </FieldContent>
         <FieldControl render={<Input defaultValue="Maria Rossi" />} />
       </Field>
@@ -387,8 +434,16 @@ export const ChoiceCards: Story = {
       <FieldLegend variant="label">Meal plan reminders</FieldLegend>
       <FieldGroup className="gap-3">
         {[
-          ["Evening before", "A shopping list and prep notes the night before you cook.", true],
-          ["Morning of", "A reminder to thaw, marinate, or start the slow cooker.", false],
+          [
+            "Evening before",
+            "A shopping list and prep notes the night before you cook.",
+            true,
+          ],
+          [
+            "Morning of",
+            "A reminder to thaw, marinate, or start the slow cooker.",
+            false,
+          ],
         ].map(([title, description, checked]) => (
           <FieldLabel key={title as string}>
             <Field orientation="horizontal">
@@ -405,14 +460,19 @@ export const ChoiceCards: Story = {
   ),
   play: async ({ canvas }) => {
     const morning = canvas.getByRole("checkbox", { name: /Morning of/ });
-    await userEvent.click(canvas.getByText("A reminder to thaw, marinate, or start the slow cooker."));
+    await userEvent.click(
+      canvas.getByText(
+        "A reminder to thaw, marinate, or start the slow cooker.",
+      ),
+    );
     await expect(morning).toHaveAttribute("aria-checked", "true");
   },
 };
 
 export const LongContent: Story = {
   args: {
-    label: "Anything else the cook should know before starting, such as equipment or substitutions",
+    label:
+      "Anything else the cook should know before starting, such as equipment or substitutions",
     description:
       "This appears above the ingredient list on the recipe page. Mention special equipment (a stand mixer, a cast-iron pan), substitutions that work well, and anything that needs to happen the day before, like soaking beans or marinating.",
     invalid: true,

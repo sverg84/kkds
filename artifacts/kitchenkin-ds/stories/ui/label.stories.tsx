@@ -56,7 +56,9 @@ export const Required: Story = {
   ),
   play: async ({ canvas }) => {
     // The asterisk is decorative; `required` carries the semantics.
-    await expect(canvas.getByRole("textbox", { name: "Recipe title" })).toBeRequired();
+    await expect(
+      canvas.getByRole("textbox", { name: "Recipe title" }),
+    ).toBeRequired();
   },
 };
 
@@ -64,7 +66,8 @@ export const Optional: Story = {
   render: () => (
     <div className="flex max-w-sm flex-col gap-2">
       <Label htmlFor="story-label-optional">
-        Source URL <span className="font-normal text-muted-foreground">(optional)</span>
+        Source URL{" "}
+        <span className="font-normal text-muted-foreground">(optional)</span>
       </Label>
       <Input id="story-label-optional" type="url" />
     </div>
@@ -83,7 +86,9 @@ export const WrappingControl: Story = {
     </div>
   ),
   play: async ({ canvas }) => {
-    await expect(canvas.getByRole("checkbox", { name: "Email me new recipes" })).toBeVisible();
+    await expect(
+      canvas.getByRole("checkbox", { name: "Email me new recipes" }),
+    ).toBeVisible();
     const sync = canvas.getByRole("switch", { name: "Background sync" });
     await userEvent.click(canvas.getByText("Background sync"));
     await expect(sync).toHaveAttribute("aria-checked", "true");
@@ -99,7 +104,9 @@ export const DisabledPeer: Story = {
       </div>
       <div className="flex items-center gap-2">
         <Checkbox id="story-label-peer-disabled" className="peer" disabled />
-        <Label htmlFor="story-label-peer-disabled">Disabled option (label dims with it)</Label>
+        <Label htmlFor="story-label-peer-disabled">
+          Disabled option (label dims with it)
+        </Label>
       </div>
     </div>
   ),

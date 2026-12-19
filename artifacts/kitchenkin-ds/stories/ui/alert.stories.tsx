@@ -22,7 +22,9 @@ const meta = {
     <Alert {...args}>
       {args.variant === "destructive" ? <CircleAlert /> : <Info />}
       <AlertTitle>
-        {args.variant === "destructive" ? "Couldn't save recipe" : "You're viewing a demo"}
+        {args.variant === "destructive"
+          ? "Couldn't save recipe"
+          : "You're viewing a demo"}
       </AlertTitle>
       <AlertDescription>
         {args.variant === "destructive"
@@ -35,7 +37,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Inline message for notices, banners, and form-level errors. `live=\"off\"` (default) for messages present on load, `\"polite\"` (`role=status`) for messages that appear after an action, `\"assertive\"` (`role=alert`) only for urgent errors. Always pair the destructive colour with an icon or title so meaning does not rest on colour.",
+          'Inline message for notices, banners, and form-level errors. `live="off"` (default) for messages present on load, `"polite"` (`role=status`) for messages that appear after an action, `"assertive"` (`role=alert`) only for urgent errors. Always pair the destructive colour with an icon or title so meaning does not rest on colour.',
       },
     },
   },
@@ -57,7 +59,9 @@ export const Variants: Story = {
       <Alert {...args} variant="destructive">
         <CircleAlert />
         <AlertTitle>Couldn't save recipe</AlertTitle>
-        <AlertDescription>Check your connection and try again.</AlertDescription>
+        <AlertDescription>
+          Check your connection and try again.
+        </AlertDescription>
       </Alert>
     </div>
   ),
@@ -69,7 +73,8 @@ export const Composition: Story = {
     <div className="grid max-w-3xl gap-6 md:grid-cols-2">
       {VARIANTS.map((variant) => {
         const Icon = variant === "destructive" ? CircleAlert : CircleCheck;
-        const title = variant === "destructive" ? "Upload failed" : "Recipe published";
+        const title =
+          variant === "destructive" ? "Upload failed" : "Recipe published";
         const description =
           variant === "destructive"
             ? "The photo is larger than 10 MB."
@@ -108,7 +113,8 @@ export const WithRichDescription: Story = {
       <AlertDescription>
         <p>We matched 12 of 14 ingredients from the pasted recipe.</p>
         <p>
-          Review the two unmatched lines, or <a href="#help">read how importing works</a>.
+          Review the two unmatched lines, or{" "}
+          <a href="#help">read how importing works</a>.
         </p>
       </AlertDescription>
     </Alert>
@@ -121,7 +127,8 @@ export const LongTitleClamps: Story = {
       <Alert {...args}>
         <Info />
         <AlertTitle>
-          This recipe was shared with you by someone who is not in your household
+          This recipe was shared with you by someone who is not in your
+          household
         </AlertTitle>
         <AlertDescription>The title is clamped to one line.</AlertDescription>
       </Alert>
@@ -133,7 +140,9 @@ export const LivePolite: Story = {
   args: { live: "polite" },
   play: async ({ canvas }) => {
     // Messages that appear after an action announce politely.
-    await expect(canvas.getByRole("status")).toHaveTextContent("You're viewing a demo");
+    await expect(canvas.getByRole("status")).toHaveTextContent(
+      "You're viewing a demo",
+    );
     await expect(canvas.queryByRole("alert")).toBeNull();
   },
 };
@@ -141,7 +150,9 @@ export const LivePolite: Story = {
 export const LiveAssertive: Story = {
   args: { variant: "destructive", live: "assertive" },
   play: async ({ canvas }) => {
-    await expect(canvas.getByRole("alert")).toHaveTextContent("Couldn't save recipe");
+    await expect(canvas.getByRole("alert")).toHaveTextContent(
+      "Couldn't save recipe",
+    );
   },
 };
 

@@ -10,18 +10,22 @@ shows every exported component in isolation, in each of its variants, sizes,
 states and themes, and runs the same stories as accessibility tests in CI.
 
 For tokens, foundations, usage guidance and the full applied patterns, see the
-<a href="/" target="_top">documentation site</a>. Storybook covers the components themselves.
+
+<a href="/" target="_top">
+  documentation site
+</a>
+. Storybook covers the components themselves.
 
 ## How it's organised
 
 The sidebar follows the package's three layers (see `src/index.ts`):
 
-| Section | What it holds |
-| --- | --- |
-| **Primitives** | Layer 1: a curated set of shadcn/ui components on Base UI (Button, Dialog, Select, Tabs, …) |
-| **Custom** | Layer 2: primitives built for KKDS (Alert, Field, InputGroup, Spinner, Toast, Theme, …) |
-| **KitchenKin** | Layer 3: food-domain components (RecipeCard, IngredientList, TagPicker, …) |
-| **KitchenKin / Patterns** | Whole-page compositions from `docs/patterns.md`, checked as real page outlines |
+| Section                   | What it holds                                                                               |
+| ------------------------- | ------------------------------------------------------------------------------------------- |
+| **Primitives**            | Layer 1: a curated set of shadcn/ui components on Base UI (Button, Dialog, Select, Tabs, …) |
+| **Custom**                | Layer 2: primitives built for KKDS (Alert, Field, InputGroup, Spinner, Toast, Theme, …)     |
+| **KitchenKin**            | Layer 3: food-domain components (RecipeCard, IngredientList, TagPicker, …)                  |
+| **KitchenKin / Patterns** | Whole-page compositions from `docs/patterns.md`, checked as real page outlines              |
 
 Each component has:
 

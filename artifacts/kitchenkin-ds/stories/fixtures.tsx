@@ -96,10 +96,22 @@ export const LONG_RECIPE = {
 
 export const INGREDIENTS: RecipeIngredient[] = [
   { id: "i1", quantity: "400", unit: "g", name: "spaghetti" },
-  { id: "i2", quantity: "150", unit: "g", name: "guanciale", note: "or pancetta" },
+  {
+    id: "i2",
+    quantity: "150",
+    unit: "g",
+    name: "guanciale",
+    note: "or pancetta",
+  },
   { id: "i3", quantity: "4", name: "egg yolks" },
   { id: "i4", quantity: "1", name: "whole egg" },
-  { id: "i5", quantity: "1/2", unit: "cup", name: "Pecorino Romano", note: "finely grated" },
+  {
+    id: "i5",
+    quantity: "1/2",
+    unit: "cup",
+    name: "Pecorino Romano",
+    note: "finely grated",
+  },
   { id: "i6", quantity: null, name: "black pepper", note: "to taste" },
 ];
 

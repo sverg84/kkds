@@ -66,7 +66,11 @@ export const Sizes: Story = {
           {SIZES.map((size) => (
             <React.Fragment key={size}>
               <Toggle {...args} variant={variant} size={size}>
-                {size === "default" ? "Default" : size === "sm" ? "Small" : "Large"}
+                {size === "default"
+                  ? "Default"
+                  : size === "sm"
+                    ? "Small"
+                    : "Large"}
               </Toggle>
               <Toggle
                 {...args}
@@ -112,10 +116,9 @@ export const WithIconAndText: Story = {
 export const Pressed: Story = {
   args: { defaultPressed: true },
   play: async ({ canvas }) => {
-    await expect(canvas.getByRole("button", { name: "Metric units" })).toHaveAttribute(
-      "aria-pressed",
-      "true",
-    );
+    await expect(
+      canvas.getByRole("button", { name: "Metric units" }),
+    ).toHaveAttribute("aria-pressed", "true");
   },
 };
 
@@ -170,7 +173,11 @@ export const Controlled: Story = {
 
 export const FormattingToolbar: Story = {
   render: (args) => (
-    <div role="toolbar" aria-label="Text formatting" className="flex items-center gap-1">
+    <div
+      role="toolbar"
+      aria-label="Text formatting"
+      className="flex items-center gap-1"
+    >
       <Toggle {...args} size="sm" aria-label="Bold" defaultPressed>
         <Bold />
       </Toggle>

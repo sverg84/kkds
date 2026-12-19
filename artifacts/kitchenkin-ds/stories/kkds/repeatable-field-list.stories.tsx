@@ -13,18 +13,28 @@ interface Equipment {
   name: string;
 }
 
-interface ListArgs
-  extends Pick<
-    RepeatableFieldListProps<Equipment>,
-    "legend" | "description" | "itemNoun" | "itemNounPlural" | "addLabel" | "minItems" | "maxItems"
-  > {
+interface ListArgs extends Pick<
+  RepeatableFieldListProps<Equipment>,
+  | "legend"
+  | "description"
+  | "itemNoun"
+  | "itemNounPlural"
+  | "addLabel"
+  | "minItems"
+  | "maxItems"
+> {
   initialItems: Equipment[];
   onItemsChange: (items: Equipment[]) => void;
-  getRowErrors?: (item: Equipment, index: number) => RepeatableFieldRowErrors | undefined;
+  getRowErrors?: (
+    item: Equipment,
+    index: number,
+  ) => RepeatableFieldRowErrors | undefined;
 }
 
 const liveText = (root: HTMLElement) =>
-  [...root.querySelectorAll("[aria-live]")].map((el) => el.textContent).join(" ");
+  [...root.querySelectorAll("[aria-live]")]
+    .map((el) => el.textContent)
+    .join(" ");
 
 /** Owns `items`; the list owns labels, focus, and announcements. */
 function EquipmentList({ initialItems, onItemsChange, ...props }: ListArgs) {
@@ -63,7 +73,11 @@ const meta = {
     itemNoun: "tool",
     minItems: 0,
     maxItems: 6,
-    initialItems: [{ name: "Large pot" }, { name: "Frying pan" }, { name: "Whisk" }],
+    initialItems: [
+      { name: "Large pot" },
+      { name: "Frying pan" },
+      { name: "Whisk" },
+    ],
     onItemsChange: fn(),
   },
   argTypes: {
@@ -102,7 +116,9 @@ export const Empty: Story = {
 export const WithRowErrors: Story = {
   args: {
     initialItems: [{ name: "Large pot" }, { name: "" }],
-    getRowErrors: (item) => ({ name: item.name.trim() ? undefined : "Name this tool." }),
+    getRowErrors: (item) => ({
+      name: item.name.trim() ? undefined : "Name this tool.",
+    }),
   },
   play: async ({ canvas }) => {
     const second = canvas.getByRole("textbox", { name: "Name, tool 2" });
@@ -117,26 +133,34 @@ export const AtMaximum: Story = {
     description: "Up to three tools.",
   },
   play: async ({ canvas }) => {
-    await expect(canvas.getByRole("button", { name: "Add tool" })).toBeDisabled();
+    await expect(
+      canvas.getByRole("button", { name: "Add tool" }),
+    ).toBeDisabled();
   },
 };
 
 export const AtMinimum: Story = {
   args: { initialItems: [{ name: "Large pot" }], minItems: 1 },
   play: async ({ canvas }) => {
-    await expect(canvas.getByRole("button", { name: "Remove tool 1: Large pot" })).toBeDisabled();
+    await expect(
+      canvas.getByRole("button", { name: "Remove tool 1: Large pot" }),
+    ).toBeDisabled();
   },
 };
 
 export const AddFocusesNewRow: Story = {
   play: async ({ canvasElement, args }) => {
     const canvas = within(canvasElement);
-    await expect(canvas.getByRole("group", { name: "Equipment" })).toBeInTheDocument();
+    await expect(
+      canvas.getByRole("group", { name: "Equipment" }),
+    ).toBeInTheDocument();
     await expect(canvas.getAllByRole("listitem")).toHaveLength(3);
 
     await userEvent.click(canvas.getByRole("button", { name: "Add tool" }));
     await waitFor(() =>
-      expect(canvas.getByRole("textbox", { name: "Name, tool 4" })).toHaveFocus(),
+      expect(
+        canvas.getByRole("textbox", { name: "Name, tool 4" }),
+      ).toHaveFocus(),
     );
     await expect(canvas.getAllByRole("listitem")).toHaveLength(4);
     await expect(args.onItemsChange).toHaveBeenLastCalledWith([
@@ -145,7 +169,9 @@ export const AddFocusesNewRow: Story = {
       { name: "Whisk" },
       { name: "" },
     ]);
-    await waitFor(() => expect(liveText(canvasElement)).toContain("Tool 4 added"));
+    await waitFor(() =>
+      expect(liveText(canvasElement)).toContain("Tool 4 added"),
+    );
   },
 };
 
@@ -154,25 +180,39 @@ export const RemoveMovesFocus: Story = {
     const canvas = within(canvasElement);
 
     // Removing a middle row focuses the row that took its place.
-    await userEvent.click(canvas.getByRole("button", { name: "Remove tool 2: Frying pan" }));
-    await waitFor(() =>
-      expect(canvas.getByRole("textbox", { name: "Name, tool 2" })).toHaveFocus(),
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Remove tool 2: Frying pan" }),
     );
-    await expect(canvas.getByRole("textbox", { name: "Name, tool 2" })).toHaveValue("Whisk");
+    await waitFor(() =>
+      expect(
+        canvas.getByRole("textbox", { name: "Name, tool 2" }),
+      ).toHaveFocus(),
+    );
+    await expect(
+      canvas.getByRole("textbox", { name: "Name, tool 2" }),
+    ).toHaveValue("Whisk");
     await waitFor(() =>
       expect(liveText(canvasElement)).toContain("Tool 2 removed. 2 tools."),
     );
 
     // Removing the last row focuses the previous row.
-    await userEvent.click(canvas.getByRole("button", { name: "Remove tool 2: Whisk" }));
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Remove tool 2: Whisk" }),
+    );
     await waitFor(() =>
-      expect(canvas.getByRole("textbox", { name: "Name, tool 1" })).toHaveFocus(),
+      expect(
+        canvas.getByRole("textbox", { name: "Name, tool 1" }),
+      ).toHaveFocus(),
     );
     await waitFor(() => expect(liveText(canvasElement)).toContain("1 tool."));
 
     // Removing the only row focuses the Add button.
-    await userEvent.click(canvas.getByRole("button", { name: "Remove tool 1: Large pot" }));
-    await waitFor(() => expect(canvas.getByRole("button", { name: "Add tool" })).toHaveFocus());
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Remove tool 1: Large pot" }),
+    );
+    await waitFor(() =>
+      expect(canvas.getByRole("button", { name: "Add tool" })).toHaveFocus(),
+    );
     await expect(canvas.queryAllByRole("listitem")).toHaveLength(0);
   },
 };

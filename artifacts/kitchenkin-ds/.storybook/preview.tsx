@@ -1,4 +1,5 @@
 import type { Decorator, Preview } from "@storybook/react-vite";
+import { waitFor } from "storybook/test";
 import { MINIMAL_VIEWPORTS } from "storybook/viewport";
 
 import "./storybook.css";
@@ -50,7 +51,9 @@ const withTheme: Decorator = (Story, context) => {
         <div className={`bg-background text-foreground ${padding || "p-0"}`}>
           <Story />
         </div>
-        <div className={`dark bg-background text-foreground ${padding || "p-0"}`}>
+        <div
+          className={`dark bg-background text-foreground ${padding || "p-0"}`}
+        >
           <Story />
         </div>
       </div>
@@ -75,9 +78,35 @@ const withProviders: Decorator = (Story, context) => {
   );
 };
 
+/**
+ * Waits until no Base UI popup is mid-transition (entering or leaving).
+ *
+ * Runs after each story's `play` and before the a11y addon's axe check
+ * (Storybook runs `afterEach` hooks in reverse, so this project hook goes
+ * first). Without it, a play that ends by opening or closing a popup can
+ * leave axe looking at transient markup: focus guards of a closing popup, or
+ * a listbox before its label is wired up. That made such stories flaky.
+ */
+async function waitForTransitionsToSettle() {
+  await waitFor(
+    () => {
+      const moving = document.querySelector(
+        "[data-starting-style], [data-ending-style]",
+      );
+      if (moving) throw new Error("A popup is still transitioning");
+    },
+    { timeout: 3000 },
+  );
+  // Let Base UI commit the post-transition state (unmount, focus guards).
+  await new Promise((resolve) =>
+    requestAnimationFrame(() => requestAnimationFrame(resolve)),
+  );
+}
+
 const preview: Preview = {
   // Decorators run inside-out: providers wrap the story, the theme wraps both.
   decorators: [withProviders, withTheme],
+  afterEach: waitForTransitionsToSettle,
   tags: ["autodocs"],
   globalTypes: {
     theme: {

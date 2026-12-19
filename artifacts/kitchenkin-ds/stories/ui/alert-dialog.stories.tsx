@@ -28,7 +28,12 @@ interface ConfirmProps {
  * The action button doesn't close the dialog by itself (it may need to wait
  * for a request), so the story controls `open` and closes after confirming.
  */
-function DeleteRecipe({ size = "default", onConfirm, onOpenChange, withMedia }: ConfirmProps) {
+function DeleteRecipe({
+  size = "default",
+  onConfirm,
+  onOpenChange,
+  withMedia,
+}: ConfirmProps) {
   const [open, setOpen] = React.useState(false);
   const [deleted, setDeleted] = React.useState(false);
 
@@ -53,8 +58,8 @@ function DeleteRecipe({ size = "default", onConfirm, onOpenChange, withMedia }: 
             ) : null}
             <AlertDialogTitle>Delete “Pasta Carbonara”?</AlertDialogTitle>
             <AlertDialogDescription>
-              This permanently removes the recipe, its photos and 12 comments. You
-              can't undo this.
+              This permanently removes the recipe, its photos and 12 comments.
+              You can't undo this.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
@@ -96,7 +101,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Interrupts the user to confirm a destructive or irreversible action. Rendered with `role=\"alertdialog\"`: it can't be dismissed by clicking outside, and the safe choice (Cancel) comes first in the tab order. Escape cancels.",
+          'Interrupts the user to confirm a destructive or irreversible action. Rendered with `role="alertdialog"`: it can\'t be dismissed by clicking outside, and the safe choice (Cancel) comes first in the tab order. Escape cancels.',
       },
     },
   },
@@ -122,7 +127,9 @@ export const DestructiveConfirm: Story = {
       "This permanently removes the recipe, its photos and 12 comments. You can't undo this.",
     );
 
-    await userEvent.click(within(dialog).getByRole("button", { name: "Delete recipe" }));
+    await userEvent.click(
+      within(dialog).getByRole("button", { name: "Delete recipe" }),
+    );
     await expect(args.onConfirm).toHaveBeenCalledTimes(1);
     await waitFor(() => expect(body.queryByRole("alertdialog")).toBeNull());
     await expect(canvas.getByText("Recipe deleted.")).toBeVisible();
@@ -145,7 +152,9 @@ export const KeyboardAndFocus: Story = {
     await userEvent.keyboard("{Enter}");
 
     const dialog = await body.findByRole("alertdialog");
-    await waitFor(() => expect(dialog).toContainElement(document.activeElement as HTMLElement));
+    await waitFor(() =>
+      expect(dialog).toContainElement(document.activeElement as HTMLElement),
+    );
 
     for (let i = 0; i < 4; i++) {
       await userEvent.tab();
@@ -170,7 +179,9 @@ export const Cancel: Story = {
 
     await userEvent.click(trigger);
     const dialog = await body.findByRole("alertdialog");
-    await userEvent.click(within(dialog).getByRole("button", { name: "Keep recipe" }));
+    await userEvent.click(
+      within(dialog).getByRole("button", { name: "Keep recipe" }),
+    );
     await waitFor(() => expect(body.queryByRole("alertdialog")).toBeNull());
     await expect(args.onConfirm).not.toHaveBeenCalled();
     await waitFor(() => expect(trigger).toHaveFocus());
@@ -180,7 +191,9 @@ export const Cancel: Story = {
 export const Small: Story = {
   args: { size: "sm" },
   play: async ({ canvasElement }) => {
-    await userEvent.click(within(canvasElement).getByRole("button", { name: "Delete recipe" }));
+    await userEvent.click(
+      within(canvasElement).getByRole("button", { name: "Delete recipe" }),
+    );
     const dialog = await within(document.body).findByRole("alertdialog");
     await expect(dialog).toHaveAttribute("data-size", "sm");
   },
@@ -189,7 +202,9 @@ export const Small: Story = {
 export const WithMedia: Story = {
   args: { withMedia: true },
   play: async ({ canvasElement }) => {
-    await userEvent.click(within(canvasElement).getByRole("button", { name: "Delete recipe" }));
+    await userEvent.click(
+      within(canvasElement).getByRole("button", { name: "Delete recipe" }),
+    );
     await within(document.body).findByRole("alertdialog", {
       name: "Delete “Pasta Carbonara”?",
     });
@@ -219,9 +234,15 @@ export const NonDestructive: Story = {
   ),
   play: async ({ canvasElement }) => {
     const body = within(document.body);
-    await userEvent.click(within(canvasElement).getByRole("button", { name: "Sign out" }));
-    const dialog = await body.findByRole("alertdialog", { name: "Sign out of KitchenKin?" });
-    await userEvent.click(within(dialog).getByRole("button", { name: "Sign out" }));
+    await userEvent.click(
+      within(canvasElement).getByRole("button", { name: "Sign out" }),
+    );
+    const dialog = await body.findByRole("alertdialog", {
+      name: "Sign out of KitchenKin?",
+    });
+    await userEvent.click(
+      within(dialog).getByRole("button", { name: "Sign out" }),
+    );
     await waitFor(() => expect(body.queryByRole("alertdialog")).toBeNull());
   },
 };

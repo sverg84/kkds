@@ -21,7 +21,8 @@ function RecipeDetailPage({ recipe }: { recipe: RecipeDetail }) {
   const baseServings = recipe.servings ?? 4;
   const [servings, setServings] = React.useState(baseServings);
   const [saved, setSaved] = React.useState(recipe.isFavorited ?? false);
-  const count = (recipe.favoriteCount ?? 0) + (saved && !recipe.isFavorited ? 1 : 0);
+  const count =
+    (recipe.favoriteCount ?? 0) + (saved && !recipe.isFavorited ? 1 : 0);
 
   return (
     <main className="mx-auto max-w-6xl px-4 py-8 md:px-6">
@@ -31,7 +32,12 @@ function RecipeDetailPage({ recipe }: { recipe: RecipeDetail }) {
       >
         {/* Left column: image + actions. */}
         <div className="space-y-3">
-          <RecipeImage src={recipe.imageUrl} alt={recipe.title} aspectRatio={4 / 3} priority />
+          <RecipeImage
+            src={recipe.imageUrl}
+            alt={recipe.title}
+            aspectRatio={4 / 3}
+            priority
+          />
           <div className="flex items-center gap-2">
             <FavoriteButton
               recipeTitle={recipe.title}
@@ -40,7 +46,9 @@ function RecipeDetailPage({ recipe }: { recipe: RecipeDetail }) {
               showLabel
               size="default"
             />
-            <span className="text-sm text-muted-foreground tabular-nums">{count} saves</span>
+            <span className="text-sm text-muted-foreground tabular-nums">
+              {count} saves
+            </span>
           </div>
         </div>
 
@@ -71,7 +79,9 @@ function RecipeDetailPage({ recipe }: { recipe: RecipeDetail }) {
             </ul>
           )}
           {recipe.description && (
-            <p className="leading-relaxed text-muted-foreground">{recipe.description}</p>
+            <p className="leading-relaxed text-muted-foreground">
+              {recipe.description}
+            </p>
           )}
           {recipe.allergens && recipe.allergens.length > 0 && (
             <AllergenList
@@ -88,7 +98,12 @@ function RecipeDetailPage({ recipe }: { recipe: RecipeDetail }) {
               <h2 id="ingredients-heading" className="text-xl font-semibold">
                 Ingredients
               </h2>
-              <ServingsStepper value={servings} onValueChange={setServings} min={1} max={24} />
+              <ServingsStepper
+                value={servings}
+                onValueChange={setServings}
+                min={1}
+                max={24}
+              />
             </div>
             <IngredientList
               ingredients={recipe.ingredients}
@@ -99,7 +114,11 @@ function RecipeDetailPage({ recipe }: { recipe: RecipeDetail }) {
 
           <Separator />
 
-          <RecipeSteps title="Instructions" headingLevel={2} steps={recipe.steps} />
+          <RecipeSteps
+            title="Instructions"
+            headingLevel={2}
+            steps={recipe.steps}
+          />
         </div>
       </article>
     </main>
@@ -128,10 +147,20 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {
   play: async ({ canvas }) => {
     await expect(canvas.getByRole("main")).toBeInTheDocument();
-    await expect(canvas.getByRole("heading", { level: 1, name: "Pasta Carbonara" })).toBeVisible();
-    await expect(canvas.getByRole("img", { name: "Pasta Carbonara" })).toBeInTheDocument();
-    const h2s = canvas.getAllByRole("heading", { level: 2 }).map((h) => h.textContent);
-    await expect(h2s).toEqual(["Contains allergens", "Ingredients", "Instructions"]);
+    await expect(
+      canvas.getByRole("heading", { level: 1, name: "Pasta Carbonara" }),
+    ).toBeVisible();
+    await expect(
+      canvas.getByRole("img", { name: "Pasta Carbonara" }),
+    ).toBeInTheDocument();
+    const h2s = canvas
+      .getAllByRole("heading", { level: 2 })
+      .map((h) => h.textContent);
+    await expect(h2s).toEqual([
+      "Contains allergens",
+      "Ingredients",
+      "Instructions",
+    ]);
   },
 };
 
@@ -147,7 +176,9 @@ export const ScaleServings: Story = {
     await userEvent.click(increase);
     await userEvent.click(increase);
     // 4 → 6 servings scales every parseable amount by 1.5.
-    await expect(canvas.getByRole("textbox", { name: "Servings" })).toHaveValue("6");
+    await expect(canvas.getByRole("textbox", { name: "Servings" })).toHaveValue(
+      "6",
+    );
     await waitFor(() => expect(canvas.getByText("600 g")).toBeVisible());
     await expect(canvas.getByText("225 g")).toBeVisible();
   },
@@ -155,7 +186,9 @@ export const ScaleServings: Story = {
 
 export const SaveToFavorites: Story = {
   play: async ({ canvas }) => {
-    const favorite = canvas.getByRole("button", { name: "Favorite Pasta Carbonara" });
+    const favorite = canvas.getByRole("button", {
+      name: "Favorite Pasta Carbonara",
+    });
     await expect(canvas.getByText("128 saves")).toBeVisible();
     await userEvent.click(favorite);
     await expect(favorite).toHaveAttribute("aria-pressed", "true");

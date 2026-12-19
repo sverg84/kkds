@@ -51,11 +51,13 @@ export const AllKnownCategories: Story = {
 export const FreeFormTags: Story = {
   render: () => (
     <ul aria-label="Tags" className="flex flex-wrap gap-1.5">
-      {["GLUTEN_FREE", "italian", "OnePot", "MIDDLE_EASTERN", "weeknight"].map((tag) => (
-        <li key={tag}>
-          <CategoryBadge label={tag} />
-        </li>
-      ))}
+      {["GLUTEN_FREE", "italian", "OnePot", "MIDDLE_EASTERN", "weeknight"].map(
+        (tag) => (
+          <li key={tag}>
+            <CategoryBadge label={tag} />
+          </li>
+        ),
+      )}
     </ul>
   ),
   play: async ({ canvas }) => {

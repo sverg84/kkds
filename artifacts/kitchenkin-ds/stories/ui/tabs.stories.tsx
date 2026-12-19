@@ -20,7 +20,11 @@ function RecipeTabs({
 }) {
   return (
     <Tabs defaultValue="ingredients" {...props}>
-      <TabsList aria-label="Recipe sections" variant={variant} activateOnFocus={activateOnFocus}>
+      <TabsList
+        aria-label="Recipe sections"
+        variant={variant}
+        activateOnFocus={activateOnFocus}
+      >
         <TabsTrigger value="ingredients">Ingredients</TabsTrigger>
         <TabsTrigger value="method">Method</TabsTrigger>
         <TabsTrigger value="reviews">Reviews</TabsTrigger>
@@ -88,17 +92,18 @@ export const Vertical: Story = {
     await expect(list).toHaveAttribute("aria-orientation", "vertical");
 
     await userEvent.tab();
-    await expect(canvas.getByRole("tab", { name: "Ingredients" })).toHaveFocus();
+    await expect(
+      canvas.getByRole("tab", { name: "Ingredients" }),
+    ).toHaveFocus();
     // Vertical lists move with Up/Down.
     await userEvent.keyboard("{ArrowDown}");
     const method = canvas.getByRole("tab", { name: "Method" });
     await expect(method).toHaveFocus();
     await expect(method).toHaveAttribute("aria-selected", "true");
     await userEvent.keyboard("{ArrowUp}");
-    await expect(canvas.getByRole("tab", { name: "Ingredients" })).toHaveAttribute(
-      "aria-selected",
-      "true",
-    );
+    await expect(
+      canvas.getByRole("tab", { name: "Ingredients" }),
+    ).toHaveAttribute("aria-selected", "true");
   },
 };
 
@@ -127,10 +132,15 @@ export const KeyboardRoving: Story = {
     await expect(method).toHaveFocus();
     await expect(method).toHaveAttribute("aria-selected", "true");
     await expect(ingredients).toHaveAttribute("aria-selected", "false");
-    await expect(args.onValueChange).toHaveBeenLastCalledWith("method", expect.anything());
+    await expect(args.onValueChange).toHaveBeenLastCalledWith(
+      "method",
+      expect.anything(),
+    );
 
     // The previous panel is hidden once the switch settles.
-    await waitFor(() => expect(canvas.getAllByRole("tabpanel")).toHaveLength(1));
+    await waitFor(() =>
+      expect(canvas.getAllByRole("tabpanel")).toHaveLength(1),
+    );
     const panel = canvas.getByRole("tabpanel");
     await expect(panel).toHaveAccessibleName("Method");
     await expect(method).toHaveAttribute("aria-controls", panel.id);
@@ -160,7 +170,9 @@ export const ManualActivation: Story = {
     await expect(method).toHaveAttribute("aria-selected", "false");
     await userEvent.keyboard("{Enter}");
     await expect(method).toHaveAttribute("aria-selected", "true");
-    await waitFor(() => expect(canvas.getByRole("tabpanel")).toHaveAccessibleName("Method"));
+    await waitFor(() =>
+      expect(canvas.getByRole("tabpanel")).toHaveAccessibleName("Method"),
+    );
   },
 };
 
@@ -190,19 +202,17 @@ export const WithDisabledTab: Story = {
     </Tabs>
   ),
   play: async ({ canvas }) => {
-    await expect(canvas.getByRole("tab", { name: "Nutrition" })).toHaveAttribute(
-      "aria-disabled",
-      "true",
-    );
+    await expect(
+      canvas.getByRole("tab", { name: "Nutrition" }),
+    ).toHaveAttribute("aria-disabled", "true");
     await userEvent.tab();
     await userEvent.keyboard("{ArrowRight}");
     const nutrition = canvas.getByRole("tab", { name: "Nutrition" });
     await expect(nutrition).toHaveFocus();
     await expect(nutrition).toHaveAttribute("aria-selected", "false");
-    await expect(canvas.getByRole("tab", { name: "Ingredients" })).toHaveAttribute(
-      "aria-selected",
-      "true",
-    );
+    await expect(
+      canvas.getByRole("tab", { name: "Ingredients" }),
+    ).toHaveAttribute("aria-selected", "true");
     await userEvent.keyboard("{ArrowRight}");
     const method = canvas.getByRole("tab", { name: "Method" });
     await expect(method).toHaveFocus();

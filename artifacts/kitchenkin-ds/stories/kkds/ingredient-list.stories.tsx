@@ -8,12 +8,30 @@ const LONG_LIST: RecipeIngredient[] = [
   { id: "l1", quantity: "2", unit: "tbsp", name: "olive oil" },
   { id: "l2", quantity: "1", name: "large onion", note: "finely diced" },
   { id: "l3", quantity: "4", name: "garlic cloves", note: "crushed" },
-  { id: "l4", quantity: "1", unit: "tbsp", name: "fresh ginger", note: "grated" },
+  {
+    id: "l4",
+    quantity: "1",
+    unit: "tbsp",
+    name: "fresh ginger",
+    note: "grated",
+  },
   { id: "l5", quantity: "2", unit: "tsp", name: "ground cumin" },
   { id: "l6", quantity: "2", unit: "tsp", name: "ground coriander" },
   { id: "l7", quantity: "1", unit: "tsp", name: "turmeric" },
-  { id: "l8", quantity: "1/2", unit: "tsp", name: "chilli flakes", note: "or to taste" },
-  { id: "l9", quantity: "1 1/2", unit: "cup", name: "red lentils", note: "rinsed" },
+  {
+    id: "l8",
+    quantity: "1/2",
+    unit: "tsp",
+    name: "chilli flakes",
+    note: "or to taste",
+  },
+  {
+    id: "l9",
+    quantity: "1 1/2",
+    unit: "cup",
+    name: "red lentils",
+    note: "rinsed",
+  },
   { id: "l10", quantity: "400", unit: "ml", name: "coconut milk" },
   { id: "l11", quantity: "400", unit: "g", name: "chopped tomatoes" },
   { id: "l12", quantity: "750", unit: "ml", name: "vegetable stock" },
@@ -25,7 +43,12 @@ const LONG_LIST: RecipeIngredient[] = [
 
 /** KitchenKin's DTOs name the amount `amount`; the list reads either. */
 const WITH_NOTES: RecipeIngredient[] = [
-  { amount: "250", unit: "g", name: "unsalted butter", note: "softened, plus extra for the tin" },
+  {
+    amount: "250",
+    unit: "g",
+    name: "unsalted butter",
+    note: "softened, plus extra for the tin",
+  },
   { amount: "1 1/4", unit: "cup", name: "caster sugar" },
   { amount: "3", name: "large eggs", note: "at room temperature" },
   { amount: "a splash", name: "vanilla extract" },
@@ -56,7 +79,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "A recipe's ingredients as a `<ul>`: amount + unit, name, and an optional note. `scale` multiplies parseable quantities (\"1/2\" × 3 → \"1 1/2\"); text like \"a pinch\" is left as written. `checkable` makes each row a labelled checkbox for cooking mode.",
+          'A recipe\'s ingredients as a `<ul>`: amount + unit, name, and an optional note. `scale` multiplies parseable quantities ("1/2" × 3 → "1 1/2"); text like "a pinch" is left as written. `checkable` makes each row a labelled checkbox for cooking mode.',
       },
     },
   },
@@ -69,9 +92,15 @@ export const Playground: Story = {};
 
 export const Default: Story = {
   play: async ({ canvas }) => {
-    await expect(canvas.getByRole("heading", { level: 2, name: "Ingredients" })).toBeVisible();
-    await expect(canvas.getByRole("region", { name: "Ingredients" })).toBeInTheDocument();
-    await expect(canvas.getAllByRole("listitem")).toHaveLength(INGREDIENTS.length);
+    await expect(
+      canvas.getByRole("heading", { level: 2, name: "Ingredients" }),
+    ).toBeVisible();
+    await expect(
+      canvas.getByRole("region", { name: "Ingredients" }),
+    ).toBeInTheDocument();
+    await expect(canvas.getAllByRole("listitem")).toHaveLength(
+      INGREDIENTS.length,
+    );
   },
 };
 
@@ -119,7 +148,9 @@ export const Checkable: Story = {
 export const WithNotes: Story = {
   args: { ingredients: WITH_NOTES, title: "For the sponge" },
   play: async ({ canvas }) => {
-    await expect(canvas.getByText(/softened, plus extra for the tin/)).toBeVisible();
+    await expect(
+      canvas.getByText(/softened, plus extra for the tin/),
+    ).toBeVisible();
     await expect(canvas.getByText("a splash")).toBeVisible();
   },
 };

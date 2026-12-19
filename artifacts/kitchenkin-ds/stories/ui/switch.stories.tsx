@@ -60,9 +60,15 @@ export const Sizes: Story = {
             const id = `story-switch-${size}-${checked ? "on" : "off"}`;
             return (
               <div key={id} className="flex items-center gap-2">
-                <Switch {...args} id={id} size={size} defaultChecked={checked} />
+                <Switch
+                  {...args}
+                  id={id}
+                  size={size}
+                  defaultChecked={checked}
+                />
                 <Label htmlFor={id}>
-                  {size === "sm" ? "Small" : "Default"}, {checked ? "on" : "off"}
+                  {size === "sm" ? "Small" : "Default"},{" "}
+                  {checked ? "on" : "off"}
                 </Label>
               </div>
             );
@@ -79,7 +85,11 @@ export const States: Story = {
       {[
         { id: "story-sw-off", label: "Off", props: {} },
         { id: "story-sw-on", label: "On", props: { defaultChecked: true } },
-        { id: "story-sw-disabled", label: "Disabled", props: { disabled: true } },
+        {
+          id: "story-sw-disabled",
+          label: "Disabled",
+          props: { disabled: true },
+        },
         {
           id: "story-sw-disabled-on",
           label: "Disabled and on",
@@ -90,7 +100,11 @@ export const States: Story = {
           label: "Read-only",
           props: { readOnly: true, defaultChecked: true },
         },
-        { id: "story-sw-invalid", label: "Invalid", props: { "aria-invalid": true } },
+        {
+          id: "story-sw-invalid",
+          label: "Invalid",
+          props: { "aria-invalid": true },
+        },
       ].map(({ id, label, props }) => (
         <div key={id} className="flex items-center justify-between gap-6">
           <Label htmlFor={id}>{label}</Label>
@@ -108,18 +122,15 @@ export const States: Story = {
       "aria-checked",
       "true",
     );
-    await expect(canvas.getByRole("switch", { name: "Disabled" })).toHaveAttribute(
-      "aria-disabled",
-      "true",
-    );
-    await expect(canvas.getByRole("switch", { name: "Read-only" })).toHaveAttribute(
-      "aria-readonly",
-      "true",
-    );
-    await expect(canvas.getByRole("switch", { name: "Invalid" })).toHaveAttribute(
-      "aria-invalid",
-      "true",
-    );
+    await expect(
+      canvas.getByRole("switch", { name: "Disabled" }),
+    ).toHaveAttribute("aria-disabled", "true");
+    await expect(
+      canvas.getByRole("switch", { name: "Read-only" }),
+    ).toHaveAttribute("aria-readonly", "true");
+    await expect(
+      canvas.getByRole("switch", { name: "Invalid" }),
+    ).toHaveAttribute("aria-invalid", "true");
   },
 };
 
@@ -141,10 +152,9 @@ export const KeyboardToggle: Story = {
 export const LabelClickToggles: Story = {
   play: async ({ canvas }) => {
     await userEvent.click(canvas.getByText("Notifications"));
-    await expect(canvas.getByRole("switch", { name: "Notifications" })).toHaveAttribute(
-      "aria-checked",
-      "true",
-    );
+    await expect(
+      canvas.getByRole("switch", { name: "Notifications" }),
+    ).toHaveAttribute("aria-checked", "true");
   },
 };
 
@@ -176,15 +186,20 @@ export const Controlled: Story = {
           />
         </div>
         <p className="text-sm text-muted-foreground" data-testid="status">
-          Quantities show in {checked ? "grams and millilitres" : "cups and ounces"}.
+          Quantities show in{" "}
+          {checked ? "grams and millilitres" : "cups and ounces"}.
         </p>
       </div>
     );
   },
   play: async ({ canvas }) => {
-    await expect(canvas.getByTestId("status")).toHaveTextContent("grams and millilitres");
+    await expect(canvas.getByTestId("status")).toHaveTextContent(
+      "grams and millilitres",
+    );
     await userEvent.click(canvas.getByRole("switch", { name: "Metric units" }));
-    await expect(canvas.getByTestId("status")).toHaveTextContent("cups and ounces");
+    await expect(canvas.getByTestId("status")).toHaveTextContent(
+      "cups and ounces",
+    );
   },
 };
 
@@ -195,10 +210,15 @@ export const WithDescription: Story = {
         <FieldContent>
           <FieldLabel htmlFor="story-sync">Background sync</FieldLabel>
           <FieldDescription id="story-sync-description">
-            Keep saved recipes available offline. Uses mobile data when Wi-Fi is off.
+            Keep saved recipes available offline. Uses mobile data when Wi-Fi is
+            off.
           </FieldDescription>
         </FieldContent>
-        <Switch {...args} id="story-sync" aria-describedby="story-sync-description" />
+        <Switch
+          {...args}
+          id="story-sync"
+          aria-describedby="story-sync-description"
+        />
       </Field>
       <Field orientation="horizontal">
         <Switch
@@ -218,12 +238,14 @@ export const WithDescription: Story = {
     </FieldGroup>
   ),
   play: async ({ canvas }) => {
-    await expect(canvas.getByRole("switch", { name: "Background sync" })).toHaveAccessibleDescription(
+    await expect(
+      canvas.getByRole("switch", { name: "Background sync" }),
+    ).toHaveAccessibleDescription(
       "Keep saved recipes available offline. Uses mobile data when Wi-Fi is off.",
     );
-    await expect(canvas.getByRole("switch", { name: "Product updates" })).toHaveAccessibleDescription(
-      "Monthly product and release notes.",
-    );
+    await expect(
+      canvas.getByRole("switch", { name: "Product updates" }),
+    ).toHaveAccessibleDescription("Monthly product and release notes.");
   },
 };
 
@@ -236,7 +258,10 @@ export const SettingsList: Story = {
         ["story-set-3", "Weekly meal-plan reminder", false],
         ["story-set-4", "Seasonal ingredient tips", false],
       ].map(([id, label, on]) => (
-        <div key={id as string} className="flex items-center justify-between gap-6">
+        <div
+          key={id as string}
+          className="flex items-center justify-between gap-6"
+        >
           <Label htmlFor={id as string}>{label}</Label>
           <Switch {...args} id={id as string} defaultChecked={on as boolean} />
         </div>

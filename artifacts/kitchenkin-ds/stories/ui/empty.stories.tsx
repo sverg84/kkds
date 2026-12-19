@@ -25,7 +25,9 @@ const meta = {
           <CookingPot />
         </EmptyMedia>
         <EmptyTitle>No recipes yet</EmptyTitle>
-        <EmptyDescription>Add your first recipe to start your collection.</EmptyDescription>
+        <EmptyDescription>
+          Add your first recipe to start your collection.
+        </EmptyDescription>
       </EmptyHeader>
       <EmptyContent>
         <Button>Add recipe</Button>
@@ -56,7 +58,9 @@ export const AsSectionHeading: Story = {
           <EmptyMedia variant="icon">
             <Heart />
           </EmptyMedia>
-          <EmptyTitle render={<h2 id="favorites-empty" />}>No favorites yet</EmptyTitle>
+          <EmptyTitle render={<h2 id="favorites-empty" />}>
+            No favorites yet
+          </EmptyTitle>
           <EmptyDescription>
             Tap the heart on any recipe to save it here.
           </EmptyDescription>
@@ -65,8 +69,12 @@ export const AsSectionHeading: Story = {
     </section>
   ),
   play: async ({ canvas }) => {
-    await expect(canvas.getByRole("heading", { level: 2, name: "No favorites yet" })).toBeVisible();
-    await expect(canvas.getByRole("region", { name: "No favorites yet" })).toBeVisible();
+    await expect(
+      canvas.getByRole("heading", { level: 2, name: "No favorites yet" }),
+    ).toBeVisible();
+    await expect(
+      canvas.getByRole("region", { name: "No favorites yet" }),
+    ).toBeVisible();
   },
 };
 
@@ -94,11 +102,17 @@ export const NoResults: Story = {
     );
   },
   play: async ({ canvas }) => {
-    await expect(canvas.getByRole("link", { name: "browse all recipes" })).toBeVisible();
+    await expect(
+      canvas.getByRole("link", { name: "browse all recipes" }),
+    ).toBeVisible();
     await userEvent.tab();
-    await expect(canvas.getByRole("link", { name: "browse all recipes" })).toHaveFocus();
+    await expect(
+      canvas.getByRole("link", { name: "browse all recipes" }),
+    ).toHaveFocus();
     await userEvent.tab();
-    await expect(canvas.getByRole("button", { name: "Clear search" })).toHaveFocus();
+    await expect(
+      canvas.getByRole("button", { name: "Clear search" }),
+    ).toHaveFocus();
   },
 };
 
@@ -139,10 +153,15 @@ export const DefaultMedia: Story = {
     <Empty {...args}>
       <EmptyHeader>
         <EmptyMedia>
-          <CookingPot aria-hidden="true" className="size-12 text-muted-foreground" />
+          <CookingPot
+            aria-hidden="true"
+            className="size-12 text-muted-foreground"
+          />
         </EmptyMedia>
         <EmptyTitle>No steps added</EmptyTitle>
-        <EmptyDescription>Steps appear here as you write them.</EmptyDescription>
+        <EmptyDescription>
+          Steps appear here as you write them.
+        </EmptyDescription>
       </EmptyHeader>
     </Empty>
   ),

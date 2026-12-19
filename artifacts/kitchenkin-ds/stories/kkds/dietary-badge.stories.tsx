@@ -41,7 +41,9 @@ export const AllKnownDietaryTags: Story = {
     </ul>
   ),
   play: async ({ canvas }) => {
-    await expect(canvas.getAllByRole("listitem")).toHaveLength(DIETARY_TAGS.length);
+    await expect(canvas.getAllByRole("listitem")).toHaveLength(
+      DIETARY_TAGS.length,
+    );
     for (const { label, description } of Object.values(DIETARY_META)) {
       await expect(
         canvas.getByText(label).closest("[data-slot=dietary-badge]"),
@@ -54,7 +56,13 @@ export const AllKnownDietaryTags: Story = {
 export const InputNormalisation: Story = {
   render: () => (
     <ul aria-label="Suitable for" className="flex flex-wrap gap-1.5">
-      {["GLUTEN_FREE", "GlutenFree", "gluten free", "gluten-free", "LOW_FODMAP"].map((tag) => (
+      {[
+        "GLUTEN_FREE",
+        "GlutenFree",
+        "gluten free",
+        "gluten-free",
+        "LOW_FODMAP",
+      ].map((tag) => (
         <li key={tag}>
           <DietaryBadge tag={tag} />
         </li>
@@ -72,6 +80,9 @@ export const InputNormalisation: Story = {
 
 export const IconIsDecorative: Story = {
   play: async ({ canvasElement }) => {
-    await expect(canvasElement.querySelector("svg")).toHaveAttribute("aria-hidden", "true");
+    await expect(canvasElement.querySelector("svg")).toHaveAttribute(
+      "aria-hidden",
+      "true",
+    );
   },
 };

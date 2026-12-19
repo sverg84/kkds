@@ -68,32 +68,29 @@ export const States: Story = {
     </div>
   ),
   play: async ({ canvas }) => {
-    await expect(canvas.getByRole("checkbox", { name: "Unchecked" })).toHaveAttribute(
-      "aria-checked",
-      "false",
-    );
-    await expect(canvas.getByRole("checkbox", { name: "Checked" })).toHaveAttribute(
-      "aria-checked",
-      "true",
-    );
-    await expect(canvas.getByRole("checkbox", { name: "Disabled" })).toHaveAttribute(
-      "aria-disabled",
-      "true",
-    );
-    await expect(canvas.getByRole("checkbox", { name: "Read-only and checked" })).toHaveAttribute(
-      "aria-readonly",
-      "true",
-    );
-    await expect(canvas.getByRole("checkbox", { name: "Invalid" })).toHaveAttribute(
-      "aria-invalid",
-      "true",
-    );
+    await expect(
+      canvas.getByRole("checkbox", { name: "Unchecked" }),
+    ).toHaveAttribute("aria-checked", "false");
+    await expect(
+      canvas.getByRole("checkbox", { name: "Checked" }),
+    ).toHaveAttribute("aria-checked", "true");
+    await expect(
+      canvas.getByRole("checkbox", { name: "Disabled" }),
+    ).toHaveAttribute("aria-disabled", "true");
+    await expect(
+      canvas.getByRole("checkbox", { name: "Read-only and checked" }),
+    ).toHaveAttribute("aria-readonly", "true");
+    await expect(
+      canvas.getByRole("checkbox", { name: "Invalid" }),
+    ).toHaveAttribute("aria-invalid", "true");
   },
 };
 
 export const KeyboardToggle: Story = {
   play: async ({ canvas, args }) => {
-    const checkbox = canvas.getByRole("checkbox", { name: "Email me new recipes" });
+    const checkbox = canvas.getByRole("checkbox", {
+      name: "Email me new recipes",
+    });
     await expect(checkbox).toHaveAttribute("aria-checked", "false");
     await userEvent.tab();
     await expect(checkbox).toHaveFocus();
@@ -108,7 +105,9 @@ export const KeyboardToggle: Story = {
 
 export const LabelClickToggles: Story = {
   play: async ({ canvas }) => {
-    const checkbox = canvas.getByRole("checkbox", { name: "Email me new recipes" });
+    const checkbox = canvas.getByRole("checkbox", {
+      name: "Email me new recipes",
+    });
     // The wrapping label is part of the hit target.
     await userEvent.click(canvas.getByText("Email me new recipes"));
     await expect(checkbox).toHaveAttribute("aria-checked", "true");
@@ -118,7 +117,9 @@ export const LabelClickToggles: Story = {
 export const Disabled: Story = {
   args: { disabled: true },
   play: async ({ canvas, args }) => {
-    const checkbox = canvas.getByRole("checkbox", { name: "Email me new recipes" });
+    const checkbox = canvas.getByRole("checkbox", {
+      name: "Email me new recipes",
+    });
     await userEvent.click(checkbox, { pointerEventsCheck: 0 });
     await expect(checkbox).toHaveAttribute("aria-checked", "false");
     await expect(args.onCheckedChange).not.toHaveBeenCalled();
@@ -137,7 +138,9 @@ export const Required: Story = {
   ),
   play: async ({ canvas }) => {
     await expect(
-      canvas.getByRole("checkbox", { name: /I accept the community guidelines/ }),
+      canvas.getByRole("checkbox", {
+        name: /I accept the community guidelines/,
+      }),
     ).toHaveAttribute("aria-required", "true");
   },
 };
@@ -146,11 +149,15 @@ export const WithFieldLabel: Story = {
   render: (args) => (
     <Field orientation="horizontal">
       <Checkbox {...args} id="story-terms" />
-      <FieldLabel htmlFor="story-terms">Accept the community guidelines</FieldLabel>
+      <FieldLabel htmlFor="story-terms">
+        Accept the community guidelines
+      </FieldLabel>
     </Field>
   ),
   play: async ({ canvas }) => {
-    const checkbox = canvas.getByRole("checkbox", { name: "Accept the community guidelines" });
+    const checkbox = canvas.getByRole("checkbox", {
+      name: "Accept the community guidelines",
+    });
     await userEvent.click(canvas.getByText("Accept the community guidelines"));
     await expect(checkbox).toHaveAttribute("aria-checked", "true");
   },
@@ -174,7 +181,9 @@ export const WithDescription: Story = {
     </Field>
   ),
   play: async ({ canvas }) => {
-    await expect(canvas.getByRole("checkbox", { name: "Weekly digest" })).toHaveAccessibleDescription(
+    await expect(
+      canvas.getByRole("checkbox", { name: "Weekly digest" }),
+    ).toHaveAccessibleDescription(
       "A Sunday email with five recipes picked from the cooks you follow.",
     );
   },
@@ -203,8 +212,12 @@ export const Controlled: Story = {
     );
   },
   play: async ({ canvas }) => {
-    await userEvent.click(canvas.getByRole("checkbox", { name: "Mark as made" }));
-    await expect(canvas.getByTestId("status")).toHaveTextContent("You have made this recipe.");
+    await userEvent.click(
+      canvas.getByRole("checkbox", { name: "Mark as made" }),
+    );
+    await expect(canvas.getByTestId("status")).toHaveTextContent(
+      "You have made this recipe.",
+    );
   },
 };
 
@@ -236,8 +249,8 @@ export const LongLabel: Story = {
   render: (args) => (
     <label className="flex max-w-xs items-start gap-2 text-sm leading-snug">
       <Checkbox {...args} className="mt-0.5" />
-      Send me a reminder the evening before I planned to cook, including the full shopping
-      list and any prep I can do ahead of time
+      Send me a reminder the evening before I planned to cook, including the
+      full shopping list and any prep I can do ahead of time
     </label>
   ),
 };

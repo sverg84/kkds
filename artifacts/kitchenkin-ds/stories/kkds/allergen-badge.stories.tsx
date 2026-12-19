@@ -28,7 +28,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Outline badge with a warning icon marking an allergen the recipe *contains*. The icon and outline keep it distinct from `CategoryBadge` (filled) and `DietaryBadge` (leaf) without relying on colour. Known allergens expose a description as a `title` tooltip. Prefer `AllergenList`, which names the group \"Contains\".",
+          'Outline badge with a warning icon marking an allergen the recipe *contains*. The icon and outline keep it distinct from `CategoryBadge` (filled) and `DietaryBadge` (leaf) without relying on colour. Known allergens expose a description as a `title` tooltip. Prefer `AllergenList`, which names the group "Contains".',
       },
     },
   },
@@ -51,7 +51,9 @@ export const AllKnownAllergens: Story = {
     </ul>
   ),
   play: async ({ canvas }) => {
-    await expect(canvas.getAllByRole("listitem")).toHaveLength(ALLERGENS.length);
+    await expect(canvas.getAllByRole("listitem")).toHaveLength(
+      ALLERGENS.length,
+    );
     // Known allergens expose their description as a tooltip.
     for (const { label, description } of Object.values(ALLERGEN_META)) {
       await expect(
@@ -65,19 +67,26 @@ export const AllKnownAllergens: Story = {
 export const InputNormalisation: Story = {
   render: () => (
     <ul aria-label="Contains" className="flex flex-wrap gap-1.5">
-      {["TreeNuts", "tree nuts", "tree-nuts", "TREE_NUTS", "Dairy", "MY_CUSTOM_TAG"].map(
-        (tag) => (
-          <li key={tag}>
-            <AllergenBadge tag={tag} />
-          </li>
-        ),
-      )}
+      {[
+        "TreeNuts",
+        "tree nuts",
+        "tree-nuts",
+        "TREE_NUTS",
+        "Dairy",
+        "MY_CUSTOM_TAG",
+      ].map((tag) => (
+        <li key={tag}>
+          <AllergenBadge tag={tag} />
+        </li>
+      ))}
     </ul>
   ),
   play: async ({ canvas }) => {
     await expect(canvas.getAllByText("Tree nuts")).toHaveLength(4);
     const unknown = canvas.getByText("My custom tag");
-    await expect(unknown.closest("[data-slot=allergen-badge]")).not.toHaveAttribute("title");
+    await expect(
+      unknown.closest("[data-slot=allergen-badge]"),
+    ).not.toHaveAttribute("title");
   },
 };
 
@@ -92,7 +101,12 @@ export const DeprecatedLabelProp: Story = {
 export const IconIsDecorative: Story = {
   args: { tag: "SESAME" },
   play: async ({ canvasElement, canvas }) => {
-    await expect(canvasElement.querySelector("svg")).toHaveAttribute("aria-hidden", "true");
-    await expect(canvas.getByRole("list", { name: "Contains" })).toHaveTextContent("Sesame");
+    await expect(canvasElement.querySelector("svg")).toHaveAttribute(
+      "aria-hidden",
+      "true",
+    );
+    await expect(
+      canvas.getByRole("list", { name: "Contains" }),
+    ).toHaveTextContent("Sesame");
   },
 };

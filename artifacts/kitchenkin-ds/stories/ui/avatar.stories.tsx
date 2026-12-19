@@ -60,7 +60,11 @@ export const WithImage: Story = {
     </div>
   ),
   play: async ({ canvas }) => {
-    await waitFor(() => expect(canvas.getAllByRole("img", { name: "Maria Rossi" })).toHaveLength(3));
+    await waitFor(() =>
+      expect(canvas.getAllByRole("img", { name: "Maria Rossi" })).toHaveLength(
+        3,
+      ),
+    );
   },
 };
 

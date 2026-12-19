@@ -55,11 +55,11 @@ export const Playground: Story = {
             Change how this recipe appears in search and on your profile.
           </DialogDescription>
         </DialogHeader>
-        <p className="text-sm">
-          Pasta Carbonara · Serves 4 · 30 minutes
-        </p>
+        <p className="text-sm">Pasta Carbonara · Serves 4 · 30 minutes</p>
         <DialogFooter>
-          <DialogClose render={<Button variant="outline" />}>Cancel</DialogClose>
+          <DialogClose render={<Button variant="outline" />}>
+            Cancel
+          </DialogClose>
           <DialogClose render={<Button />}>Save changes</DialogClose>
         </DialogFooter>
       </DialogContent>
@@ -82,12 +82,19 @@ export const KeyboardAndFocus: Story = {
     await expect(trigger).toHaveFocus();
     await userEvent.keyboard("{Enter}");
 
-    const dialog = await body.findByRole("dialog", { name: "Edit recipe details" });
+    const dialog = await body.findByRole("dialog", {
+      name: "Edit recipe details",
+    });
     await expect(dialog).toHaveAccessibleDescription(
       "Change how this recipe appears in search and on your profile.",
     );
-    await expect(args.onOpenChange).toHaveBeenCalledWith(true, expect.anything());
-    await waitFor(() => expect(dialog).toContainElement(document.activeElement as HTMLElement));
+    await expect(args.onOpenChange).toHaveBeenCalledWith(
+      true,
+      expect.anything(),
+    );
+    await waitFor(() =>
+      expect(dialog).toContainElement(document.activeElement as HTMLElement),
+    );
 
     // Three focusable controls (Cancel, Save, Close): Tab past the end and
     // focus wraps around instead of escaping to the page.
@@ -98,7 +105,9 @@ export const KeyboardAndFocus: Story = {
       );
     }
     await userEvent.tab({ shift: true });
-    await waitFor(() => expect(dialog).toContainElement(document.activeElement as HTMLElement));
+    await waitFor(() =>
+      expect(dialog).toContainElement(document.activeElement as HTMLElement),
+    );
 
     await userEvent.keyboard("{Escape}");
     await waitFor(() => expect(body.queryByRole("dialog")).toBeNull());
@@ -116,7 +125,9 @@ export const CloseButton: Story = {
     await userEvent.click(trigger);
     const dialog = await body.findByRole("dialog");
     // The icon-only close button is named by sr-only text.
-    await userEvent.click(within(dialog).getByRole("button", { name: "Close" }));
+    await userEvent.click(
+      within(dialog).getByRole("button", { name: "Close" }),
+    );
     await waitFor(() => expect(body.queryByRole("dialog")).toBeNull());
     await waitFor(() => expect(trigger).toHaveFocus());
   },
@@ -132,7 +143,9 @@ function RenameForm({ onSave }: { onSave: (title: string) => void }) {
         Recipe title: <span className="font-medium">{title}</span>
       </p>
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogTrigger render={<Button variant="outline" />}>Rename recipe</DialogTrigger>
+        <DialogTrigger render={<Button variant="outline" />}>
+          Rename recipe
+        </DialogTrigger>
         <DialogContent>
           <form
             className="grid gap-6"
@@ -161,11 +174,17 @@ function RenameForm({ onSave }: { onSave: (title: string) => void }) {
                   required
                   autoComplete="off"
                 />
-                <FieldDescription>Keep it under 60 characters.</FieldDescription>
+                <FieldDescription>
+                  Keep it under 60 characters.
+                </FieldDescription>
               </Field>
               <Field>
                 <FieldLabel>Note for followers</FieldLabel>
-                <FieldControl render={<Textarea />} name="note" placeholder="Optional" />
+                <FieldControl
+                  render={<Textarea />}
+                  name="note"
+                  placeholder="Optional"
+                />
               </Field>
             </FieldGroup>
             <DialogFooter>
@@ -192,7 +211,9 @@ export const WithForm: Story = {
     await userEvent.click(trigger);
     const dialog = await body.findByRole("dialog", { name: "Rename recipe" });
     const input = within(dialog).getByRole("textbox", { name: "Title" });
-    await expect(input).toHaveAccessibleDescription("Keep it under 60 characters.");
+    await expect(input).toHaveAccessibleDescription(
+      "Keep it under 60 characters.",
+    );
 
     await userEvent.clear(input);
     await userEvent.type(input, "Weeknight Carbonara{Enter}");
@@ -204,20 +225,43 @@ export const WithForm: Story = {
 };
 
 const GUIDELINES = [
-  ["Credit your sources", "If a recipe is adapted from a cookbook, a family member or another site, say so in the description. A short line such as “Adapted from my grandmother's notebook” is enough."],
-  ["Use your own photos", "Photos should be of food you cooked. Stock images and screenshots from other sites are removed, even when the recipe itself is original."],
-  ["List every allergen", "Mark dairy, eggs, gluten, nuts, soy, fish and shellfish when an ingredient contains them. Readers filter by allergen, so a missing tag can make someone ill."],
-  ["Write steps people can follow", "One action per step. Include temperatures, times and the cue to look for, such as “until the edges turn golden”."],
-  ["Keep measurements consistent", "Pick metric or US units for a recipe and stay with them. The servings stepper scales amounts, so write them for the stated number of servings."],
-  ["Be kind in comments", "Questions and substitutions are welcome. Personal attacks, spam and off-topic promotion are not."],
-  ["Report problems", "Use the report link on any recipe or comment. Moderators review reports within two days."],
+  [
+    "Credit your sources",
+    "If a recipe is adapted from a cookbook, a family member or another site, say so in the description. A short line such as “Adapted from my grandmother's notebook” is enough.",
+  ],
+  [
+    "Use your own photos",
+    "Photos should be of food you cooked. Stock images and screenshots from other sites are removed, even when the recipe itself is original.",
+  ],
+  [
+    "List every allergen",
+    "Mark dairy, eggs, gluten, nuts, soy, fish and shellfish when an ingredient contains them. Readers filter by allergen, so a missing tag can make someone ill.",
+  ],
+  [
+    "Write steps people can follow",
+    "One action per step. Include temperatures, times and the cue to look for, such as “until the edges turn golden”.",
+  ],
+  [
+    "Keep measurements consistent",
+    "Pick metric or US units for a recipe and stay with them. The servings stepper scales amounts, so write them for the stated number of servings.",
+  ],
+  [
+    "Be kind in comments",
+    "Questions and substitutions are welcome. Personal attacks, spam and off-topic promotion are not.",
+  ],
+  [
+    "Report problems",
+    "Use the report link on any recipe or comment. Moderators review reports within two days.",
+  ],
 ] as const;
 
 /** Long content scrolls inside the dialog; the header and actions stay reachable. */
 export const LongContent: Story = {
   render: (args) => (
     <Dialog {...args}>
-      <DialogTrigger render={<Button variant="outline" />}>Read sharing guidelines</DialogTrigger>
+      <DialogTrigger render={<Button variant="outline" />}>
+        Read sharing guidelines
+      </DialogTrigger>
       <DialogContent
         className="overflow-y-auto"
         // Inline so the cap applies even where story-only utilities aren't generated.
@@ -229,14 +273,18 @@ export const LongContent: Story = {
             What we ask of everyone who publishes on KitchenKin.
           </DialogDescription>
         </DialogHeader>
-        <ol className="grid list-decimal gap-4 pl-5" style={{ paddingLeft: "1.25rem" }}>
+        <ol
+          className="grid list-decimal gap-4 pl-5"
+          style={{ paddingLeft: "1.25rem" }}
+        >
           {GUIDELINES.map(([heading, body]) => (
             <li key={heading}>
               <p className="font-medium">{heading}</p>
               <p className="text-muted-foreground">{body}</p>
               <p className="mt-2 text-muted-foreground">
-                Recipes that don't follow this guideline may be hidden until they are
-                updated. We'll email you with the reason and what to change.
+                Recipes that don't follow this guideline may be hidden until
+                they are updated. We'll email you with the reason and what to
+                change.
               </p>
             </li>
           ))}
@@ -250,12 +298,20 @@ export const LongContent: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const body = within(document.body);
-    await userEvent.click(canvas.getByRole("button", { name: "Read sharing guidelines" }));
-    const dialog = await body.findByRole("dialog", { name: "Recipe sharing guidelines" });
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Read sharing guidelines" }),
+    );
+    const dialog = await body.findByRole("dialog", {
+      name: "Recipe sharing guidelines",
+    });
     // The popup itself scrolls, and contains focusable buttons, so keyboard
     // users can scroll it too.
-    await waitFor(() => expect(dialog.scrollHeight).toBeGreaterThan(dialog.clientHeight));
-    const confirm = within(dialog).getByRole("button", { name: "I understand" });
+    await waitFor(() =>
+      expect(dialog.scrollHeight).toBeGreaterThan(dialog.clientHeight),
+    );
+    const confirm = within(dialog).getByRole("button", {
+      name: "I understand",
+    });
     confirm.focus();
     await expect(confirm).toHaveFocus();
   },
@@ -264,13 +320,15 @@ export const LongContent: Story = {
 export const WithoutCloseButton: Story = {
   render: (args) => (
     <Dialog {...args}>
-      <DialogTrigger render={<Button variant="secondary" />}>Show tip</DialogTrigger>
+      <DialogTrigger render={<Button variant="secondary" />}>
+        Show tip
+      </DialogTrigger>
       <DialogContent showCloseButton={false}>
         <DialogHeader>
           <DialogTitle>Rest the dough</DialogTitle>
           <DialogDescription>
-            Thirty minutes in the fridge relaxes the gluten so the dough rolls out
-            without shrinking.
+            Thirty minutes in the fridge relaxes the gluten so the dough rolls
+            out without shrinking.
           </DialogDescription>
         </DialogHeader>
         <DialogFooter showCloseButton />
@@ -279,9 +337,13 @@ export const WithoutCloseButton: Story = {
   ),
   play: async ({ canvasElement }) => {
     const body = within(document.body);
-    await userEvent.click(within(canvasElement).getByRole("button", { name: "Show tip" }));
+    await userEvent.click(
+      within(canvasElement).getByRole("button", { name: "Show tip" }),
+    );
     const dialog = await body.findByRole("dialog", { name: "Rest the dough" });
     // The footer's text "Close" button replaces the icon button.
-    await expect(within(dialog).getAllByRole("button", { name: "Close" })).toHaveLength(1);
+    await expect(
+      within(dialog).getAllByRole("button", { name: "Close" }),
+    ).toHaveLength(1);
   },
 };

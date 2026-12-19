@@ -61,7 +61,9 @@ export const Playground: Story = {
     </Card>
   ),
   play: async ({ canvas }) => {
-    await expect(canvas.getByRole("heading", { level: 2, name: "Weekly meal plan" })).toBeVisible();
+    await expect(
+      canvas.getByRole("heading", { level: 2, name: "Weekly meal plan" }),
+    ).toBeVisible();
   },
 };
 
@@ -71,7 +73,9 @@ export const Sizes: Story = {
       {(["default", "sm"] as const).map((size) => (
         <Card key={size} {...args} size={size} className="w-72">
           <CardHeader>
-            <CardTitle render={<h2 />}>{size === "sm" ? "Small card" : "Default card"}</CardTitle>
+            <CardTitle render={<h2 />}>
+              {size === "sm" ? "Small card" : "Default card"}
+            </CardTitle>
             <CardDescription>Spacing scales with the size.</CardDescription>
           </CardHeader>
           <CardContent>Ready in 30 minutes. Serves 4.</CardContent>
@@ -118,7 +122,9 @@ export const WithAction: Story = {
     );
   },
   play: async ({ canvas }) => {
-    const action = canvas.getByRole("button", { name: "More actions for Pasta Carbonara" });
+    const action = canvas.getByRole("button", {
+      name: "More actions for Pasta Carbonara",
+    });
     await userEvent.tab();
     await expect(action).toHaveFocus();
   },
@@ -135,8 +141,8 @@ export const WithBadgeAction: Story = {
         </CardAction>
       </CardHeader>
       <CardContent>
-        Bright, fresh, and full of tropical flavour. A weeknight salad that comes
-        together in minutes.
+        Bright, fresh, and full of tropical flavour. A weeknight salad that
+        comes together in minutes.
       </CardContent>
     </Card>
   ),
@@ -146,10 +152,16 @@ export const WithBadgeAction: Story = {
 export const WithImage: Story = {
   render: (args) => (
     <Card {...args} className="max-w-sm">
-      <img src={IMAGES.carbonara} alt="A bowl of spaghetti carbonara" className="aspect-video w-full object-cover" />
+      <img
+        src={IMAGES.carbonara}
+        alt="A bowl of spaghetti carbonara"
+        className="aspect-video w-full object-cover"
+      />
       <CardHeader>
         <CardTitle render={<h2 />}>Pasta Carbonara</CardTitle>
-        <CardDescription>Eggs, Pecorino, guanciale and black pepper.</CardDescription>
+        <CardDescription>
+          Eggs, Pecorino, guanciale and black pepper.
+        </CardDescription>
       </CardHeader>
       <CardFooter>
         <ButtonLink href="#recipe-pasta-carbonara" variant="outline" size="sm">
@@ -188,8 +200,8 @@ export const ContentOnly: Story = {
   render: (args) => (
     <Card {...args} className="max-w-sm">
       <CardContent>
-        Tip: let the pasta water cool for a minute before adding the eggs so they
-        thicken without scrambling.
+        Tip: let the pasta water cool for a minute before adding the eggs so
+        they thicken without scrambling.
       </CardContent>
     </Card>
   ),

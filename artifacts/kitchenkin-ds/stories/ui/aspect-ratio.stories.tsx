@@ -24,7 +24,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Holds a box at a fixed width-to-height ratio, so media reserves its space before it loads and the layout doesn't shift. Fill it with an absolutely sized child such as `<img className=\"size-full object-cover\" />`.",
+          'Holds a box at a fixed width-to-height ratio, so media reserves its space before it loads and the layout doesn\'t shift. Fill it with an absolutely sized child such as `<img className="size-full object-cover" />`.',
       },
     },
   },
@@ -47,7 +47,9 @@ export const Playground: Story = {
     </div>
   ),
   play: async ({ canvasElement, args }) => {
-    const box = canvasElement.querySelector<HTMLElement>("[data-slot=aspect-ratio]")!;
+    const box = canvasElement.querySelector<HTMLElement>(
+      "[data-slot=aspect-ratio]",
+    )!;
     const { width, height } = box.getBoundingClientRect();
     await expect(width / height).toBeCloseTo(args.ratio, 1);
   },
@@ -63,13 +65,17 @@ export const Ratios: Story = {
         <figure key={label} className="grid gap-2">
           <AspectRatio ratio={ratio} className="overflow-hidden rounded-lg">
             <img
-              src={[IMAGES.salad, IMAGES.curry, IMAGES.cake, IMAGES.soup][index]}
+              src={
+                [IMAGES.salad, IMAGES.curry, IMAGES.cake, IMAGES.soup][index]
+              }
               alt=""
               className="size-full object-cover"
               style={{ width: "100%", height: "100%", objectFit: "cover" }}
             />
           </AspectRatio>
-          <figcaption className="text-sm text-muted-foreground">{label}</figcaption>
+          <figcaption className="text-sm text-muted-foreground">
+            {label}
+          </figcaption>
         </figure>
       ))}
     </div>
