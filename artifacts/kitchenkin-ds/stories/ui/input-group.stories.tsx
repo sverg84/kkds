@@ -12,7 +12,6 @@ import {
   InputGroupTextarea,
   Label,
 } from "../../src";
-import { knownA11yIssue } from "../known-a11y-issues";
 
 const meta = {
   title: "Custom/InputGroup",
@@ -60,7 +59,6 @@ export const AddonClickFocusesInput: Story = {
 };
 
 export const TextPrefixAndSuffix: Story = {
-  parameters: knownA11yIssue("dark-muted-on-input"),
   render: () => (
     <div className="flex max-w-sm flex-col gap-4">
       <div className="flex flex-col gap-2">
@@ -209,7 +207,6 @@ export const KeyboardShortcutHint: Story = {
 };
 
 export const TextareaComposer: Story = {
-  parameters: knownA11yIssue("dark-muted-on-input"),
   args: { "aria-label": "Comment composer" },
   render: (args) => {
     const onSend = fn();
@@ -251,7 +248,6 @@ export const TextareaComposer: Story = {
 };
 
 export const BlockStartHeader: Story = {
-  parameters: knownA11yIssue("dark-muted-on-input"),
   render: () => (
     <div className="max-w-md">
       <InputGroup>

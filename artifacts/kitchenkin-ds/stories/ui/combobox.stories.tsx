@@ -17,7 +17,6 @@ import {
   useComboboxAnchor,
 } from "../../src";
 import { CUISINES } from "../fixtures";
-import { knownA11yIssue } from "../known-a11y-issues";
 
 const DIETARY = [
   "Vegetarian",
@@ -155,7 +154,6 @@ export const OpensFromKeyboard: Story = {
 };
 
 export const EmptyResults: Story = {
-  parameters: knownA11yIssue("combobox-hidden-focusable-trigger"),
   play: async ({ canvas }) => {
     await userEvent.click(canvas.getByRole("combobox", { name: "Cuisine" }));
     await userEvent.keyboard("zzz");

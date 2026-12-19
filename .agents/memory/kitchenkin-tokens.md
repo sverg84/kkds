@@ -24,7 +24,7 @@ description: Converted hex values from globals.css OKLCH, and dark-mode palette 
 - border/input: `#3a2614`
 - foreground: `#f5eee6` (warm off-white)
 - primary: `#ff8b66` (coral slightly brightened for dark bg)
-- muted: `#2d1e0f`, muted-fg: `#a8886b`
+- muted: `#2d1e0f`, muted-fg: `#b8997c`
 - sidebar mirrors background
 
 ## Typography

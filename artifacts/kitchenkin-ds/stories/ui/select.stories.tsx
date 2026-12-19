@@ -14,7 +14,6 @@ import {
   SelectValue,
 } from "../../src";
 import { CUISINES } from "../fixtures";
-import { knownA11yIssue } from "../known-a11y-issues";
 
 const meta = {
   title: "Primitives/Select",
@@ -60,12 +59,9 @@ type Story = StoryObj<typeof meta>;
 
 const body = within(document.body);
 
-export const Playground: Story = {
-  parameters: knownA11yIssue("dark-muted-on-input"),
-};
+export const Playground: Story = {};
 
 export const ManyOptions: Story = {
-  parameters: knownA11yIssue("dark-accent-highlight"),
   args: { defaultValue: "Italian" },
   play: async ({ canvas }) => {
     const trigger = canvas.getByRole("combobox", { name: "Cuisine" });
@@ -169,11 +165,6 @@ const COURSES = {
 };
 
 export const GroupedWithDisabledItem: Story = {
-  parameters: knownA11yIssue(
-    "dark-muted-on-input",
-    "dark-accent-highlight",
-    "select-separator-in-listbox",
-  ),
   render: (args) => (
     <div className="flex flex-col gap-2">
       <Label htmlFor="story-select-course">Dish</Label>
@@ -224,7 +215,6 @@ export const GroupedWithDisabledItem: Story = {
 };
 
 export const Placeholder: Story = {
-  parameters: knownA11yIssue("dark-muted-on-input"),
   play: async ({ canvas }) => {
     await expect(
       canvas.getByRole("combobox", { name: "Cuisine" }),
@@ -251,7 +241,6 @@ export const ReadOnly: Story = {
 };
 
 export const Required: Story = {
-  parameters: knownA11yIssue("dark-muted-on-input"),
   args: { required: true },
   render: (args) => (
     <div className="flex flex-col gap-2">
@@ -283,7 +272,6 @@ export const Required: Story = {
 };
 
 export const Invalid: Story = {
-  parameters: knownA11yIssue("dark-muted-on-input"),
   render: (args) => (
     <div className="flex flex-col gap-2">
       <Label htmlFor="story-select-invalid">Cuisine</Label>

@@ -27,7 +27,6 @@ import {
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
 } from "../../src";
-import { knownA11yIssue } from "../known-a11y-issues";
 
 const meta = {
   title: "Primitives/DropdownMenu",
@@ -238,7 +237,6 @@ function RecipeViewMenu({ onSelect }: { onSelect: (action: string) => void }) {
  * submenu.
  */
 export const GroupsCheckboxesAndRadios: Story = {
-  parameters: knownA11yIssue("dark-accent-highlight"),
   render: () => <RecipeViewMenu onSelect={fn()} />,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
