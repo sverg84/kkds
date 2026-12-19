@@ -16,12 +16,13 @@ export function RecipeMetadataDemo() {
           'Filter controls or search result snippets where space is at a premium',
           'Non-recipe timing contexts (e.g. event scheduling)',
         ]}
-        composition="Place in CardFooter for recipe cards, or directly below the title and CategoryBadge row on detail pages. All three props are optional and independently nullable — pass them directly from your API response."
+        composition="Place in CardFooter for recipe cards, or directly below the title and CategoryBadge row on detail pages. Every prop is optional and independently nullable — pass them directly from your API response. Times can be whole minutes (prepMinutes / cookMinutes, formatted as '1 hr 15 min' with a matching <time dateTime>; 0 hides the item) or ready-made strings (prepTime / cookTime, with optional ISO prepDateTime / cookDateTime). yieldLabel adds 'Makes 24 cookies'."
         accessibility="The Clock and Users icons carry aria-hidden; visible text carries the semantic meaning. Ensure surrounding context (e.g. a recipe title heading) establishes association for screen reader users."
         example={`<RecipeMetadata
-  prepTime={recipe.prepTime}
-  cookTime={recipe.cookTime}
+  prepMinutes={recipe.prepMinutes}
+  cookMinutes={recipe.cookMinutes}
   servings={recipe.servings}
+  yieldLabel={recipe.yieldLabel}
 />`}
       />
 
@@ -44,6 +45,14 @@ export function RecipeMetadataDemo() {
             cookTime="20 min"
             servings="2–3 servings"
           />
+        </Stack>
+
+        <Stack label="From minutes, with a yield">
+          <RecipeMetadata prepMinutes={20} cookMinutes={75} servings={12} yieldLabel="24 cookies" />
+        </Stack>
+
+        <Stack label="No-cook (cookMinutes 0 is hidden)">
+          <RecipeMetadata prepMinutes={15} cookMinutes={0} servings={4} />
         </Stack>
 
         <Stack label="Empty — renders nothing">

@@ -6,6 +6,10 @@ import {
   IngredientEditor,
   RepeatableFieldList,
   StepEditor,
+  findEmptyIngredientSections,
+  fromIngredientEditorEntries,
+  toIngredientEditorEntries,
+  type IngredientEditorEntry,
   type IngredientEditorItem,
   type RepeatableFieldRowErrors,
   type StepEditorItem,
@@ -252,5 +256,175 @@ describe("IngredientEditor quantity field", () => {
     await userEvent.click(screen.getByRole("button", { name: "Add ingredient" }));
     expect(last(changes)[0]).toHaveProperty("amount", "");
     expect(last(changes)[0]).not.toHaveProperty("quantity");
+  });
+});
+
+describe("Reordering", () => {
+  const liveText = (container: HTMLElement) =>
+    [...container.querySelectorAll("[aria-live]")].map((el) => el.textContent).join(" ");
+
+  function Steps({ onChange }: { onChange: (items: StepEditorItem[]) => void }) {
+    const [steps, setSteps] = React.useState<StepEditorItem[]>([
+      { instruction: "Boil water." },
+      { instruction: "Cook pasta." },
+      { instruction: "Drain." },
+    ]);
+    return (
+      <StepEditor
+        reorderable
+        steps={steps}
+        onStepsChange={(next) => {
+          setSteps(next);
+          onChange(next);
+        }}
+      />
+    );
+  }
+
+  it("moves a step, keeps the moved row's identity and focus, and announces it", async () => {
+    const changes: StepEditorItem[][] = [];
+    const { container } = render(<Steps onChange={(next) => changes.push(next)} />);
+    const cook = screen.getByRole("textbox", { name: "Step 2" });
+
+    await userEvent.click(screen.getByRole("button", { name: "Move step 2 up: Cook pasta." }));
+    expect(changes.at(-1)!.map((s) => s.instruction)).toEqual(["Cook pasta.", "Boil water.", "Drain."]);
+    // The same DOM node moved: React kept the row's key.
+    await waitFor(() => expect(screen.getByRole("textbox", { name: "Step 1" })).toBe(cook));
+    const up = screen.getByRole("button", { name: "Move step 1 up: Cook pasta." });
+    await waitFor(() => expect(up).toHaveFocus());
+    // At the top, Move up stays focusable but is disabled, and does nothing.
+    expect(up).toHaveAttribute("aria-disabled", "true");
+    await userEvent.keyboard("{Enter}");
+    expect(changes).toHaveLength(1);
+    expect(liveText(container)).toContain("Moved Cook pasta. up to step 1.");
+
+    // Keyboard: Tab to Move down, then Enter.
+    await userEvent.tab();
+    expect(screen.getByRole("button", { name: "Move step 1 down: Cook pasta." })).toHaveFocus();
+    await userEvent.keyboard("{Enter}");
+    await waitFor(() =>
+      expect(screen.getByRole("button", { name: "Move step 2 down: Cook pasta." })).toHaveFocus(),
+    );
+    await expectNoAxeViolations(container);
+  });
+
+  it("adds no Move buttons unless asked", () => {
+    render(
+      <StepEditor steps={[{ instruction: "Boil water." }]} onStepsChange={() => {}} />,
+    );
+    expect(screen.queryByRole("button", { name: /^Move/ })).toBeNull();
+  });
+});
+
+describe("IngredientEditor sections, notes and optional", () => {
+  const INITIAL: IngredientEditorEntry[] = [
+    { amount: "1", unit: "tbsp", name: "oil" },
+    { kind: "section", title: "For the sauce" },
+    { amount: "2-3", unit: "", name: "garlic cloves", note: "grated" },
+    { amount: "", unit: "", name: "basil", optional: true },
+  ];
+
+  function Harness({ onChange }: { onChange: (items: IngredientEditorEntry[]) => void }) {
+    const [items, setItems] = React.useState<IngredientEditorEntry[]>(INITIAL);
+    return (
+      <IngredientEditor
+        ingredients={items}
+        quantityField="amount"
+        sections
+        withNote
+        withOptional
+        reorderable
+        onIngredientsChange={(next) => {
+          setItems(next);
+          onChange(next);
+        }}
+      />
+    );
+  }
+
+  it("numbers sections and ingredients separately and edits every field", async () => {
+    const changes: IngredientEditorEntry[][] = [];
+    const { container } = render(<Harness onChange={(next) => changes.push(next)} />);
+    expect(screen.getByRole("textbox", { name: "Title, section 1" })).toHaveValue("For the sauce");
+    expect(screen.getByRole("textbox", { name: "Name, ingredient 2" })).toHaveValue("garlic cloves");
+    expect(screen.getByRole("textbox", { name: "Note, ingredient 2" })).toHaveValue("grated");
+    expect(screen.getByRole("checkbox", { name: "Optional, ingredient 3" })).toBeChecked();
+    expect(screen.getByRole("button", { name: "Remove section 1: For the sauce" })).toBeEnabled();
+
+    await userEvent.click(screen.getByRole("checkbox", { name: "Optional, ingredient 1" }));
+    expect(changes.at(-1)![0]).toMatchObject({ name: "oil", optional: true });
+    await userEvent.type(screen.getByRole("textbox", { name: "Note, ingredient 1" }), "x");
+    expect(changes.at(-1)![0]).toMatchObject({ note: "x" });
+    await expectNoAxeViolations(container);
+  });
+
+  it("adds a section, focuses its title, and announces it", async () => {
+    const changes: IngredientEditorEntry[][] = [];
+    const { container } = render(<Harness onChange={(next) => changes.push(next)} />);
+    await userEvent.click(screen.getByRole("button", { name: "Add section" }));
+    expect(changes.at(-1)!.at(-1)).toEqual({ kind: "section", title: "" });
+    await waitFor(() =>
+      expect(screen.getByRole("textbox", { name: "Title, section 2" })).toHaveFocus(),
+    );
+    expect(container.textContent).toContain("Section 2 added");
+  });
+
+  it("names the section a moved ingredient lands in", async () => {
+    const changes: IngredientEditorEntry[][] = [];
+    const { container } = render(<Harness onChange={(next) => changes.push(next)} />);
+    await userEvent.click(
+      screen.getByRole("button", { name: "Move ingredient 2 up: garlic cloves" }),
+    );
+    expect(changes.at(-1)!.map((e) => ("kind" in e && e.kind === "section" ? "§" : (e as IngredientEditorItem).name))).toEqual([
+      "oil",
+      "garlic cloves",
+      "§",
+      "basil",
+    ]);
+    await waitFor(() =>
+      expect(container.textContent).toContain(
+        "Moved garlic cloves up to ingredient 2, before the first section.",
+      ),
+    );
+  });
+
+  it("counts only ingredients toward minItems", async () => {
+    render(
+      <IngredientEditor
+        ingredients={[{ kind: "section", title: "Sauce" }, { amount: "1", name: "egg" }]}
+        sections
+        onIngredientsChange={() => {}}
+      />,
+    );
+    expect(screen.getByRole("button", { name: "Remove ingredient 1: egg" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Remove section 1: Sauce" })).toBeEnabled();
+  });
+
+  it("converts between stored rows and editor rows", () => {
+    const stored = [
+      { name: "oil", amount: "1", section: null },
+      { name: "garlic", amount: "2", section: "Sauce" },
+      { name: "basil", amount: null, section: "Sauce" },
+      { name: "flour", amount: "500", section: "Dough" },
+    ];
+    const entries = toIngredientEditorEntries(stored);
+    expect(entries).toEqual([
+      { name: "oil", amount: "1" },
+      { kind: "section", title: "Sauce" },
+      { name: "garlic", amount: "2" },
+      { name: "basil", amount: null },
+      { kind: "section", title: "Dough" },
+      { name: "flour", amount: "500" },
+    ]);
+    expect(fromIngredientEditorEntries(entries)).toEqual(stored);
+    expect(findEmptyIngredientSections(entries)).toEqual([]);
+    expect(
+      findEmptyIngredientSections([
+        { kind: "section", title: "A" },
+        { kind: "section", title: "B" },
+        { name: "x" },
+        { kind: "section", title: "C" },
+      ]),
+    ).toEqual([0, 3]);
   });
 });

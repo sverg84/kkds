@@ -47,6 +47,10 @@ export interface RecipeCardContract {
   allergens?: AllergenTag[];
   prepTime?: string | null;
   cookTime?: string | null;
+  /** Prep time in whole minutes; formatted for display. Takes precedence over `prepTime`. */
+  prepMinutes?: number | null;
+  /** Cook time in whole minutes; formatted for display. Takes precedence over `cookTime`. */
+  cookMinutes?: number | null;
 }
 
 /** RecipeImage — aspect-ratio constrained food photograph. */
@@ -68,8 +72,14 @@ export interface RecipeImageContract {
 export interface RecipeMetadataContract {
   prepTime?: string | null;
   cookTime?: string | null;
+  /** Prep time in whole minutes; formatted for display. Takes precedence over `prepTime`. */
+  prepMinutes?: number | null;
+  /** Cook time in whole minutes; formatted for display. Takes precedence over `cookTime`. */
+  cookMinutes?: number | null;
   /** Servings count or label, e.g. 4 or "4 servings". */
   servings?: string | number | null;
+  /** What the recipe makes, e.g. "24 cookies". Shown as "Makes 24 cookies". */
+  yieldLabel?: string | null;
 }
 
 /** RecipeAuthor — avatar and display name identity row. */
@@ -146,6 +156,7 @@ export interface SpinnerContract {
 
 /** IngredientList — measured ingredients, optionally scaled and checkable. */
 export interface IngredientListContract {
+  /** Rows with a `section` are grouped under that heading, in list order. */
   ingredients: RecipeIngredient[];
   /** Multiplier applied to parseable quantities, e.g. 1.5 for 6 of 4 servings. */
   scale?: number;

@@ -14,9 +14,13 @@ import {
   RecipeSteps,
   allergenLabel,
   categoryLabel,
+  formatDuration,
   formatQuantity,
+  groupIngredients,
   isDietaryTag,
+  parseQuantityRange,
   scaleQuantity,
+  toIsoDuration,
 } from "../src";
 import { expectNoAxeViolations } from "./axe";
 
@@ -98,6 +102,25 @@ describe("RecipeMetadata", () => {
     expect(screen.getByText("0 servings")).toBeInTheDocument();
     await expectNoAxeViolations(container);
   });
+
+  it("formats minutes, hides a zero time, and shows the yield", async () => {
+    const { container } = render(
+      <RecipeMetadata
+        prepTime="ignored"
+        prepMinutes={75}
+        cookMinutes={0}
+        servings={4}
+        yieldLabel=" 24 cookies "
+      />,
+    );
+    const terms = [...container.querySelectorAll("dt")].map((dt) => dt.textContent?.trim());
+    expect(terms).toEqual(["Prep:", "Servings", "Makes"]);
+    const time = container.querySelector("time");
+    expect(time).toHaveTextContent("1 hr 15 min");
+    expect(time).toHaveAttribute("datetime", "PT1H15M");
+    expect(screen.getByText("24 cookies")).toBeInTheDocument();
+    await expectNoAxeViolations(container);
+  });
 });
 
 describe("Allergen and dietary badges", () => {
@@ -162,6 +185,35 @@ describe("IngredientList", () => {
     expect(items).toEqual(["5/8 cup Pecorino", "188 g guanciale", "a pinch salt"]);
   });
 
+  it("groups rows by section under headings one level down, and marks optional rows", async () => {
+    const { container } = render(
+      <IngredientList
+        title="Ingredients"
+        headingLevel={2}
+        scale={2}
+        ingredients={[
+          { id: "a", amount: "1", unit: "tbsp", name: "oil" },
+          { id: "b", amount: "500", unit: "g", name: "flour", section: "For the dough" },
+          { id: "c", amount: "2-3", name: "garlic cloves", note: "grated", section: "For the sauce" },
+          { id: "d", name: "basil", note: "to finish", optional: true, section: "For the sauce" },
+        ]}
+      />,
+    );
+    expect(screen.getAllByRole("heading", { level: 3 }).map((h) => h.textContent)).toEqual([
+      "For the dough",
+      "For the sauce",
+    ]);
+    const sauce = screen.getByRole("region", { name: "For the sauce" });
+    expect(within(sauce).getAllByRole("listitem").map((li) => li.textContent)).toEqual([
+      "4-6 garlic cloves, grated",
+      "basil, to finish (optional)",
+    ]);
+    // The ungrouped row is its own list, before the sections, with no heading.
+    expect(screen.getAllByRole("list")).toHaveLength(3);
+    expect(screen.getAllByRole("list")[0]).toHaveTextContent("2 tbsp oil");
+    await expectNoAxeViolations(container);
+  });
+
   it("checkable rows are checkboxes named by the ingredient", async () => {
     const { container } = render(
       <IngredientList ingredients={ingredients} title="Ingredients" checkable />,
@@ -208,5 +260,48 @@ describe("domain helpers", () => {
     expect(scaleQuantity("a pinch", 2)).toBe("a pinch");
     expect(formatQuantity(0.625)).toBe("5/8");
     expect(formatQuantity(187.5)).toBe("188");
+  });
+
+  it("parse and scale ranges", () => {
+    expect(parseQuantityRange("2-3")).toEqual({ min: 2, max: 3 });
+    expect(parseQuantityRange("1/2 to 1")).toEqual({ min: 0.5, max: 1 });
+    expect(parseQuantityRange("2\u20133")).toEqual({ min: 2, max: 3 });
+    expect(parseQuantityRange("4")).toEqual({ min: 4, max: 4 });
+    expect(parseQuantityRange("3-2")).toBeNull();
+    expect(parseQuantityRange("a few")).toBeNull();
+    expect(scaleQuantity("2-3", 2)).toBe("4-6");
+    expect(scaleQuantity("1/2 to 1", 1.5)).toBe("3/4-1 1/2");
+    expect(scaleQuantity("2-3", 1)).toBe("2-3");
+  });
+
+  it("group ingredients by consecutive section", () => {
+    const groups = groupIngredients([
+      { name: "a" },
+      { name: "b", section: "Sauce" },
+      { name: "c", section: " Sauce " },
+      { name: "d", section: "Dough" },
+      { name: "e", section: "Sauce" },
+      { name: "f", section: "" },
+    ]);
+    expect(groups.map((g) => [g.section, g.ingredients.map((i) => i.name)])).toEqual([
+      [null, ["a"]],
+      ["Sauce", ["b", "c"]],
+      ["Dough", ["d"]],
+      ["Sauce", ["e"]],
+      [null, ["f"]],
+    ]);
+    expect(groupIngredients([])).toEqual([]);
+  });
+
+  it("format durations for display and for <time>", () => {
+    expect(formatDuration(45)).toBe("45 min");
+    expect(formatDuration(60)).toBe("1 hr");
+    expect(formatDuration(75)).toBe("1 hr 15 min");
+    expect(formatDuration(0)).toBe("0 min");
+    expect(formatDuration(-1)).toBe("");
+    expect(toIsoDuration(75)).toBe("PT1H15M");
+    expect(toIsoDuration(120)).toBe("PT2H");
+    expect(toIsoDuration(0)).toBe("PT0M");
+    expect(toIsoDuration(Number.NaN)).toBeUndefined();
   });
 });

@@ -22,7 +22,7 @@ its theme and components directly.
   KKDS primitives into food-domain UI. Stateless ones are exported from `src/server.ts` (`@sverg84/kkds-react/server`, no `"use client"`) for React Server Components; interactive ones declare `"use client"` and are only in the main entry. Anything reachable from `src/server.ts` must not use state, effects, refs, context, or Base UI `useRender` (use `#lib/render-slot` instead); `test/server-entry.test.tsx` and `scripts/check-rsc-boundaries.mjs` enforce this. For links styled as buttons use `ButtonLink`, never `Button render={<a />}`.
   Exported components:
   - `RecipeImage` — aspect-ratio-constrained recipe photograph with warm placeholder
-  - `RecipeMetadata` — prep time, cook time, and servings row with icons
+  - `RecipeMetadata` — prep time, cook time, servings, and yield row with icons (`prepMinutes` / `cookMinutes` are formatted for you)
   - `CategoryBadge` — warm secondary badge for recipe categories and cuisines
   - `AllergenBadge` — muted outline badge for dietary constraints and allergen warnings
   - `RecipeAuthor` — Avatar + name identity row in default and sm sizes
