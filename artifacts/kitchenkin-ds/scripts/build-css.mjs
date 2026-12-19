@@ -11,44 +11,66 @@
  */
 import { build } from "vite";
 import tailwindcss from "@tailwindcss/vite";
-import { writeFileSync, mkdirSync } from "node:fs";
+import { writeFileSync, mkdirSync, rmSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, "..");
-const cssInputPath = join(root, "src", "index.css");
 const cssOutputPath = join(root, "dist", "styles.css");
 
-const result = await build({
-  root,
-  configFile: false, // do not load vite.config.ts
-  plugins: [
-    tailwindcss(),
-    {
-      // Virtual JS entry that imports the CSS so Vite processes it through
-      // the Tailwind plugin.  Using a null-byte-prefixed virtual id prevents
-      // Vite from treating the id as a file path.
-      name: "kkds-virtual-css-entry",
-      resolveId(id) {
-        if (id === "virtual:kkds-css-entry") return "\0virtual:kkds-css-entry";
+// The published stylesheet is src/index.css minus Storybook. Stories and the
+// Storybook config live in this package, so Tailwind's automatic source
+// detection would otherwise add their layout classes to dist/styles.css. The
+// exclusion lives in a throwaway entry (not in src/index.css) so that
+// .storybook/storybook.css, which imports src/index.css, can still include
+// the stories.
+const cssInputPath = join(root, "src", ".build-css-entry.css");
+writeFileSync(
+  cssInputPath,
+  [
+    '@import "./index.css";',
+    '@source not "../stories";',
+    '@source not "../.storybook";',
+    "",
+  ].join("\n"),
+);
+
+let result;
+try {
+  result = await build({
+    root,
+    configFile: false, // do not load vite.config.ts
+    plugins: [
+      tailwindcss(),
+      {
+        // Virtual JS entry that imports the CSS so Vite processes it through
+        // the Tailwind plugin.  Using a null-byte-prefixed virtual id prevents
+        // Vite from treating the id as a file path.
+        name: "kkds-virtual-css-entry",
+        resolveId(id) {
+          if (id === "virtual:kkds-css-entry")
+            return "\0virtual:kkds-css-entry";
+        },
+        load(id) {
+          if (id === "\0virtual:kkds-css-entry")
+            return `import ${JSON.stringify(cssInputPath)}`;
+        },
       },
-      load(id) {
-        if (id === "\0virtual:kkds-css-entry")
-          return `import ${JSON.stringify(cssInputPath)}`;
+    ],
+    logLevel: "warn",
+    build: {
+      write: false,
+      cssCodeSplit: false,
+      rollupOptions: {
+        input: "virtual:kkds-css-entry",
+        output: { assetFileNames: "[name][extname]" },
       },
     },
-  ],
-  logLevel: "warn",
-  build: {
-    write: false,
-    cssCodeSplit: false,
-    rollupOptions: {
-      input: "virtual:kkds-css-entry",
-      output: { assetFileNames: "[name][extname]" },
-    },
-  },
-});
+  });
+} finally {
+  rmSync(cssInputPath, { force: true });
+}
 
 // Extract the CSS asset from the rollup output
 let cssContent = "";

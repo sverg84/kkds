@@ -1,0 +1,9 @@
+/*
+ * Storybook-only stylesheet: the KKDS theme plus the utility classes used by
+ * stories and decorators. Kept separate so story layout classes never reach
+ * the published dist/styles.css.
+ */
+@import "../src/index.css";
+
+@source "../stories";
+@source "./preview.tsx";

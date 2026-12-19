@@ -38,6 +38,13 @@ its theme and components directly.
   and applied as `.dark` + `color-scheme` on `<html>`. Render theme-dependent
   UI with `dark:` classes, not by branching on `useTheme()`, so server and
   client markup match. See the README "Dark mode" section.
+- **Storybook** (`.storybook/`, `stories/`) is the per-component workbench:
+  every exported component in each variant, size, state and theme, with `play`
+  tests for keyboard and ARIA behaviour. Stories import from `../../src` and
+  share sample data from `stories/fixtures.tsx` (offline data-URI images).
+  `pnpm test:stories` runs each story in Chromium in light and dark with axe,
+  contrast included. Add a story file alongside the test for every new
+  component. `stories/Accessibility.mdx` documents the a11y contract.
 - **Documentation / living style guide** lives in the separate consumer package
   `@workspace/kkds-site` (`artifacts/kkds-site/`), not in this package. That site
   owns `src/preview/` (registry, foundations, demos, pattern pages) and imports

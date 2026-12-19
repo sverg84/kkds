@@ -1,0 +1,10 @@
+{
+  "extends": "./tsconfig.json",
+  "include": ["src/**/*", ".storybook/**/*", "stories/**/*"],
+  "exclude": ["node_modules", "build", "dist"],
+  "compilerOptions": {
+    "incremental": false,
+    "jsx": "react-jsx",
+    "types": ["node", "vite/client"]
+  }
+}

@@ -1,0 +1,84 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Accessibility" />
+
+# Accessibility
+
+KKDS targets **WCAG 2.2 AA**. Storybook enforces part of that automatically,
+and this page lists the rest of the contract that components and their callers
+share.
+
+## What CI checks on every story
+
+`pnpm test:stories` turns every story into a test that runs in headless
+Chromium, **once in the light theme and once in dark**. A story fails if:
+
+1. it throws while rendering;
+2. its `play` function fails (keyboard paths, focus movement, ARIA state); or
+3. [axe-core](https://github.com/dequelabs/axe-core) finds any WCAG 2.0/2.1/2.2
+   A or AA violation, or a best-practice one.
+
+Because this is a real browser, axe's **color-contrast** rule runs here. The
+jsdom unit tests can't run it (`test/axe.ts` turns it off). Token pairs are
+also checked numerically in `test/tokens.test.ts`. The only rule turned off
+globally is `region`, because stories render components outside page
+landmarks. The **Patterns** stories render full pages with `<main>` and a
+heading outline, so landmarks and heading order get checked there.
+
+To see the results while browsing, open the **Accessibility** panel under any
+story. It lists violations, passes and incomplete checks, and highlights the
+affected elements on the canvas.
+
+A story can turn a rule off (`parameters.a11y.config.rules`) only when the
+violation comes from rendering in isolation, never to hide a real issue, and
+it must say why in a comment.
+
+## The contract
+
+**Names**
+
+- Icon-only buttons (`<Button size="icon">`) need an `aria-label`. Icons are
+  decorative (`aria-hidden`).
+- Form controls are named by `FieldLabel` (or `Label`). `Field` wires
+  `FieldDescription` and `FieldError` to the control's accessible description
+  and sets `aria-invalid`.
+- `RecipeCard` exposes one link surface named by the recipe title. Its photo is
+  decorative (`alt=""`), and `action` controls sit outside the link, because
+  nested interactive elements fail WCAG 2.1.
+
+**Roles**
+
+- `Button` is for actions, `ButtonLink` for navigation. `<Button render={<a />}>`
+  gets `role="button"` from Base UI, so screen readers announce a link as a
+  button. Button warns about this in development.
+- `Spinner` is a `role="status"` region with a text label. Inside a control that
+  already conveys busy state (`Button loading`), pass `decorative` so the
+  announcement isn't doubled.
+- Toasts are announced through a live region (assertively for
+  `priority: "high"`), pause while hovered or focused, and always have a
+  labelled close button.
+
+**Keyboard and focus**
+
+- Dialogs and alert dialogs trap focus, close with Escape, and return focus to
+  their trigger.
+- Menus, selects, comboboxes, tabs and toggle groups use arrow keys with roving
+  focus (from Base UI).
+- `Button loading` stays focusable (`aria-disabled` and `aria-busy`, not
+  `disabled`) so keyboard users keep their place mid-submit.
+- Every interactive element shows a visible `focus-visible` ring.
+
+**Targets and motion**
+
+- Every Button size is at least 32px tall, above the 24px WCAG 2.2 minimum.
+- Overlay, menu and toast animations respect `prefers-reduced-motion`.
+
+**Hidden content**
+
+- `VisuallyHidden` is for extra context that sighted users get from layout,
+  such as "(opens in a new tab)". Never use it to hide focusable controls.
+
+**Headings**
+
+- Set `headingLevel` on `RecipeCard` to match the page outline: `2` directly
+  under the page `h1`, `3` (the default) under a section `h2`.

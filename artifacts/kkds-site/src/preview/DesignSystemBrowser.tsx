@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Input, ScrollArea, ThemeToggle } from "@sverg84/kkds-react";
+import { BookOpen } from "lucide-react";
+import { ButtonLink, Input, ScrollArea, ThemeToggle } from "@sverg84/kkds-react";
 import {
   ALL_ENTRIES,
   DESIGN_SYSTEM,
@@ -159,6 +160,15 @@ export function DesignSystemBrowser() {
             aria-label="Search design system"
             placeholder="Search design system…"
           />
+          {/* Built into dist/storybook by the Vercel build (see vercel.json). */}
+          <ButtonLink
+            href={`${import.meta.env.BASE_URL}storybook/`}
+            variant="outline"
+            size="sm"
+            className="mt-2 w-full"
+          >
+            <BookOpen /> Component workbench (Storybook)
+          </ButtonLink>
         </div>
         <div className="min-h-0 flex-1 max-md:hidden">
           <ScrollArea className="h-full px-4 pb-4">

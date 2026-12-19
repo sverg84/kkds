@@ -136,6 +136,11 @@ function SelectItem({
   )
 }
 
+/**
+ * A visual divider between groups. Hidden from assistive tech: a listbox may
+ * only contain options and groups, so `role="separator"` there is invalid
+ * ARIA. The groups' labels already convey the structure.
+ */
 function SelectSeparator({
   className,
   ...props
@@ -143,6 +148,7 @@ function SelectSeparator({
   return (
     <SelectPrimitive.Separator
       data-slot="select-separator"
+      aria-hidden="true"
       className={cn("pointer-events-none -mx-1 my-1 h-px bg-border", className)}
       {...props}
     />

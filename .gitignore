@@ -53,3 +53,7 @@ scripts/
 replit.md
 .vercel
 .env*
+
+# Storybook
+storybook-static
+debug-storybook.log

@@ -1,0 +1,58 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Introduction" />
+
+# KitchenKin Design System
+
+This Storybook is the component workbench for
+[`@sverg84/kkds-react`](https://www.npmjs.com/package/@sverg84/kkds-react). It
+shows every exported component in isolation, in each of its variants, sizes,
+states and themes, and runs the same stories as accessibility tests in CI.
+
+For tokens, foundations, usage guidance and the full applied patterns, see the
+
+<a href="/" target="_top">
+  documentation site
+</a>
+. Storybook covers the components themselves.
+
+## How it's organised
+
+The sidebar follows the package's three layers (see `src/index.ts`):
+
+| Section                   | What it holds                                                                               |
+| ------------------------- | ------------------------------------------------------------------------------------------- |
+| **Primitives**            | Layer 1: a curated set of shadcn/ui components on Base UI (Button, Dialog, Select, Tabs, …) |
+| **Custom**                | Layer 2: primitives built for KKDS (Alert, Field, InputGroup, Spinner, Toast, Theme, …)     |
+| **KitchenKin**            | Layer 3: food-domain components (RecipeCard, IngredientList, TagPicker, …)                  |
+| **KitchenKin / Patterns** | Whole-page compositions from `docs/patterns.md`, checked as real page outlines              |
+
+Each component has:
+
+- a **Playground** story whose props you can change in the Controls panel;
+- **matrix** stories (every variant × size) and **state** stories (disabled,
+  loading, invalid, empty, long content);
+- **interaction** stories whose `play` function drives the keyboard and checks
+  focus and ARIA. Watch them run in the **Interactions** panel;
+- an auto-generated **Docs** page with a props table built from the component's
+  TypeScript types and JSDoc.
+
+## Toolbar
+
+- **Theme**: Light, Dark, or Light + dark side by side. It applies the same
+  `.dark` class and `color-scheme` that `ThemeProvider` sets on `<html>`. In
+  side-by-side mode, portaled popups (dialogs, menus, toasts) follow `<html>`
+  and stay light.
+- **Viewport**: includes Mobile (375) and Tablet (768) for the responsive
+  KitchenKin components.
+
+## Running it locally
+
+```sh
+pnpm run build:libs                                    # once, after install
+pnpm --filter @sverg84/kkds-react run storybook        # http://localhost:6006
+pnpm --filter @sverg84/kkds-react run test:stories     # every story in Chromium, light + dark
+```
+
+`test:stories` needs Playwright's Chromium once:
+`pnpm --filter @sverg84/kkds-react exec playwright install chromium`.
