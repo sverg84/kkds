@@ -16,6 +16,18 @@ function fixtureFile(name = "carbonara.svg"): File {
   return new File([svg], name, { type: "image/svg+xml" });
 }
 
+/**
+ * Picks a file the way the browser does after the native chooser closes: set
+ * `input.files`, then fire `change`. `userEvent.upload` also clicks the input
+ * first, and headless Linux Chromium (CI) ignored a second programmatic pick.
+ */
+function pickFile(input: HTMLInputElement, file: File) {
+  const transfer = new DataTransfer();
+  transfer.items.add(file);
+  input.files = transfer.files;
+  input.dispatchEvent(new Event("change", { bubbles: true }));
+}
+
 /** Keeps the selected file in state so picking and removing work in the canvas. */
 function Controlled(props: ImageDropzoneProps) {
   const [file, setFile] = React.useState<File | null | undefined>(props.value);
@@ -120,11 +132,7 @@ export const PickPreviewAndRemove: Story = {
     const input = canvas.getByLabelText<HTMLInputElement>("Recipe photo");
 
     // Validation: a non-image is rejected, flagged, and announced.
-    const user = userEvent.setup({ applyAccept: false });
-    await user.upload(
-      input,
-      new File(["notes"], "notes.txt", { type: "text/plain" }),
-    );
+    pickFile(input, new File(["notes"], "notes.txt", { type: "text/plain" }));
     // The change event re-renders asynchronously; slower CI machines need the wait.
     await waitFor(() => expect(input).toHaveAttribute("aria-invalid", "true"));
     await waitFor(() =>
@@ -137,7 +145,7 @@ export const PickPreviewAndRemove: Story = {
     );
 
     // A real image previews, clears the error, and is announced.
-    await user.upload(input, fixtureFile());
+    pickFile(input, fixtureFile());
     await waitFor(() =>
       expect(args.onValueChange).toHaveBeenCalledWith(expect.any(File)),
     );
@@ -150,7 +158,7 @@ export const PickPreviewAndRemove: Story = {
     );
 
     // Remove returns focus to the input.
-    await user.click(canvas.getByRole("button", { name: "Remove photo" }));
+    await userEvent.click(canvas.getByRole("button", { name: "Remove photo" }));
     await waitFor(() => expect(input).toHaveFocus());
     await waitFor(() =>
       expect(args.onValueChange).toHaveBeenLastCalledWith(null),
