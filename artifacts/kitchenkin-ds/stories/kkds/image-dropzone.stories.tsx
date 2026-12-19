@@ -125,9 +125,12 @@ export const PickPreviewAndRemove: Story = {
       input,
       new File(["notes"], "notes.txt", { type: "text/plain" }),
     );
-    await expect(input).toHaveAttribute("aria-invalid", "true");
-    await expect(input).toHaveAccessibleDescription(
-      /notes\.txt isn't a supported image type/,
+    // The change event re-renders asynchronously; slower CI machines need the wait.
+    await waitFor(() => expect(input).toHaveAttribute("aria-invalid", "true"));
+    await waitFor(() =>
+      expect(input).toHaveAccessibleDescription(
+        /notes\.txt isn't a supported image type/,
+      ),
     );
     await waitFor(() =>
       expect(liveText(canvasElement)).toContain("isn't a supported image type"),
@@ -135,8 +138,10 @@ export const PickPreviewAndRemove: Story = {
 
     // A real image previews, clears the error, and is announced.
     await user.upload(input, fixtureFile());
-    await expect(args.onValueChange).toHaveBeenCalledWith(expect.any(File));
-    await expect(input).not.toHaveAttribute("aria-invalid");
+    await waitFor(() =>
+      expect(args.onValueChange).toHaveBeenCalledWith(expect.any(File)),
+    );
+    await waitFor(() => expect(input).not.toHaveAttribute("aria-invalid"));
     await waitFor(() =>
       expect(liveText(canvasElement)).toContain("carbonara.svg selected."),
     );
@@ -146,8 +151,10 @@ export const PickPreviewAndRemove: Story = {
 
     // Remove returns focus to the input.
     await user.click(canvas.getByRole("button", { name: "Remove photo" }));
-    await expect(input).toHaveFocus();
-    await expect(args.onValueChange).toHaveBeenLastCalledWith(null);
+    await waitFor(() => expect(input).toHaveFocus());
+    await waitFor(() =>
+      expect(args.onValueChange).toHaveBeenLastCalledWith(null),
+    );
     await waitFor(() => expect(canvasElement.querySelector("img")).toBeNull());
   },
 };
