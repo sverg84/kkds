@@ -11,21 +11,17 @@ const liveText = (root: HTMLElement) =>
     .join(" ");
 
 /** A real image File built from an offline fixture (an SVG data URI). */
-function fixtureFile(name = "carbonara.svg"): File {
-  const svg = decodeURIComponent(IMAGES.carbonara.split(",")[1] ?? "");
-  return new File([svg], name, { type: "image/svg+xml" });
-}
+/** A tiny PNG (4×4, warm orange). */
+const PNG_BASE64 =
+  "iVBORw0KGgoAAAANSUhEUgAAAAQAAAAECAIAAAAmkwkpAAAAEElEQVR4nGO4WWUHRwzEcQCVohkRMtc/EgAAAABJRU5ErkJggg==";
 
 /**
- * Picks a file the way the browser does after the native chooser closes: set
- * `input.files`, then fire `change`. `userEvent.upload` also clicks the input
- * first, and headless Linux Chromium (CI) ignored a second programmatic pick.
+ * A PNG, not an SVG: on Linux Chromium (CI) an `image/svg+xml` File loses its
+ * type once it is put on a file input, so `accept="image/*"` rejects it.
  */
-function pickFile(input: HTMLInputElement, file: File) {
-  const transfer = new DataTransfer();
-  transfer.items.add(file);
-  input.files = transfer.files;
-  input.dispatchEvent(new Event("change", { bubbles: true }));
+function fixtureFile(name = "carbonara.png"): File {
+  const bytes = Uint8Array.from(atob(PNG_BASE64), (c) => c.charCodeAt(0));
+  return new File([bytes], name, { type: "image/png" });
 }
 
 /** Keeps the selected file in state so picking and removing work in the canvas. */
@@ -132,7 +128,11 @@ export const PickPreviewAndRemove: Story = {
     const input = canvas.getByLabelText<HTMLInputElement>("Recipe photo");
 
     // Validation: a non-image is rejected, flagged, and announced.
-    pickFile(input, new File(["notes"], "notes.txt", { type: "text/plain" }));
+    const user = userEvent.setup({ applyAccept: false });
+    await user.upload(
+      input,
+      new File(["notes"], "notes.txt", { type: "text/plain" }),
+    );
     // The change event re-renders asynchronously; slower CI machines need the wait.
     await waitFor(() => expect(input).toHaveAttribute("aria-invalid", "true"));
     await waitFor(() =>
@@ -145,20 +145,20 @@ export const PickPreviewAndRemove: Story = {
     );
 
     // A real image previews, clears the error, and is announced.
-    pickFile(input, fixtureFile());
+    await user.upload(input, fixtureFile());
     await waitFor(() =>
       expect(args.onValueChange).toHaveBeenCalledWith(expect.any(File)),
     );
     await waitFor(() => expect(input).not.toHaveAttribute("aria-invalid"));
     await waitFor(() =>
-      expect(liveText(canvasElement)).toContain("carbonara.svg selected."),
+      expect(liveText(canvasElement)).toContain("carbonara.png selected."),
     );
     await waitFor(() =>
       expect(canvasElement.querySelector("img")).toHaveAttribute("alt", ""),
     );
 
     // Remove returns focus to the input.
-    await userEvent.click(canvas.getByRole("button", { name: "Remove photo" }));
+    await user.click(canvas.getByRole("button", { name: "Remove photo" }));
     await waitFor(() => expect(input).toHaveFocus());
     await waitFor(() =>
       expect(args.onValueChange).toHaveBeenLastCalledWith(null),
