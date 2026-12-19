@@ -173,9 +173,12 @@ describe("IngredientEditor", () => {
 });
 
 describe("ImageDropzone", () => {
-  function Harness() {
+  const PNG_BYTES = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 0x0d]);
+  const JPEG_BYTES = new Uint8Array([0xff, 0xd8, 0xff, 0xe0, 0, 0x10]);
+
+  function Harness({ accept }: { accept?: string }) {
     const [file, setFile] = React.useState<File | null | undefined>();
-    return <ImageDropzone value={file} onValueChange={setFile} maxSizeMb={1} />;
+    return <ImageDropzone value={file} onValueChange={setFile} maxSizeMb={1} accept={accept} />;
   }
 
   it("validates, announces, previews, and restores focus on remove", async () => {
@@ -186,12 +189,12 @@ describe("ImageDropzone", () => {
     expect(input).toHaveAccessibleDescription(/up to 1 MB/);
 
     await user.upload(input, new File(["x"], "notes.txt", { type: "text/plain" }));
-    expect(input).toHaveAttribute("aria-invalid", "true");
+    await waitFor(() => expect(input).toHaveAttribute("aria-invalid", "true"));
     expect(input).toHaveAccessibleDescription(/notes\.txt isn't a supported image type/);
     expect(liveText(container)).toContain("isn't a supported image type");
 
-    await user.upload(input, new File(["x"], "pasta.png", { type: "image/png" }));
-    expect(input).not.toHaveAttribute("aria-invalid");
+    await user.upload(input, new File([PNG_BYTES], "pasta.png", { type: "image/png" }));
+    await waitFor(() => expect(input).not.toHaveAttribute("aria-invalid"));
     expect(liveText(container)).toContain("pasta.png selected.");
     expect(container.querySelector("img")).toHaveAttribute("alt", "");
 
@@ -199,6 +202,41 @@ describe("ImageDropzone", () => {
     expect(input).toHaveFocus();
     expect(container.querySelector("img")).toBeNull();
     await expectNoAxeViolations(container);
+  });
+
+  it("refuses a file whose contents aren't the image its name claims", async () => {
+    const user = userEvent.setup({ applyAccept: false });
+    const { container } = render(<Harness />);
+    const input = screen.getByLabelText("Recipe photo");
+
+    // A browser types a renamed text file by its new extension.
+    await user.upload(input, new File(["just text"], "pasta.png", { type: "image/png" }));
+    await waitFor(() =>
+      expect(input).toHaveAccessibleDescription(/pasta\.png isn't a supported image type/),
+    );
+    expect(container.querySelector("img")).toBeNull();
+  });
+
+  it("checks extension rules against the contents too", async () => {
+    const user = userEvent.setup({ applyAccept: false });
+    render(<Harness accept=".png,image/webp" />);
+    const input = screen.getByLabelText("Recipe photo");
+
+    await user.upload(input, new File([JPEG_BYTES], "pasta.png", { type: "image/png" }));
+    await waitFor(() => expect(input).toHaveAttribute("aria-invalid", "true"));
+
+    await user.upload(input, new File([PNG_BYTES], "pasta.png", { type: "image/png" }));
+    await waitFor(() => expect(input).not.toHaveAttribute("aria-invalid"));
+  });
+
+  it("refuses a file over the size limit without reading it", async () => {
+    const user = userEvent.setup({ applyAccept: false });
+    render(<Harness />);
+    const input = screen.getByLabelText("Recipe photo");
+    const big = new File([PNG_BYTES, new Uint8Array(1024 * 1024)], "big.png", { type: "image/png" });
+
+    await user.upload(input, big);
+    await waitFor(() => expect(input).toHaveAccessibleDescription(/big\.png is larger than 1 MB/));
   });
 });
 
