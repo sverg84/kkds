@@ -4,7 +4,8 @@ import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 
 import {
   IngredientEditor,
-  type IngredientEditorItem,
+  isIngredientSection,
+  type IngredientEditorEntry,
   type IngredientEditorProps,
   type RepeatableFieldRowErrors,
 } from "../../src";
@@ -18,30 +19,46 @@ const liveText = (root: HTMLElement) =>
     .join(" ");
 
 /** KitchenKin's DTO shape: `amount`, and no row ids. */
-const FILLED: IngredientEditorItem[] = INGREDIENTS.map(
+const FILLED: IngredientEditorEntry[] = INGREDIENTS.map(
   ({ quantity, unit, name, note }) => ({
     amount: quantity ?? "",
     unit: unit ?? "",
-    name: note ? `${name}, ${note}` : name,
+    name,
+    note: note ?? "",
   }),
 );
 
+/** A two-part recipe: dough and sauce, with an optional garnish. */
+const SECTIONED: IngredientEditorEntry[] = [
+  { kind: "section", title: "For the dough" },
+  { amount: "500", unit: "g", name: "bread flour", note: "" },
+  { amount: "325", unit: "mL", name: "water", note: "lukewarm" },
+  { amount: "10", unit: "g", name: "salt", note: "" },
+  { kind: "section", title: "For the sauce" },
+  { amount: "1", unit: "can", name: "crushed tomatoes", note: "" },
+  { amount: "2-3", unit: "", name: "garlic cloves", note: "grated" },
+  { amount: "", unit: "", name: "basil leaves", note: "to finish", optional: true },
+];
+
 function ingredientErrors(
-  item: IngredientEditorItem,
+  item: IngredientEditorEntry,
 ): RepeatableFieldRowErrors {
+  if (isIngredientSection(item)) {
+    return { title: item.title.trim() ? undefined : "Name this section." };
+  }
   const amount = item.amount ?? item.quantity ?? "";
   return {
     name: item.name.trim() ? undefined : "Enter an ingredient name.",
     amount:
-      amount && !/^[\d\s./]+$/.test(amount)
-        ? "Use a number, like 2 or 1/2."
+      amount && !/^[\d\s./-]+$/.test(amount)
+        ? "Use a number or range, like 2, 1/2 or 2-3."
         : undefined,
   };
 }
 
 /** Holds the rows in state so typing, Add, and Remove work in the canvas. */
-function Controlled(props: IngredientEditorProps) {
-  const [items, setItems] = React.useState<IngredientEditorItem[]>([
+function Controlled(props: IngredientEditorProps<IngredientEditorEntry>) {
+  const [items, setItems] = React.useState<IngredientEditorEntry[]>([
     ...props.ingredients,
   ]);
   return (
@@ -60,7 +77,7 @@ function Controlled(props: IngredientEditorProps) {
 
 const meta = {
   title: "KitchenKin/IngredientEditor",
-  component: IngredientEditor,
+  component: IngredientEditor<IngredientEditorEntry>,
   args: {
     ingredients: FILLED,
     onIngredientsChange: fn(),
@@ -74,13 +91,17 @@ const meta = {
     description: { control: "text" },
     quantityField: { control: "radio", options: ["quantity", "amount"] },
     minItems: { control: "number" },
+    sections: { control: "boolean" },
+    withNote: { control: "boolean" },
+    withOptional: { control: "boolean" },
+    reorderable: { control: "boolean" },
   },
   render: (args) => <Controlled {...args} />,
   parameters: {
     docs: {
       description: {
         component:
-          'Amount / unit / name rows on top of `RepeatableFieldList`, for recipe create and edit forms. Every input is named with its row ("Amount, ingredient 2"), remove buttons say what they remove, Add focuses the new row, and `getRowErrors` messages are linked to the field they describe.',
+          'Amount / unit / name rows on top of `RepeatableFieldList`, for recipe create and edit forms. Every input is named with its row ("Amount, ingredient 2"), remove buttons say what they remove, Add focuses the new row, and `getRowErrors` messages are linked to the field they describe. Opt in to section headings (`sections`), a Note field (`withNote`), an Optional checkbox (`withOptional`) and Move up / Move down buttons (`reorderable`).',
       },
     },
   },
@@ -153,7 +174,7 @@ export const RowErrors: Story = {
     });
     await expect(amount2).toHaveAttribute("aria-invalid", "true");
     await expect(amount2).toHaveAccessibleDescription(
-      "Use a number, like 2 or 1/2.",
+      "Use a number or range, like 2, 1/2 or 2-3.",
     );
     const name3 = canvas.getByRole("textbox", { name: "Name, ingredient 3" });
     await expect(name3).toHaveAccessibleDescription(
@@ -205,5 +226,120 @@ export const AddAndRemove: Story = {
         "Ingredient 1 removed. 6 ingredients.",
       ),
     );
+  },
+};
+
+/** Every option on: sections, notes, optional, and reordering. */
+export const Sections: Story = {
+  args: {
+    ingredients: SECTIONED,
+    sections: true,
+    withNote: true,
+    withOptional: true,
+    reorderable: true,
+    getRowErrors: ingredientErrors,
+  },
+  play: async ({ canvas }) => {
+    // Sections and ingredients are numbered separately.
+    await expect(
+      canvas.getByRole("textbox", { name: "Title, section 2" }),
+    ).toHaveValue("For the sauce");
+    await expect(
+      canvas.getByRole("textbox", { name: "Name, ingredient 4" }),
+    ).toHaveValue("crushed tomatoes");
+    await expect(
+      canvas.getByRole("checkbox", { name: "Optional, ingredient 6" }),
+    ).toBeChecked();
+    await expect(
+      canvas.getByRole("textbox", { name: "Note, ingredient 2" }),
+    ).toHaveValue("lukewarm");
+  },
+};
+
+export const AddSection: Story = {
+  args: {
+    ingredients: FILLED.slice(0, 2),
+    sections: true,
+    getRowErrors: ingredientErrors,
+  },
+  play: async ({ canvasElement, canvas }) => {
+    await userEvent.click(canvas.getByRole("button", { name: "Add section" }));
+    const title = await canvas.findByRole("textbox", {
+      name: "Title, section 1",
+    });
+    await waitFor(() => expect(title).toHaveFocus());
+    await expect(title).toHaveAccessibleDescription("Name this section.");
+    await waitFor(() =>
+      expect(liveText(canvasElement)).toContain("Section 1 added"),
+    );
+    await userEvent.keyboard("For the topping");
+    await expect(title).not.toHaveAttribute("aria-invalid");
+  },
+};
+
+export const NotesAndOptional: Story = {
+  args: { withNote: true, withOptional: true },
+  play: async ({ canvas, args }) => {
+    const optional = canvas.getByRole("checkbox", {
+      name: "Optional, ingredient 6",
+    });
+    await userEvent.click(optional);
+    await expect(optional).toBeChecked();
+    await expect(args.onIngredientsChange).toHaveBeenLastCalledWith(
+      expect.arrayContaining([
+        expect.objectContaining({ name: "black pepper", optional: true }),
+      ]),
+    );
+  },
+};
+
+/** Keyboard reordering: focus stays on the Move button of the row that moved. */
+export const Reorder: Story = {
+  args: { ingredients: SECTIONED, sections: true, reorderable: true },
+  play: async ({ canvasElement, canvas, args }) => {
+    // The first row can't move up, but stays focusable.
+    const firstUp = canvas.getByRole("button", {
+      name: "Move section 1 up: For the dough",
+    });
+    await expect(firstUp).toHaveAttribute("aria-disabled", "true");
+
+    // Move the first sauce ingredient up, out of its section.
+    await userEvent.click(
+      canvas.getByRole("button", {
+        name: "Move ingredient 4 up: crushed tomatoes",
+      }),
+    );
+    await waitFor(() =>
+      expect(
+        canvas.getByRole("button", {
+          name: "Move ingredient 4 up: crushed tomatoes",
+        }),
+      ).toHaveFocus(),
+    );
+    await waitFor(() =>
+      expect(liveText(canvasElement)).toContain(
+        "Moved crushed tomatoes up to ingredient 4, in For the dough.",
+      ),
+    );
+
+    // Enter on the focused button moves it again.
+    await userEvent.keyboard("{Enter}");
+    await waitFor(() =>
+      expect(
+        canvas.getByRole("button", {
+          name: "Move ingredient 3 up: crushed tomatoes",
+        }),
+      ).toHaveFocus(),
+    );
+    await expect(args.onIngredientsChange).toHaveBeenLastCalledWith([
+      SECTIONED[0],
+      SECTIONED[1],
+      SECTIONED[2],
+      SECTIONED[5],
+      SECTIONED[3],
+      SECTIONED[4],
+      SECTIONED[6],
+      SECTIONED[7],
+    ]);
   },
 };

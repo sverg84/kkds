@@ -257,16 +257,16 @@ These are the primary exports KKDS is designed around:
 |----------------------|---------------|----------------------------------------|
 | `RecipeCard`         | Yes           | Composite recipe card with image, metadata, badges |
 | `RecipeImage`        | Yes           | Aspect-ratio image wrapper             |
-| `RecipeMetadata`     | Yes           | Prep time, cook time, and servings row |
+| `RecipeMetadata`     | Yes           | Prep time, cook time, servings, and yield row (times as strings or whole minutes) |
 | `RecipeAuthor`       | Yes           | Avatar + author name                   |
 | `CategoryBadge`      | Yes           | Pill badge for a recipe category       |
 | `AllergenBadge`      | Yes           | Pill badge for an allergen             |
-| `IngredientList`     | Yes           | Ingredients with scaling and an optional checklist |
+| `IngredientList`     | Yes           | Ingredients with sections, notes, optional items, scaling (ranges too) and an optional checklist |
 | `RecipeSteps`        | Yes           | Numbered method steps                  |
 | `RecipeCardSkeleton` | Yes           | Loading skeleton matching `RecipeCard` |
 | `RecipeSearchBar`    | No            | Search input with clear button         |
 | `FavoriteButton`     | No            | Optimistic favourite toggle            |
-| `IngredientEditor` / `StepEditor` | No | Add/remove row editors for forms |
+| `IngredientEditor` / `StepEditor` | No | Add/remove row editors for forms, with optional reordering; IngredientEditor also takes sections, notes and an Optional checkbox |
 
 ---
 

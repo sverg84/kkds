@@ -20,8 +20,10 @@
  *     isDietaryTag, normalizeTagKey
  *   RecipeCategory, RECIPE_CATEGORIES, categoryLabel
  *   RecipeSummary, RecipeDetail, RecipeAuthor, RecipeIngredient, RecipeStep,
- *     RecipeStepInput, ingredientQuantity, normalizeRecipeSteps,
- *     parseQuantity, formatQuantity, scaleQuantity
+ *     RecipeStepInput, RecipeIngredientGroup, ingredientQuantity,
+ *     groupIngredients, normalizeRecipeSteps, parseQuantity,
+ *     parseQuantityRange, formatQuantity, scaleQuantity, formatDuration,
+ *     toIsoDuration
  *
  * ─── Component contracts ─────────────────────────────────────────────────────
  *   RecipeCardContract, RecipeImageContract, RecipeMetadataContract,
@@ -61,15 +63,20 @@ export {
   RECIPE_CATEGORIES,
   categoryLabel,
   ingredientQuantity,
+  groupIngredients,
   normalizeRecipeSteps,
   parseQuantity,
+  parseQuantityRange,
   formatQuantity,
   scaleQuantity,
+  formatDuration,
+  toIsoDuration,
   type RecipeCategory,
   type RecipeSummary,
   type RecipeDetail,
   type RecipeAuthor,
   type RecipeIngredient,
+  type RecipeIngredientGroup,
   type RecipeStep,
   type RecipeStepInput,
 } from "./types/recipe";

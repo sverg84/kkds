@@ -22,6 +22,7 @@ interface ListArgs extends Pick<
   | "addLabel"
   | "minItems"
   | "maxItems"
+  | "reorderable"
 > {
   initialItems: Equipment[];
   onItemsChange: (items: Equipment[]) => void;
@@ -214,5 +215,32 @@ export const RemoveMovesFocus: Story = {
       expect(canvas.getByRole("button", { name: "Add tool" })).toHaveFocus(),
     );
     await expect(canvas.queryAllByRole("listitem")).toHaveLength(0);
+  },
+};
+
+/** `reorderable`: Move buttons named like Remove, disabled (but focusable) at the ends. */
+export const Reorderable: Story = {
+  args: { reorderable: true },
+  play: async ({ canvasElement, args }) => {
+    const canvas = within(canvasElement);
+    await expect(
+      canvas.getByRole("button", { name: "Move tool 3 down: Whisk" }),
+    ).toHaveAttribute("aria-disabled", "true");
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Move tool 3 up: Whisk" }),
+    );
+    await waitFor(() =>
+      expect(
+        canvas.getByRole("button", { name: "Move tool 2 up: Whisk" }),
+      ).toHaveFocus(),
+    );
+    await waitFor(() =>
+      expect(liveText(canvasElement)).toContain("Moved Whisk up to tool 2."),
+    );
+    await expect(args.onItemsChange).toHaveBeenLastCalledWith([
+      { name: "Large pot" },
+      { name: "Whisk" },
+      { name: "Frying pan" },
+    ]);
   },
 };

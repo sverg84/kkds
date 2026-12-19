@@ -18,7 +18,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Prep, cook, and servings row. A description list (`<dl>`) pairs each value with its label; icons are decorative and differ per item. Renders nothing when every value is missing. Pass ISO 8601 `prepDateTime` / `cookDateTime` for machine-readable `<time>`.",
+          "Prep, cook, and servings row. A description list (`<dl>`) pairs each value with its label; icons are decorative and differ per item. Renders nothing when every value is missing. Pass `prepMinutes` / `cookMinutes` to format durations (\"1 hr 15 min\") with a matching `<time dateTime>`, or ISO 8601 `prepDateTime` / `cookDateTime` alongside the string props. `yieldLabel` adds \"Makes 24 cookies\".",
       },
     },
   },
@@ -96,4 +96,47 @@ export const WrapsWhenNarrow: Story = {
       <RecipeMetadata {...args} />
     </div>
   ),
+};
+
+/** Minutes are formatted, and get a machine-readable `dateTime`. */
+export const FromMinutes: Story = {
+  args: {
+    prepTime: undefined,
+    cookTime: undefined,
+    prepMinutes: 20,
+    cookMinutes: 75,
+    servings: 6,
+  },
+  play: async ({ canvasElement }) => {
+    const times = [...canvasElement.querySelectorAll("time")].map((t) => [
+      t.textContent,
+      t.dateTime,
+    ]);
+    await expect(times).toEqual([
+      ["20 min", "PT20M"],
+      ["1 hr 15 min", "PT1H15M"],
+    ]);
+  },
+};
+
+/** A no-cook recipe that makes a batch: cook time 0 is hidden. */
+export const WithYield: Story = {
+  args: {
+    prepTime: undefined,
+    cookTime: undefined,
+    prepMinutes: 15,
+    cookMinutes: 0,
+    servings: 12,
+    yieldLabel: "24 cookies",
+  },
+  play: async ({ canvasElement }) => {
+    const terms = [...canvasElement.querySelectorAll("dt")].map((dt) =>
+      dt.textContent?.trim(),
+    );
+    await expect(terms).toEqual(["Prep:", "Servings", "Makes"]);
+    const values = [...canvasElement.querySelectorAll("dd")].map(
+      (dd) => dd.textContent,
+    );
+    await expect(values).toEqual(["15 min", "12 servings", "24 cookies"]);
+  },
 };

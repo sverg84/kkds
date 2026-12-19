@@ -45,6 +45,10 @@ export interface RecipeCardProps {
   prepTime?: string | null;
   /** Cooking time label, e.g. `"30 min"`. */
   cookTime?: string | null;
+  /** Prep time in whole minutes ("1 hr 15 min"). Takes precedence over `prepTime`; `0` hides it. */
+  prepMinutes?: number | null;
+  /** Cook time in whole minutes ("1 hr 15 min"). Takes precedence over `cookTime`; `0` hides it. */
+  cookMinutes?: number | null;
   /**
    * Optional URL. When provided, wraps the entire card in an `<a>` tag so the
    * card is keyboard-navigable as a link.
@@ -108,6 +112,8 @@ export function RecipeCard({
   headingLevel = 3,
   prepTime,
   cookTime,
+  prepMinutes,
+  cookMinutes,
   href,
   action,
   className,
@@ -203,7 +209,12 @@ export function RecipeCard({
         )}
 
         <CardFooter>
-          <RecipeMetadata prepTime={prepTime} cookTime={cookTime} />
+          <RecipeMetadata
+            prepTime={prepTime}
+            cookTime={cookTime}
+            prepMinutes={prepMinutes}
+            cookMinutes={cookMinutes}
+          />
         </CardFooter>
       </div>
 

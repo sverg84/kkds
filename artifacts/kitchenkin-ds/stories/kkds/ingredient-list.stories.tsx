@@ -55,6 +55,17 @@ const WITH_NOTES: RecipeIngredient[] = [
   { amount: null, name: "icing sugar", note: "for dusting (optional)" },
 ];
 
+/** A two-part recipe, as KitchenKin stores it: a `section` on each row. */
+const SECTIONED: RecipeIngredient[] = [
+  { id: "s1", amount: "1", unit: "tbsp", name: "olive oil" },
+  { id: "s2", amount: "500", unit: "g", name: "bread flour", section: "For the dough" },
+  { id: "s3", amount: "325", unit: "mL", name: "water", note: "lukewarm", section: "For the dough" },
+  { id: "s4", amount: "10", unit: "g", name: "salt", section: "For the dough" },
+  { id: "s5", amount: "1", unit: "can", name: "crushed tomatoes", section: "For the sauce" },
+  { id: "s6", amount: "2-3", name: "garlic cloves", note: "grated", section: "For the sauce" },
+  { id: "s7", amount: null, name: "basil leaves", note: "to finish", optional: true, section: "For the sauce" },
+];
+
 const meta = {
   title: "KitchenKin/IngredientList",
   component: IngredientList,
@@ -79,7 +90,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'A recipe\'s ingredients as a `<ul>`: amount + unit, name, and an optional note. `scale` multiplies parseable quantities ("1/2" × 3 → "1 1/2"); text like "a pinch" is left as written. `checkable` makes each row a labelled checkbox for cooking mode.',
+          'A recipe\'s ingredients as a `<ul>`: amount + unit, name, an optional note, and "(optional)" for ingredients the recipe works without. Rows with a `section` are grouped under a heading one level below `headingLevel`. `scale` multiplies parseable quantities ("1/2" × 3 → "1 1/2", "2-3" × 2 → "4-6"); text like "a pinch" is left as written. `checkable` makes each row a labelled checkbox for cooking mode.',
       },
     },
   },
@@ -161,4 +172,28 @@ export const LongList: Story = {
 
 export const Empty: Story = {
   args: { ingredients: [] },
+};
+
+/** Rows with a `section` are grouped; ungrouped rows come first. */
+export const Sections: Story = {
+  args: { ingredients: SECTIONED },
+  play: async ({ canvas }) => {
+    await expect(
+      canvas.getByRole("heading", { level: 3, name: "For the dough" }),
+    ).toBeVisible();
+    await expect(
+      canvas.getByRole("region", { name: "For the sauce" }),
+    ).toBeInTheDocument();
+    await expect(canvas.getAllByRole("list")).toHaveLength(3);
+    await expect(canvas.getByText("(optional)", { exact: false })).toBeVisible();
+  },
+};
+
+/** Ranges scale at both ends. */
+export const ScaledSections: Story = {
+  args: { ingredients: SECTIONED, scale: 2, checkable: true },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByText("4-6")).toBeVisible();
+    await expect(canvas.getByText("1000 g")).toBeVisible();
+  },
 };

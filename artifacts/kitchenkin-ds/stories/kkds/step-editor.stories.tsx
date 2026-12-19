@@ -60,6 +60,7 @@ const meta = {
     legend: { control: "text" },
     description: { control: "text" },
     minItems: { control: "number" },
+    reorderable: { control: "boolean" },
   },
   render: (args) => <Controlled {...args} />,
   parameters: {
@@ -163,5 +164,36 @@ export const AddAndRemove: Story = {
     await waitFor(() =>
       expect(liveText(canvasElement)).toContain("Step 5 removed. 4 steps."),
     );
+  },
+};
+
+/** `reorderable`: Move up / Move down on each step, keyboard-friendly. */
+export const Reorder: Story = {
+  args: { reorderable: true },
+  play: async ({ canvasElement, canvas, args }) => {
+    const step2Text = FILLED[1]!.instruction;
+    await expect(
+      canvas.getByRole("button", { name: /^Move step 4 down/ }),
+    ).toHaveAttribute("aria-disabled", "true");
+    await userEvent.click(
+      canvas.getByRole("button", { name: /^Move step 2 up/ }),
+    );
+    await waitFor(() =>
+      expect(canvas.getByRole("textbox", { name: "Step 1" })).toHaveValue(
+        step2Text,
+      ),
+    );
+    await waitFor(() =>
+      expect(canvas.getByRole("button", { name: /^Move step 1 up/ })).toHaveFocus(),
+    );
+    await waitFor(() =>
+      expect(liveText(canvasElement)).toMatch(/Moved .* up to step 1\./),
+    );
+    await expect(args.onStepsChange).toHaveBeenLastCalledWith([
+      FILLED[1],
+      FILLED[0],
+      FILLED[2],
+      FILLED[3],
+    ]);
   },
 };

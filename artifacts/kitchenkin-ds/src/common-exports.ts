@@ -23,10 +23,14 @@ export {
   RECIPE_CATEGORIES,
   categoryLabel,
   ingredientQuantity,
+  groupIngredients,
   normalizeRecipeSteps,
   parseQuantity,
+  parseQuantityRange,
   formatQuantity,
   scaleQuantity,
+  formatDuration,
+  toIsoDuration,
 } from "@sverg84/kkds-common";
 export type {
   AllergenTag,
@@ -39,6 +43,7 @@ export type {
   /** The recipe author data shape — aliased to avoid clash with the RecipeAuthor component. */
   RecipeAuthor as RecipeAuthorProfile,
   RecipeIngredient,
+  RecipeIngredientGroup,
   RecipeStep,
   RecipeStepInput,
 } from "@sverg84/kkds-common";
