@@ -5,6 +5,11 @@ import { ImagePlus, X } from "lucide-react";
 import { Button } from "../ui/button";
 import { RecipeImage } from "./recipe-image";
 import { cn } from "../../lib/utils";
+import {
+  detectImageFormat,
+  formatMatchesAccept,
+  IMAGE_SIGNATURE_BYTES,
+} from "../../lib/image-type";
 
 export interface ImageDropzoneProps {
   /** Selected file (controlled). `null` clears. */
@@ -17,7 +22,13 @@ export interface ImageDropzoneProps {
   label?: string;
   /** Helper text, linked to the input. Default lists accepted size. */
   description?: React.ReactNode;
-  /** Accepted types for the picker and drop validation. Default: "image/*". */
+  /**
+   * Accepted types, as for `<input accept>`: extensions (`.png`), MIME types
+   * (`image/png`) or `image/*`. Default: "image/*". The picker uses it as a
+   * filter; a chosen or dropped file is then checked by its contents, so a
+   * file renamed to `.png` is refused. Recognised formats: JPEG, PNG, GIF,
+   * WebP, AVIF, HEIC/HEIF and BMP. Anything else (SVG included) is refused.
+   */
   accept?: string;
   /** Maximum file size in megabytes. Default: 10. */
   maxSizeMb?: number;
@@ -27,38 +38,6 @@ export interface ImageDropzoneProps {
   id?: string;
   disabled?: boolean;
   className?: string;
-}
-
-/** Image types by extension, for files the browser reports with no MIME type. */
-const IMAGE_TYPES_BY_EXTENSION: Record<string, string> = {
-  avif: "image/avif",
-  gif: "image/gif",
-  jpeg: "image/jpeg",
-  jpg: "image/jpeg",
-  png: "image/png",
-  svg: "image/svg+xml",
-  webp: "image/webp",
-};
-
-/**
- * The file's MIME type. Some browser and OS combinations report an empty
- * `type` (seen for SVG on Linux Chromium), so fall back to the extension.
- */
-function fileType(file: File): string {
-  if (file.type) return file.type;
-  const extension = file.name.toLowerCase().split(".").pop() ?? "";
-  return IMAGE_TYPES_BY_EXTENSION[extension] ?? "";
-}
-
-function matchesAccept(file: File, accept: string): boolean {
-  const type = fileType(file);
-  return accept.split(",").some((rule) => {
-    const pattern = rule.trim();
-    if (!pattern) return false;
-    if (pattern.startsWith(".")) return file.name.toLowerCase().endsWith(pattern.toLowerCase());
-    if (pattern.endsWith("/*")) return type.startsWith(pattern.slice(0, -1));
-    return type === pattern;
-  });
 }
 
 /**
@@ -75,6 +54,11 @@ function matchesAccept(file: File, accept: string): boolean {
  *   `aria-invalid` is set on error.
  * - The chosen file name and errors are announced politely.
  * - Remove returns focus to the input so keyboard users are not stranded.
+ *
+ * **Validation:** a file must fit `maxSizeMb` and its contents must be an
+ * image format `accept` allows. The name and the browser-reported MIME type
+ * aren't trusted, since both come from the file name. This is a convenience
+ * for the user, not a security boundary: the server must check uploads too.
  *
  * **`"use client"` boundary:** Required.
  */
@@ -115,18 +99,32 @@ export function ImageDropzone({
   const error = externalError ?? validationError;
   const shownImage = previewUrl ?? (value === null ? null : existingImageUrl);
 
-  const chooseFile = (file: File | undefined) => {
+  // Reading a file's first bytes is async: only the latest choice may land.
+  const latestChoice = React.useRef(0);
+
+  const reject = (message: string) => {
+    if (inputRef.current) inputRef.current.value = "";
+    setValidationError(message);
+    setAnnouncement(message);
+  };
+
+  const chooseFile = async (file: File | undefined) => {
     if (!file) return;
-    if (!matchesAccept(file, accept)) {
-      const message = `${file.name} isn't a supported image type.`;
-      setValidationError(message);
-      setAnnouncement(message);
+    const choice = ++latestChoice.current;
+    if (file.size > maxSizeMb * 1024 * 1024) {
+      reject(`${file.name} is larger than ${maxSizeMb} MB.`);
       return;
     }
-    if (file.size > maxSizeMb * 1024 * 1024) {
-      const message = `${file.name} is larger than ${maxSizeMb} MB.`;
-      setValidationError(message);
-      setAnnouncement(message);
+    let format: ReturnType<typeof detectImageFormat> = null;
+    try {
+      const head = await file.slice(0, IMAGE_SIGNATURE_BYTES).arrayBuffer();
+      format = detectImageFormat(new Uint8Array(head));
+    } catch {
+      // Unreadable: treated as unsupported below.
+    }
+    if (choice !== latestChoice.current) return;
+    if (!formatMatchesAccept(file.name, format, accept)) {
+      reject(`${file.name} isn't a supported image type.`);
       return;
     }
     setValidationError(null);
@@ -135,6 +133,7 @@ export function ImageDropzone({
   };
 
   const remove = () => {
+    latestChoice.current++;
     if (inputRef.current) inputRef.current.value = "";
     setValidationError(null);
     setAnnouncement("Photo removed.");
@@ -179,7 +178,7 @@ export function ImageDropzone({
           if (disabled) return;
           e.preventDefault();
           setDragging(false);
-          chooseFile(e.dataTransfer.files[0]);
+          void chooseFile(e.dataTransfer.files[0]);
         }}
         className={cn(
           "flex cursor-pointer flex-col items-center justify-center gap-2 rounded-lg border-2 border-dashed border-input px-6 py-8 text-center text-sm text-muted-foreground transition-colors",
@@ -207,7 +206,7 @@ export function ImageDropzone({
           aria-describedby={[descriptionId, error ? errorId : null].filter(Boolean).join(" ")}
           aria-invalid={error ? true : undefined}
           className="sr-only"
-          onChange={(e) => chooseFile(e.target.files?.[0])}
+          onChange={(e) => void chooseFile(e.target.files?.[0])}
         />
       </label>
 

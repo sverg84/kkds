@@ -10,16 +10,13 @@ const liveText = (root: HTMLElement) =>
     .map((el) => el.textContent)
     .join(" ");
 
-/** A real image File built from an offline fixture (an SVG data URI). */
 /** A tiny PNG (4×4, warm orange). */
 const PNG_BASE64 =
   "iVBORw0KGgoAAAANSUhEUgAAAAQAAAAECAIAAAAmkwkpAAAAEElEQVR4nGO4WWUHRwzEcQCVohkRMtc/EgAAAABJRU5ErkJggg==";
 
 /**
- * A PNG keeps a real MIME type everywhere. On Linux Chromium (CI) an SVG File
- * arrives with an empty type; the dropzone falls back to the extension for
- * that (covered in test/recipe-interactive.test.tsx), but this story tests the
- * common path.
+ * A real PNG File. The dropzone checks a file's first bytes, not its name or
+ * MIME type, and refuses SVG, so the fixture has to be genuine raster bytes.
  */
 function fixtureFile(name = "carbonara.png"): File {
   const bytes = Uint8Array.from(atob(PNG_BASE64), (c) => c.charCodeAt(0));
