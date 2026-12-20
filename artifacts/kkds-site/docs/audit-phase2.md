@@ -132,7 +132,7 @@ Concepts that are too tightly coupled to the app's data layer (Prisma, TanStack 
 | **Suggested app API** | App-owned: `isFavorited` / `onToggle` (or equivalent) wired to favorites mutations — **not** a KKDS export |
 | **Layer verdict** | ❌ **Not** an exported KKDS component — documented pattern / site-local composition |
 | **Architectural reasoning** | `Toggle` is the public primitive. Favorite behavior (persistence, optimistic UI, auth) belongs to the application or pattern layer. Promote to Layer 3 only if multiple KitchenKin surfaces share a stable API with evidence of recurrence. |
-| **Composing primitives** | `Toggle` (from `@sverg84/kkds-react`) |
+| **Composing primitives** | `Toggle` (from `@sverg84/kkds-web`) |
 
 ---
 
@@ -158,7 +158,7 @@ The following concepts exist in the source but are too coupled to application in
 ### RecipeListShell (pattern)
 
 - **Why not a component:** Depends on TanStack Query's `useInfiniteQuery`, `IntersectionObserver`, and connection-style pagination (`edges`, `node`, `pageInfo`). These are application concerns, not design system concerns.
-- **Document as:** "Infinite scroll recipe grid" composition pattern using `RecipeCard`, `RecipeCardSkeleton`, and app-level pagination controls (`Pagination` is not part of the `@sverg84/kkds-react` public API — build with `Button` + `<nav>` or a pagination library).
+- **Document as:** "Infinite scroll recipe grid" composition pattern using `RecipeCard`, `RecipeCardSkeleton`, and app-level pagination controls (`Pagination` is not part of the `@sverg84/kkds-web` public API — build with `Button` + `<nav>` or a pagination library).
 
 ### UserProfile header (pattern)
 

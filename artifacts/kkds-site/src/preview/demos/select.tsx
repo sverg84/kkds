@@ -7,7 +7,7 @@ import {
   SelectSeparator,
   SelectTrigger,
   SelectValue,
-} from "@sverg84/kkds-react";
+} from "@sverg84/kkds-web";
 import { Guidelines, Stack } from "../parts";
 
 export function SelectDemo() {

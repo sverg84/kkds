@@ -1,4 +1,4 @@
-import { Checkbox, Field, FieldLabel } from "@sverg84/kkds-react";
+import { Checkbox, Field, FieldLabel } from "@sverg84/kkds-web";
 import { DocBlock, Row } from "../parts";
 
 export function CheckboxDemo() {

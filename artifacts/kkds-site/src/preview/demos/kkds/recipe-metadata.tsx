@@ -1,4 +1,4 @@
-import { RecipeMetadata } from '@sverg84/kkds-react';
+import { RecipeMetadata } from '@sverg84/kkds-web';
 import { DocBlock, Stack } from '../../parts';
 
 export function RecipeMetadataDemo() {

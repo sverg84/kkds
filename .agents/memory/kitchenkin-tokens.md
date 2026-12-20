@@ -36,4 +36,4 @@ description: Converted hex values from globals.css OKLCH, and dark-mode palette 
 - base: `0.625rem` (matches web app --radius exactly)
 
 ## Brand asset
-- `apps/mobile/assets/images/icon.png` → `artifacts/kitchenkin-ds/docs/references/logos/icon.png` and `public/icon.png`
+- `apps/mobile/assets/images/icon.png` → `artifacts/kitchenkin-web/docs/references/logos/icon.png` and `public/icon.png`

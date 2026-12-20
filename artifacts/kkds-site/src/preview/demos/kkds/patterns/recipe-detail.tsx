@@ -10,8 +10,8 @@ import {
   RecipeMetadata,
   Button,
   Separator,
-} from "@sverg84/kkds-react";
-import { FavoriteButton } from "@sverg84/kkds-react";
+} from "@sverg84/kkds-web";
+import { FavoriteButton } from "@sverg84/kkds-web";
 import * as React from "react";
 const RECIPE = {
   title: "Pasta Carbonara",

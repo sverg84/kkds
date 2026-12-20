@@ -1,5 +1,5 @@
 @import "tailwindcss";
-@import "@sverg84/kkds-react/styles.css";
+@import "@sverg84/kkds-web/styles.css";
 @import "tw-animate-css";
 
 @plugin "@tailwindcss/typography";

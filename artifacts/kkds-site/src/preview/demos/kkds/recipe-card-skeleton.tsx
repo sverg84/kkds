@@ -1,4 +1,4 @@
-import { RecipeCardSkeleton } from '@sverg84/kkds-react';
+import { RecipeCardSkeleton } from '@sverg84/kkds-web';
 import { DocBlock, Stack } from '../../parts';
 
 export function RecipeCardSkeletonDemo() {

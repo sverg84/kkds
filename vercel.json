@@ -2,7 +2,7 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
   "installCommand": "pnpm install --frozen-lockfile",
-  "buildCommand": "pnpm run build:libs && pnpm --filter @workspace/kkds-site run build && pnpm --filter @sverg84/kkds-react run build-storybook --output-dir ../kkds-site/dist/storybook",
+  "buildCommand": "pnpm run build:libs && pnpm --filter @workspace/kkds-site run build && pnpm --filter @sverg84/kkds-web run build-storybook --output-dir ../kkds-site/dist/storybook",
   "outputDirectory": "artifacts/kkds-site/dist",
   "rewrites": [
     {

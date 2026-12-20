@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { TagPicker } from "@sverg84/kkds-react";
+import { TagPicker } from "@sverg84/kkds-web";
 import { DocBlock, Stack } from "../../parts";
 
 const OPTIONS = ["Weeknight", "OnePot", "Vegetarian", "Spicy", "Dessert", "Breakfast", "Kid friendly"].map(

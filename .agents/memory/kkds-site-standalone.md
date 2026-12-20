@@ -1,9 +1,9 @@
 ---
 name: kkds-site standalone config
-description: Key differences between artifacts/kkds-site (standalone docs Vite app) and artifacts/kitchenkin-ds (library-only @sverg84/kkds-react). Historical note about the old /kitchenkin-ds/ preview.
+description: Key differences between artifacts/kkds-site (standalone docs Vite app) and artifacts/kitchenkin-web (library-only @sverg84/kkds-web). Historical note about the old /kitchenkin-ds/ preview.
 ---
 
-`artifacts/kkds-site` is the only Vite docs/preview app. `artifacts/kitchenkin-ds` (`@sverg84/kkds-react`) is a library built with `theme` + `tsup` + `build:css` — no Vite SPA, no Replit artifact.
+`artifacts/kkds-site` is the only Vite docs/preview app. `artifacts/kitchenkin-web` (`@sverg84/kkds-web`) is a library built with `theme` + `tsup` + `build:css` — no Vite SPA, no Replit artifact.
 
 **kkds-site vite.config.ts**
 - `base: "/"` hardcoded — no `BASE_PATH` env var needed
@@ -13,7 +13,7 @@ description: Key differences between artifacts/kkds-site (standalone docs Vite a
 **kkds-site package.json**
 - Name: `@workspace/kkds-site` (required for artifact.toml filter compatibility)
 - No library fields (`exports`, `main`, `module`, `types`, `files`, `peerDependencies`)
-- No `tsup` — consumes `@sverg84/kkds-react` as a workspace dependency
+- No `tsup` — consumes `@sverg84/kkds-web` as a workspace dependency
 - `react`/`react-dom` in `dependencies`
 
 **artifact.toml**

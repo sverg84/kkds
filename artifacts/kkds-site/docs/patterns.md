@@ -2,7 +2,7 @@
 
 Patterns are recommended compositions of KKDS primitives and KitchenKin components. They encode layout conventions, state-management strategies, and interaction models that are too application-specific to export as components but too important to leave undocumented.
 
-Compose only APIs that exist on the `@sverg84/kkds-react` public barrel today. Application-owned pieces (filter chips, FavoriteButton, ingredient rows, pagination, error panels) stay in the app or docs-site pattern demos.
+Compose only APIs that exist on the `@sverg84/kkds-web` public barrel today. Application-owned pieces (filter chips, FavoriteButton, ingredient rows, pagination, error panels) stay in the app or docs-site pattern demos.
 
 ---
 
@@ -192,7 +192,7 @@ Wrap the skeleton grid in a `<div aria-busy="true" aria-label="Loading recipes">
 - **Food-flavoured when natural.** "Ready to discover something delicious?" uses the brand voice without being forced.
 
 ### Error state pattern
-There is **no** public `Alert` component in `@sverg84/kkds-react`. Compose an error panel from exported primitives, for example:
+There is **no** public `Alert` component in `@sverg84/kkds-web`. Compose an error panel from exported primitives, for example:
 
 1. `Empty` (or a bordered `div`) with a one-sentence acknowledgement ("We couldn't load your recipes.").
 2. A reassurance that user data is safe when relevant.

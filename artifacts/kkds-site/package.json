@@ -10,7 +10,7 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
-    "@sverg84/kkds-react": "workspace:*",
+    "@sverg84/kkds-web": "workspace:*",
     "@tailwindcss/typography": "^0.5.15",
     "lucide-react": "^0.545.0",
     "motion": "^12.43.0",

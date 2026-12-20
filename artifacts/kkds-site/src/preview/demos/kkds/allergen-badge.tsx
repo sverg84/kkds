@@ -3,7 +3,7 @@ import {
   AllergenList,
   CategoryBadge,
   DietaryBadge,
-} from '@sverg84/kkds-react';
+} from '@sverg84/kkds-web';
 import { DocBlock, Row, Stack } from '../../parts';
 
 const ALLERGENS = [

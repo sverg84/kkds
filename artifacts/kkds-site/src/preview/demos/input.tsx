@@ -1,4 +1,4 @@
-import { Input } from '@sverg84/kkds-react';
+import { Input } from '@sverg84/kkds-web';
 import { Stack } from '../parts';
 
 export function InputDemo() {

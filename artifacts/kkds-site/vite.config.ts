@@ -3,7 +3,7 @@ import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import path from "path";
 import runtimeErrorOverlay from "@replit/vite-plugin-runtime-error-modal";
-import { getThemeScript } from "@sverg84/kkds-react/theme-script";
+import { getThemeScript } from "@sverg84/kkds-web/theme-script";
 
 // PORT is injected by the artifact system in dev; defaults to 5173 for
 // standalone / production-preview use.

@@ -1,4 +1,4 @@
-import { Button, Spinner } from "@sverg84/kkds-react";
+import { Button, Spinner } from "@sverg84/kkds-web";
 import { DocBlock, Row } from "../parts";
 
 export function SpinnerDemo() {

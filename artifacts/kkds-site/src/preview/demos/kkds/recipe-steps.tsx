@@ -1,4 +1,4 @@
-import { RecipeSteps } from "@sverg84/kkds-react";
+import { RecipeSteps } from "@sverg84/kkds-web";
 import { DocBlock, Stack } from "../../parts";
 
 export function RecipeStepsDemo() {

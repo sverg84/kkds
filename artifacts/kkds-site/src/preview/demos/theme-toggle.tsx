@@ -1,4 +1,4 @@
-import { ThemeToggle, useTheme } from "@sverg84/kkds-react";
+import { ThemeToggle, useTheme } from "@sverg84/kkds-web";
 import { DocBlock, Row } from "../parts";
 
 function CurrentTheme() {
@@ -25,7 +25,7 @@ export function ThemeToggleDemo() {
         composition="Render ThemeScript in <head> and add suppressHydrationWarning to <html>; wrap the app in ThemeProvider; place ThemeToggle in the header. useTheme() returns { theme, resolvedTheme, systemTheme, setTheme }, all undefined until hydrated."
         accessibility="An icon button with an accessible name (default 'Color theme') that opens a menu of three radio items; the current choice is announced as checked. Arrow keys move between options, Enter or Space selects, Escape closes and returns focus. Each theme sets color-scheme, so native controls and scrollbars match, and both palettes meet WCAG AA contrast."
         example={`// app/layout.tsx
-import { ThemeProvider, ThemeScript, ThemeToggle } from "@sverg84/kkds-react/server";
+import { ThemeProvider, ThemeScript, ThemeToggle } from "@sverg84/kkds-web/server";
 
 <html lang="en" suppressHydrationWarning>
   <head><ThemeScript /></head>

@@ -1,4 +1,4 @@
-import { Alert, AlertDescription, AlertTitle } from "@sverg84/kkds-react";
+import { Alert, AlertDescription, AlertTitle } from "@sverg84/kkds-web";
 import { CircleAlert, Info } from "lucide-react";
 import { DocBlock, Stack } from "../parts";
 

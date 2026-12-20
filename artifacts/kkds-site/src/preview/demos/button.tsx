@@ -1,5 +1,5 @@
 import { ArrowRight, Mail } from 'lucide-react';
-import { Button, ButtonLink } from '@sverg84/kkds-react';
+import { Button, ButtonLink } from '@sverg84/kkds-web';
 import { Row } from '../parts';
 
 export function ButtonDemo() {

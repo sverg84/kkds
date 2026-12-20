@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from 'react';
-import { RecipeSearchBar } from '@sverg84/kkds-react';
+import { RecipeSearchBar } from '@sverg84/kkds-web';
 import { DocBlock, Stack } from '../../parts';
 
 const DEMO_TITLES = [

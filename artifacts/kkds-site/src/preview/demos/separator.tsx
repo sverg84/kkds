@@ -1,4 +1,4 @@
-import { Separator } from '@sverg84/kkds-react';
+import { Separator } from '@sverg84/kkds-web';
 
 export function SeparatorDemo() {
   return (

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { BookOpen } from "lucide-react";
-import { ButtonLink, Input, ScrollArea, ThemeToggle } from "@sverg84/kkds-react";
+import { ButtonLink, Input, ScrollArea, ThemeToggle } from "@sverg84/kkds-web";
 import {
   ALL_ENTRIES,
   DESIGN_SYSTEM,

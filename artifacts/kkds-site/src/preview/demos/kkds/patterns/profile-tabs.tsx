@@ -13,7 +13,7 @@ import {
   TabsContent,
   TabsList,
   TabsTrigger,
-} from "@sverg84/kkds-react";
+} from "@sverg84/kkds-web";
 const MY_RECIPES = [
   {
     title: "Pasta Carbonara",
