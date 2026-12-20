@@ -244,9 +244,12 @@ export function IngredientEditor<T extends IngredientEditorEntry = IngredientEdi
   const otherField: IngredientQuantityField =
     listField === "amount" ? "quantity" : "amount";
   // Narrow editors (phones) put the name on its own line under amount and
-  // unit; from 28rem of editor width all three share a line.
+  // unit; from 28rem of editor width all three share a line. Inputs are 16px
+  // below the `md` viewport (14px from it), and the "Amount" placeholder only
+  // fits a 4.5rem column at 14px, so the amount column is 5.5rem unless both
+  // the viewport and the editor are `md` wide.
   const columns =
-    "grid-cols-[4.5rem_minmax(0,1fr)] gap-2 @md/ingredients:grid-cols-[4.5rem_5.5rem_minmax(0,1fr)]";
+    "grid-cols-[5.5rem_minmax(0,1fr)] gap-2 @md/ingredients:grid-cols-[5.5rem_5.5rem_minmax(0,1fr)] md:@md/ingredients:grid-cols-[4.5rem_5.5rem_minmax(0,1fr)]";
   const grid = `grid ${columns}`;
   const ingredientCount = ingredients.filter((item) => !isIngredientSection(item)).length;
 
@@ -366,19 +369,21 @@ export function IngredientEditor<T extends IngredientEditorEntry = IngredientEdi
                 />
               </div>
               {twoLines && (
-                <div className="flex items-center gap-3">
+                // Narrow editors give the note the whole line and put Optional
+                // under it; from 28rem they share a line.
+                <div className="flex flex-col items-start gap-2 @md/ingredients:flex-row @md/ingredients:items-center @md/ingredients:gap-3">
                   {withNote && (
                     <Input
                       aria-label={`Note, ${row.label}`}
                       placeholder="Note, e.g. chopped"
-                      className="min-w-0 flex-1"
+                      className="min-w-0 @md/ingredients:flex-1"
                       {...row.errorProps("note")}
                       value={item.note ?? ""}
                       onChange={(e) => row.update({ ...item, note: e.target.value } as T)}
                     />
                   )}
                   {withOptional && (
-                    <label className="flex shrink-0 cursor-pointer items-center gap-2 text-sm">
+                    <label className="flex min-h-6 shrink-0 cursor-pointer items-center gap-2 text-sm">
                       <Checkbox
                         aria-label={`Optional, ${row.label}`}
                         checked={item.optional ?? false}

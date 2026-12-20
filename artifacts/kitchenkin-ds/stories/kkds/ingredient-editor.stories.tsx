@@ -256,6 +256,82 @@ export const Sections: Story = {
   },
 };
 
+/** Width of `input`'s placeholder text, in its own font. */
+function placeholderWidth(input: HTMLInputElement) {
+  const style = getComputedStyle(input);
+  const context = document.createElement("canvas").getContext("2d")!;
+  context.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+  return context.measureText(input.placeholder).width;
+}
+
+/**
+ * Width `input` gives its text: its box less padding and border. (Not from
+ * `clientWidth`, which headless Chromium reports short for inputs.)
+ */
+function textBoxWidth(input: HTMLInputElement) {
+  const style = getComputedStyle(input);
+  const insets = [
+    style.paddingLeft,
+    style.paddingRight,
+    style.borderLeftWidth,
+    style.borderRightWidth,
+  ].reduce((sum, width) => sum + parseFloat(width), 0);
+  return input.getBoundingClientRect().width - insets;
+}
+
+/**
+ * Every option on in a phone-sized container (20rem): the name drops under
+ * amount and unit, the note takes the whole line, and Optional sits under it.
+ */
+export const Narrow: Story = {
+  // A phone: inputs use the 16px mobile font.
+  globals: { viewport: { value: "mobile", isRotated: false } },
+  args: {
+    ingredients: SECTIONED,
+    sections: true,
+    withNote: true,
+    withOptional: true,
+    reorderable: true,
+    getRowErrors: ingredientErrors,
+  },
+  render: (args) => (
+    // Inline width: the layout must not depend on story-only utilities.
+    <div style={{ width: "20rem" }}>
+      <Controlled {...args} />
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    await document.fonts.ready;
+    // The phone viewport applies: inputs use the 16px mobile font.
+    await expect(
+      getComputedStyle(
+        canvas.getByRole("textbox", { name: "Amount, ingredient 2" }),
+      ).fontSize,
+    ).toBe("16px");
+    const amount = canvas.getByRole<HTMLInputElement>("textbox", {
+      name: "Amount, ingredient 2",
+    });
+    const name = canvas.getByRole("textbox", { name: "Name, ingredient 2" });
+    const note = canvas.getByRole("textbox", { name: "Note, ingredient 2" });
+    const optional = canvas
+      .getByRole("checkbox", { name: "Optional, ingredient 2" })
+      .closest("label")!;
+
+    // The "Amount" placeholder fits its column.
+    await expect(placeholderWidth(amount)).toBeLessThanOrEqual(
+      textBoxWidth(amount),
+    );
+    // The note is as wide as the name above it, and Optional is under it.
+    const noteBox = note.getBoundingClientRect();
+    const nameBox = name.getBoundingClientRect();
+    await expect(noteBox.left).toBeCloseTo(nameBox.left, 0);
+    await expect(noteBox.width).toBeCloseTo(nameBox.width, 0);
+    await expect(optional.getBoundingClientRect().top).toBeGreaterThanOrEqual(
+      noteBox.bottom,
+    );
+  },
+};
+
 export const AddSection: Story = {
   args: {
     ingredients: FILLED.slice(0, 2),
