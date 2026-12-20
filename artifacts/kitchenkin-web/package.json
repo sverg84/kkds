@@ -1,6 +1,6 @@
 {
   "name": "@sverg84/kkds-web",
-  "version": "0.8.1",
+  "version": "0.9.0",
   "type": "module",
   "description": "KitchenKin Design System — components, tokens, and styles for the web",
   "license": "MIT",
