@@ -4,6 +4,7 @@
  * Outputs:
  *   src/index.css
  *   public/favicon.svg
+ *   tokens.json  (a copy of kkds-common's, published as ./tokens.json)
  */
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
@@ -19,6 +20,7 @@ const templatePath = join(here, "theme-template.css");
 const cssOutputPath = join(root, "src", "index.css");
 const logoPath = join(root, "public", "logo.svg");
 const faviconOutputPath = join(root, "public", "favicon.svg");
+const tokensCopyPath = join(root, "tokens.json");
 
 function resolveValue(node, tokens) {
   const value = node?.$value;
@@ -149,9 +151,13 @@ export function buildTheme() {
 
   mkdirSync(dirname(faviconOutputPath), { recursive: true });
   writeFileSync(faviconOutputPath, readFileSync(logoPath, "utf8"));
+
+  // ./tokens.json is part of this package's public API; keep it identical to
+  // the source of truth instead of a hand-maintained copy.
+  writeFileSync(tokensCopyPath, readFileSync(tokensPath, "utf8"));
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
   buildTheme();
-  process.stdout.write("Generated src/index.css and public/favicon.svg\n");
+  process.stdout.write("Generated src/index.css, public/favicon.svg and tokens.json\n");
 }

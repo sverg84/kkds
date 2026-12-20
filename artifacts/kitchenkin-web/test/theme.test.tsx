@@ -210,3 +210,13 @@ describe("getThemeScript / ThemeScript", () => {
     expect(html).not.toMatch(/async|defer|type=/);
   });
 });
+
+describe("theme preferences", () => {
+  // src/lib/theme-script.tsx keeps its own list so the ./theme-script entry
+  // has no imports; it must match the one kkds-mobile uses.
+  it("match @sverg84/kkds-common", async () => {
+    const { THEMES } = await import("../src/lib/theme-script");
+    const { THEME_PREFERENCES } = await import("@sverg84/kkds-common");
+    expect([...THEMES]).toEqual([...THEME_PREFERENCES]);
+  });
+});

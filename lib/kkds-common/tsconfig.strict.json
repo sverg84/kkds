@@ -3,5 +3,7 @@
   "compilerOptions": {
     "types": [],
     "skipLibCheck": false
-  }
+  },
+  "include": ["src/**/*"],
+  "exclude": ["src/react/**/*", "src/**/*.test.ts"]
 }

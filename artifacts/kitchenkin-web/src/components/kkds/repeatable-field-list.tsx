@@ -2,6 +2,11 @@
 
 import * as React from "react";
 import { ChevronDown, ChevronUp, Plus, Trash2 } from "lucide-react";
+import {
+  useRepeatableList,
+  type RepeatableListFocusRequest,
+  type RepeatableRowErrors,
+} from "@sverg84/kkds-common/react";
 import { Button } from "../ui/button";
 import { FieldDescription, FieldLegend, FieldSet } from "../ui/field";
 import { cn } from "../../lib/utils";
@@ -10,12 +15,10 @@ const FOCUSABLE =
   'input:not([type="hidden"]), textarea, select, button, [tabindex]:not([tabindex="-1"])';
 
 /** Generates a stable id for a new row. */
-export function createRowId(): string {
-  return globalThis.crypto?.randomUUID?.() ?? Math.random().toString(36).slice(2);
-}
+export { createRowId } from "@sverg84/kkds-common";
 
 /** Error messages for one row, keyed by field name (e.g. `{ name: "Enter an ingredient." }`). */
-export type RepeatableFieldRowErrors = Partial<Record<string, string | null | undefined>>;
+export type RepeatableFieldRowErrors = RepeatableRowErrors;
 
 /** ARIA props that link one field of a row to its error message. */
 export interface RepeatableFieldErrorProps {
@@ -135,37 +138,11 @@ export interface RepeatableFieldAddOption<T> {
   icon?: React.ReactNode;
 }
 
-/** Focus request applied once `items` reflects the change. */
-interface PendingFocus<T> {
-  /** Row to focus, or `null` for the first Add button. */
-  index: number | null;
-  length: number;
-  /** Selector for the control to focus in that row. Default: its first field. */
-  selector?: string;
-  /** The list before the change: wait until `items` is no longer this one. */
-  before?: readonly T[];
-}
-
-const MOVE_SELECTOR = {
-  up: '[data-slot="repeatable-field-move-up"]',
-  down: '[data-slot="repeatable-field-move-down"]',
-} as const;
-
-function capitalize(text: string): string {
-  return text.charAt(0).toUpperCase() + text.slice(1);
-}
-
-/**
- * Stable keys for items that have none. Keys follow rows through the list's
- * own adds and removes; outside changes that only grow or shrink the list
- * add or drop keys at the end.
- */
-function useInternalKeys(length: number) {
-  const keys = React.useRef<string[]>([]);
-  if (keys.current.length > length) keys.current = keys.current.slice(0, length);
-  while (keys.current.length < length) keys.current.push(createRowId());
-  return keys;
-}
+const FOCUS_SELECTOR: Record<RepeatableListFocusRequest["target"], string> = {
+  field: FOCUSABLE,
+  "move-up": '[data-slot="repeatable-field-move-up"]',
+  "move-down": '[data-slot="repeatable-field-move-down"]',
+};
 
 /**
  * RepeatableFieldList
@@ -229,80 +206,41 @@ export function RepeatableFieldList<T>({
   getRowClassName,
   className,
 }: RepeatableFieldListProps<T>) {
-  const plural = itemNounPlural ?? `${itemNoun}s`;
-  const countText =
-    describeCount ??
-    ((list: readonly T[]) => `${list.length} ${list.length === 1 ? itemNoun : plural}`);
-  const positionText = describePosition ?? getItemLabel;
+  const list = useRepeatableList<T>({
+    items,
+    onItemsChange,
+    onAdd,
+    onRemove,
+    createItem,
+    getKey,
+    getRowErrors,
+    itemNoun,
+    itemNounPlural,
+    describeItem,
+    getItemLabel,
+    describePosition,
+    describeCount,
+    canRemoveItem,
+    minItems,
+    maxItems,
+  });
   const baseId = React.useId();
   const listRef = React.useRef<HTMLOListElement>(null);
   const addRef = React.useRef<HTMLButtonElement>(null);
-  const internalKeys = useInternalKeys(items.length);
-  const [pendingFocus, setPendingFocus] = React.useState<PendingFocus<T> | null>(null);
-  const [announcement, setAnnouncement] = React.useState("");
+  const { focusRequest, focusHandled } = list;
 
   React.useEffect(() => {
-    // Wait until the parent has applied the change (it may be async).
-    if (pendingFocus === null || items.length !== pendingFocus.length) return;
-    if (pendingFocus.before && items === pendingFocus.before) return;
-    const row =
-      pendingFocus.index === null ? null : listRef.current?.children[pendingFocus.index];
+    if (focusRequest === null) return;
     const target =
-      pendingFocus.index === null
+      focusRequest.index === null
         ? addRef.current
-        : row?.querySelector<HTMLElement>(pendingFocus.selector ?? FOCUSABLE);
+        : listRef.current?.children[focusRequest.index]?.querySelector<HTMLElement>(
+            FOCUS_SELECTOR[focusRequest.target],
+          );
     target?.focus();
-    setPendingFocus(null);
-  }, [pendingFocus, items]);
+    focusHandled();
+  }, [focusRequest, focusHandled]);
 
-  const add = (option?: RepeatableFieldAddOption<T>) => {
-    const item = option ? option.createItem() : createItem();
-    const next = [...items, item];
-    internalKeys.current = [...internalKeys.current, createRowId()];
-    if (onAdd) onAdd(item);
-    else onItemsChange?.(next);
-    setPendingFocus({ index: items.length, length: next.length });
-    setAnnouncement(`${capitalize(getItemLabel(item, items.length, next))} added`);
-  };
-
-  const removeAt = (index: number) => {
-    const next = items.filter((_, i) => i !== index);
-    const label = getItemLabel(items[index]!, index, items);
-    internalKeys.current = internalKeys.current.filter((_, i) => i !== index);
-    if (onRemove) onRemove(index);
-    else onItemsChange?.(next);
-    setPendingFocus({
-      index: next.length === 0 ? null : Math.min(index, next.length - 1),
-      length: next.length,
-    });
-    setAnnouncement(`${capitalize(label)} removed. ${countText(next)}.`);
-  };
-
-  const move = (index: number, direction: "up" | "down") => {
-    const target = direction === "up" ? index - 1 : index + 1;
-    if (!onItemsChange || target < 0 || target >= items.length) return;
-    const next = [...items];
-    [next[index], next[target]] = [next[target]!, next[index]!];
-    const keys = [...internalKeys.current];
-    [keys[index], keys[target]] = [keys[target]!, keys[index]!];
-    internalKeys.current = keys;
-    const item = items[index]!;
-    const detail = describeItem?.(item)?.trim();
-    onItemsChange(next);
-    setPendingFocus({
-      index: target,
-      length: next.length,
-      selector: MOVE_SELECTOR[direction],
-      before: items,
-    });
-    setAnnouncement(
-      `Moved ${detail || getItemLabel(item, index, items)} ${direction} to ${positionText(item, target, next)}.`,
-    );
-  };
-
-  const canAdd = items.length < maxItems;
-  const canRemove = (item: T, index: number) =>
-    canRemoveItem ? canRemoveItem(item, index, items) : items.length > minItems;
   const addButtons: ReadonlyArray<RepeatableFieldAddOption<T> | undefined> = addOptions?.length
     ? addOptions
     : [undefined];
@@ -315,30 +253,22 @@ export function RepeatableFieldList<T>({
       {description && <FieldDescription>{description}</FieldDescription>}
       {header}
       <ol ref={listRef} className="flex flex-col gap-2">
-        {items.map((item, index) => {
-          const key = getKey?.(item, index) ?? internalKeys.current[index];
-          const detail = describeItem?.(item)?.trim();
-          const label = getItemLabel(item, index, items);
-          const suffix = detail ? `: ${detail}` : "";
-          const errors: Record<string, string> = {};
-          for (const [field, message] of Object.entries(getRowErrors?.(item, index) ?? {})) {
-            if (message) errors[field] = message;
-          }
+        {list.rows.map((row) => {
+          const { item, index, errors } = row;
           const errorId = (field: string) => `${baseId}-row${index}-${field}-error`;
           return (
             <li
-              key={key}
+              key={row.key}
               data-slot="repeatable-field-row"
               className={cn("flex items-start gap-2", getRowClassName?.(item, index))}
             >
               <div className="min-w-0 flex-1">
                 {renderItem(item, {
                   index,
-                  position: index + 1,
-                  update: (nextItem) =>
-                    onItemsChange?.(items.map((it, i) => (i === index ? nextItem : it))),
-                  remove: () => removeAt(index),
-                  label,
+                  position: row.position,
+                  update: row.update,
+                  remove: row.remove,
+                  label: row.label,
                   errors,
                   errorProps: (field) => ({
                     "aria-invalid": errors[field] ? true : undefined,
@@ -368,8 +298,8 @@ export function RepeatableFieldList<T>({
                     data-slot="repeatable-field-move-up"
                     disabled={index === 0}
                     focusableWhenDisabled={true}
-                    aria-label={`Move ${label} up${suffix}`}
-                    onClick={() => move(index, "up")}
+                    aria-label={row.moveUpLabel}
+                    onClick={row.moveUp}
                   >
                     <ChevronUp aria-hidden="true" />
                   </Button>
@@ -381,8 +311,8 @@ export function RepeatableFieldList<T>({
                     data-slot="repeatable-field-move-down"
                     disabled={index === items.length - 1}
                     focusableWhenDisabled={true}
-                    aria-label={`Move ${label} down${suffix}`}
-                    onClick={() => move(index, "down")}
+                    aria-label={row.moveDownLabel}
+                    onClick={row.moveDown}
                   >
                     <ChevronDown aria-hidden="true" />
                   </Button>
@@ -392,9 +322,9 @@ export function RepeatableFieldList<T>({
                 type="button"
                 variant="ghost"
                 size="icon"
-                disabled={!canRemove(item, index)}
-                aria-label={`Remove ${label}${suffix}`}
-                onClick={() => removeAt(index)}
+                disabled={!row.canRemove}
+                aria-label={row.removeLabel}
+                onClick={row.remove}
               >
                 <Trash2 aria-hidden="true" />
               </Button>
@@ -410,8 +340,8 @@ export function RepeatableFieldList<T>({
             type="button"
             variant="outline"
             className="w-fit"
-            disabled={!canAdd}
-            onClick={() => add(option)}
+            disabled={!list.canAdd}
+            onClick={() => list.add(option)}
           >
             {option?.icon ?? <Plus aria-hidden="true" />}
             {option?.label ?? addLabel ?? `Add ${itemNoun}`}
@@ -419,7 +349,7 @@ export function RepeatableFieldList<T>({
         ))}
       </div>
       <span className="sr-only" aria-live="polite" aria-atomic="true">
-        {announcement}
+        {list.announcement.text}
       </span>
     </FieldSet>
   );

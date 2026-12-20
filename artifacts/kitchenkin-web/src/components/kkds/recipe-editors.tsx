@@ -2,12 +2,23 @@
 
 import * as React from "react";
 import { Heading } from "lucide-react";
-import type { RecipeIngredient } from "@sverg84/kkds-common";
+import {
+  describeIngredientCount,
+  describeIngredientEntryPosition,
+  describeStep,
+  ingredientEntryLabel,
+  inferIngredientQuantityField,
+  isIngredientSection,
+  type IngredientEditorEntry,
+  type IngredientEditorItem,
+  type IngredientQuantityField,
+  type IngredientSectionItem,
+  type StepEditorItem,
+} from "@sverg84/kkds-common";
 import { Checkbox } from "../ui/checkbox";
 import { Input } from "../ui/input";
 import { Textarea } from "../ui/textarea";
 import {
-  createRowId,
   RepeatableFieldList,
   type RepeatableFieldAddOption,
   type RepeatableFieldRowErrors,
@@ -15,99 +26,21 @@ import {
 
 // ─── IngredientEditor ─────────────────────────────────────────────────────────
 
-/**
- * An ingredient row being edited. `id` is optional: rows without one get a
- * stable key from the editor, so form schemas that reject extra fields work.
- */
-export type IngredientEditorItem = RecipeIngredient & { id?: string; kind?: undefined };
-
-/**
- * A section heading row ("For the sauce"). The ingredient rows after it,
- * up to the next section row, belong to it.
- */
-export interface IngredientSectionItem {
-  kind: "section";
-  /** Optional: rows without one get a stable key from the editor. */
-  id?: string;
-  title: string;
-}
-
-/** A row of `IngredientEditor`: an ingredient, or a section heading. */
-export type IngredientEditorEntry = IngredientEditorItem | IngredientSectionItem;
-
-/** True for a section heading row. */
-export function isIngredientSection(entry: IngredientEditorEntry): entry is IngredientSectionItem {
-  return entry.kind === "section";
-}
-
-/**
- * Turns stored ingredients (each with an optional `section`) into editor
- * rows: a section row before each run of rows that share a section. The
- * ingredient rows keep every other field; `section` is left off, since the
- * section row now carries it.
- */
-export function toIngredientEditorEntries(
-  ingredients: readonly RecipeIngredient[],
-): IngredientEditorEntry[] {
-  const entries: IngredientEditorEntry[] = [];
-  let current: string | null = null;
-  for (const { section, ...ingredient } of ingredients) {
-    const title = section?.trim() || null;
-    if (title !== null && title !== current) {
-      entries.push({ kind: "section", title });
-    }
-    current = title;
-    entries.push(ingredient);
-  }
-  return entries;
-}
-
-/**
- * Turns editor rows back into ingredients for storage: each ingredient gets
- * the title of the section row above it as `section` (`null` before the
- * first one), and section rows are dropped. Check for empty sections first
- * (see `findEmptyIngredientSections`): their titles would be lost.
- */
-export function fromIngredientEditorEntries(
-  entries: readonly IngredientEditorEntry[],
-): (IngredientEditorItem & { section: string | null })[] {
-  const ingredients: (IngredientEditorItem & { section: string | null })[] = [];
-  let section: string | null = null;
-  for (const entry of entries) {
-    if (isIngredientSection(entry)) {
-      section = entry.title.trim() || null;
-    } else {
-      ingredients.push({ ...entry, section });
-    }
-  }
-  return ingredients;
-}
-
-/** Indexes of section rows with no ingredient row after them (before the next section). */
-export function findEmptyIngredientSections(entries: readonly IngredientEditorEntry[]): number[] {
-  const empty: number[] = [];
-  entries.forEach((entry, index) => {
-    if (!isIngredientSection(entry)) return;
-    const next = entries[index + 1];
-    if (!next || isIngredientSection(next)) empty.push(index);
-  });
-  return empty;
-}
-
-/** Which property holds an ingredient's amount: `quantity` (KKDS) or `amount` (KitchenKin). */
-export type IngredientQuantityField = "quantity" | "amount";
-
-/**
- * The quantity field a list of rows uses: `amount` if any row has an
- * `amount`, otherwise `quantity`.
- */
-export function inferIngredientQuantityField(
-  ingredients: readonly IngredientEditorEntry[],
-): IngredientQuantityField {
-  return ingredients.some((item) => !isIngredientSection(item) && item.amount !== undefined)
-    ? "amount"
-    : "quantity";
-}
+// The row model lives in @sverg84/kkds-common so kkds-mobile's editors share it.
+export {
+  createIngredientItem,
+  findEmptyIngredientSections,
+  fromIngredientEditorEntries,
+  inferIngredientQuantityField,
+  isIngredientSection,
+  toIngredientEditorEntries,
+  toStepEditorItems,
+  type IngredientEditorEntry,
+  type IngredientEditorItem,
+  type IngredientQuantityField,
+  type IngredientSectionItem,
+  type StepEditorItem,
+} from "@sverg84/kkds-common";
 
 /**
  * Props of `IngredientEditor`. `T` is the row type: `IngredientEditorItem`
@@ -164,35 +97,6 @@ export interface IngredientEditorProps<
    */
   getRowErrors?: (item: T, index: number) => RepeatableFieldRowErrors | undefined;
   className?: string;
-}
-
-/**
- * An empty ingredient row with a fresh id, using `quantityField` for its
- * amount (default `quantity`). The editors themselves add rows without an id.
- */
-export function createIngredientItem(
-  quantityField: IngredientQuantityField = "quantity",
-): IngredientEditorItem {
-  return { id: createRowId(), name: "", [quantityField]: "", unit: "" };
-}
-
-/** 1-based number of the ingredient or section at `index`, counting only its own kind. */
-function positionOfKind(entries: readonly IngredientEditorEntry[], index: number): number {
-  const section = isIngredientSection(entries[index]!);
-  let count = 0;
-  for (let i = 0; i <= index; i++) {
-    if (isIngredientSection(entries[i]!) === section) count++;
-  }
-  return count;
-}
-
-/** Title of the section row above `index`, if any. */
-function sectionAbove(entries: readonly IngredientEditorEntry[], index: number): string | null {
-  for (let i = index - 1; i >= 0; i--) {
-    const entry = entries[i]!;
-    if (isIngredientSection(entry)) return entry.title.trim() || null;
-  }
-  return null;
 }
 
 /**
@@ -267,9 +171,6 @@ export function IngredientEditor<T extends IngredientEditorEntry = IngredientEdi
       ]
     : undefined;
 
-  const labelOf = (entry: IngredientEditorEntry, index: number, list: readonly IngredientEditorEntry[]) =>
-    `${isIngredientSection(entry) ? "section" : "ingredient"} ${positionOfKind(list, index)}`;
-
   return (
     <div data-slot="ingredient-editor" className="@container/ingredients">
       <RepeatableFieldList<T>
@@ -283,18 +184,9 @@ export function IngredientEditor<T extends IngredientEditorEntry = IngredientEdi
         getRowErrors={getRowErrors}
         itemNoun="ingredient"
         describeItem={(item) => (isIngredientSection(item) ? item.title : item.name)}
-        getItemLabel={labelOf}
-        describePosition={(entry, index, list) => {
-          const label = labelOf(entry, index, list);
-          if (isIngredientSection(entry)) return label;
-          const section = sectionAbove(list, index);
-          if (section) return `${label}, in ${section}`;
-          return list.some(isIngredientSection) ? `${label}, before the first section` : label;
-        }}
-        describeCount={(list) => {
-          const count = list.filter((item) => !isIngredientSection(item)).length;
-          return `${count} ${count === 1 ? "ingredient" : "ingredients"}`;
-        }}
+        getItemLabel={ingredientEntryLabel}
+        describePosition={describeIngredientEntryPosition}
+        describeCount={describeIngredientCount}
         canRemoveItem={(item) => isIngredientSection(item) || ingredientCount > minItems}
         reorderable={reorderable}
         minItems={minItems}
@@ -411,12 +303,6 @@ export function IngredientEditor<T extends IngredientEditorEntry = IngredientEdi
 
 // ─── StepEditor ───────────────────────────────────────────────────────────────
 
-export interface StepEditorItem {
-  /** Optional: rows without one get a stable key from the editor. */
-  id?: string;
-  instruction: string;
-}
-
 export interface StepEditorProps {
   steps: readonly StepEditorItem[];
   onStepsChange: (steps: StepEditorItem[]) => void;
@@ -434,11 +320,6 @@ export interface StepEditorProps {
    */
   getRowErrors?: (item: StepEditorItem, index: number) => RepeatableFieldRowErrors | undefined;
   className?: string;
-}
-
-/** Wraps plain instruction strings (KitchenKin's `instructions`) as editor rows. */
-export function toStepEditorItems(instructions: readonly string[]): StepEditorItem[] {
-  return instructions.map((instruction) => ({ id: createRowId(), instruction }));
 }
 
 /**
@@ -478,11 +359,7 @@ export function StepEditor({
       getKey={getKey}
       getRowErrors={getRowErrors}
       itemNoun="step"
-      describeItem={(item) =>
-        item.instruction.length > 40
-          ? `${item.instruction.slice(0, 40)}…`
-          : item.instruction
-      }
+      describeItem={describeStep}
       minItems={minItems}
       reorderable={reorderable}
       className={className}
