@@ -1,5 +1,22 @@
 # @sverg84/kkds-web
 
+## 0.9.0
+
+### Minor Changes
+
+- a437ab5: Shared layer for more than one platform.
+
+  - **`@sverg84/kkds-common`**: `nativeTokens` (sizes in dp, durations in ms, bezier easings), a type scale in `tokens.json`, the ingredient and step editor row helpers, theme preference types, and a new `@sverg84/kkds-common/react` entry with behaviour hooks (`useRepeatableList`, `useServingsStepper`, `useTagSelection`, `useControllableState`, `useAnnouncement`). React is an optional peer dependency, needed only for `./react`.
+  - **`@sverg84/kkds-web`**: RepeatableFieldList, IngredientEditor, StepEditor, TagPicker and ServingsStepper now run on the shared hooks; their markup and behaviour are unchanged. The published `tokens.json` is now generated from kkds-common's (it had fallen behind on several colors).
+
+- 704b14d: `@sverg84/kkds-react` is now **`@sverg84/kkds-web`**. Entry points and subpaths are unchanged: replace the package name in imports and `package.json`. `@sverg84/kkds-react` stays at 0.8.1 and will be deprecated.
+
+### Patch Changes
+
+- Updated dependencies [a437ab5]
+- Updated dependencies [704b14d]
+  - @sverg84/kkds-common@0.9.0
+
 This package was published as `@sverg84/kkds-react` up to 0.8.1. The entries below that version are from that name.
 
 ## 0.8.1
