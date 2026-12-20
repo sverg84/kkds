@@ -9,7 +9,7 @@ import {
   type IngredientEditorEntry,
   type RepeatableFieldRowErrors,
   type StepEditorItem,
-} from "@sverg84/kkds-react";
+} from "@sverg84/kkds-web";
 import { DocBlock, Stack } from "../../parts";
 
 const UNITS = ["g", "kg", "ml", "l", "tsp", "tbsp", "cup", "oz", "lb"];

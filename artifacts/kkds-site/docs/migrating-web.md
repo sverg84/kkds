@@ -1,7 +1,7 @@
 # Migrating web UI to KitchenKin Design System
 
-Read `artifacts/kitchenkin-ds/docs/AGENTS.md` and
-`artifacts/kitchenkin-ds/docs/consuming-web.md` first. Use this guide
+Read `artifacts/kitchenkin-web/docs/AGENTS.md` and
+`artifacts/kitchenkin-web/docs/consuming-web.md` first. Use this guide
 when a web app, including a fresh scaffold, already has local theme or component
 copies.
 
@@ -21,10 +21,10 @@ consumption guide.
 Rewrite every local import for a module this package provides to the **package
 root barrel**:
 
-- `@/components/ui/<name>` → `@sverg84/kkds-react` (named export)
-- `@/lib/utils` (`cn`) → `@sverg84/kkds-react` (`cn`)
+- `@/components/ui/<name>` → `@sverg84/kkds-web` (named export)
+- `@/lib/utils` (`cn`) → `@sverg84/kkds-web` (`cn`)
 - Local hooks that match a public export (e.g. `useIsMobile`) →
-  `@sverg84/kkds-react`
+  `@sverg84/kkds-web`
 
 There are **no** `./components/*`, `./lib/*`, or `./hooks/*` subpath exports.
 Do not rewrite to `@workspace/kitchenkin-ds/...` (legacy name).
@@ -36,7 +36,7 @@ primitives from this package.
 ### Toast and other non-exports
 
 `useToast` / `Toaster` / `SonnerToaster` are **not** exported from
-`@sverg84/kkds-react`. Keep an app-local toast solution or adopt a toast library
+`@sverg84/kkds-web`. Keep an app-local toast solution or adopt a toast library
 directly — do not expect a KKDS toast hook after migration.
 
 ## Delete superseded files

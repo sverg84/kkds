@@ -9,7 +9,7 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
   Button,
-} from "@sverg84/kkds-react";
+} from "@sverg84/kkds-web";
 export function AlertDialogDemo() {
   return (
     <div className="rounded-xl border bg-card p-6">

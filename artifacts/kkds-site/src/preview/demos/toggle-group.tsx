@@ -1,4 +1,4 @@
-import { ToggleGroup, ToggleGroupItem } from "@sverg84/kkds-react";
+import { ToggleGroup, ToggleGroupItem } from "@sverg84/kkds-web";
 import { AlignCenter, AlignLeft, AlignRight } from "lucide-react";
 import { DocBlock, Stack } from "../parts";
 

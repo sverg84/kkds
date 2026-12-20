@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { IngredientList, ServingsStepper, type RecipeIngredient } from "@sverg84/kkds-react";
+import { IngredientList, ServingsStepper, type RecipeIngredient } from "@sverg84/kkds-web";
 import { DocBlock, Stack } from "../../parts";
 
 const BASE_SERVINGS = 4;

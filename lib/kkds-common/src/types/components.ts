@@ -31,7 +31,7 @@ import type { RecipeCategory, RecipeIngredient, RecipeStepInput } from "./recipe
  *   consistent hierarchy that works across discovery, favorites, and profile grids.
  *
  * Navigation is platform-specific and intentionally omitted here:
- *   - Web: `href` and/or `renderLink` on `@sverg84/kkds-react` RecipeCard
+ *   - Web: `href` and/or `renderLink` on `@sverg84/kkds-web` RecipeCard
  *   - Mobile (future): press/navigation handlers on the native implementation
  *
  * Intentionally NOT in this contract:

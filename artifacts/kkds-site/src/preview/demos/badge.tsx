@@ -1,4 +1,4 @@
-import { Badge } from '@sverg84/kkds-react';
+import { Badge } from '@sverg84/kkds-web';
 import { Row } from '../parts';
 
 export function BadgeDemo() {

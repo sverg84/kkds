@@ -3,7 +3,7 @@ import {
   TabsContent,
   TabsList,
   TabsTrigger,
-} from '@sverg84/kkds-react';
+} from '@sverg84/kkds-web';
 
 export function TabsDemo() {
   return (

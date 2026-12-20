@@ -1,10 +1,10 @@
 # Consuming KitchenKin Design System in Expo apps
 
-Read `artifacts/kitchenkin-ds/docs/AGENTS.md` and
-`artifacts/kitchenkin-ds/docs/mobile-readiness.md` first.
+Read `artifacts/kitchenkin-web/docs/AGENTS.md` and
+`artifacts/kitchenkin-web/docs/mobile-readiness.md` first.
 
 **Current status:** `@sverg84/kkds-mobile` does **not** ship yet. Expo apps
-cannot import React Native component paths from `@sverg84/kkds-react`. Share
+cannot import React Native component paths from `@sverg84/kkds-web`. Share
 tokens, motion, domain types, and component contracts from
 `@sverg84/kkds-common`, and implement native UI in the app (or a future mobile
 package) against those contracts.
@@ -33,11 +33,11 @@ import {
 ## What not to import
 
 Do **not** import web DOM components, `styles.css`, `cn`, or
-`@sverg84/kkds-react` hooks into React Native.
+`@sverg84/kkds-web` hooks into React Native.
 
 There are also **no** published paths such as:
 
-- `@sverg84/kkds-react/components/native/*`
+- `@sverg84/kkds-web/components/native/*`
 - `@workspace/kitchenkin-ds/...` (legacy name — do not use)
 
 `ToggleGroup`, `Alert`, `Toast` / `Toaster`, and similar web catalog items are

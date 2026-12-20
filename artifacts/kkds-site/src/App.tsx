@@ -1,4 +1,4 @@
-import { ThemeProvider } from "@sverg84/kkds-react";
+import { ThemeProvider } from "@sverg84/kkds-web";
 import { DesignSystemBrowser } from './preview/DesignSystemBrowser';
 
 function App() {

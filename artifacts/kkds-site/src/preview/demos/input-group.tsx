@@ -5,7 +5,7 @@ import {
   InputGroupInput,
   InputGroupText,
   InputGroupTextarea,
-} from "@sverg84/kkds-react";
+} from "@sverg84/kkds-web";
 import { Search, Send } from "lucide-react";
 import { DocBlock, Stack } from "../parts";
 

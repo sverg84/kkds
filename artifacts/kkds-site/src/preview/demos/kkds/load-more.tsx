@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { LoadMore, RecipeCard } from "@sverg84/kkds-react";
+import { LoadMore, RecipeCard } from "@sverg84/kkds-web";
 import { DocBlock } from "../../parts";
 
 const PAGE = 3;

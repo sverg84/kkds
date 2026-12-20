@@ -10,7 +10,7 @@ import {
   ComboboxItem,
   ComboboxList,
   ComboboxValue,
-} from "@sverg84/kkds-react";
+} from "@sverg84/kkds-web";
 import { DocBlock, Stack } from "../parts";
 
 const CUISINES = [

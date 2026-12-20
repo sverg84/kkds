@@ -1,4 +1,4 @@
-import { AspectRatio } from '@sverg84/kkds-react';
+import { AspectRatio } from '@sverg84/kkds-web';
 
 export function AspectRatioDemo() {
   return (

@@ -1,6 +1,6 @@
 "use client";
 
-import { FavoriteButton } from "@sverg84/kkds-react";
+import { FavoriteButton } from "@sverg84/kkds-web";
 import { DocBlock, Row } from "../../parts";
 
 function fakeSave(fail: boolean) {

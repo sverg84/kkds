@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, ToastProvider, useToast } from "@sverg84/kkds-react";
+import { Button, ToastProvider, useToast } from "@sverg84/kkds-web";
 import { DocBlock, Row } from "../parts";
 
 function ToastButtons() {

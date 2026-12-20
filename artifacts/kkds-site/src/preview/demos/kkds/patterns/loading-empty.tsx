@@ -9,7 +9,7 @@ import {
   EmptyHeader,
   EmptyTitle,
   EmptyMedia,
-} from "@sverg84/kkds-react";
+} from "@sverg84/kkds-web";
 import * as React from "react";
 import { ChefHat, Search } from "lucide-react";
 type State = "loading" | "empty" | "no-results";

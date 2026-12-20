@@ -14,7 +14,7 @@ import {
   DropdownMenuSubContent,
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
-} from "@sverg84/kkds-react";
+} from "@sverg84/kkds-web";
 import { useState } from "react";
 export function DropdownMenuDemo() {
   const [showSidebar, setShowSidebar] = useState(true);

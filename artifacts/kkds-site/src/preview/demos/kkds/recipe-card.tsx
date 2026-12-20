@@ -1,6 +1,6 @@
-import { RecipeCard } from "@sverg84/kkds-react";
+import { RecipeCard } from "@sverg84/kkds-web";
 import { DocBlock, Stack } from "../../parts";
-import { FavoriteButton } from "@sverg84/kkds-react";
+import { FavoriteButton } from "@sverg84/kkds-web";
 
 const SAMPLE_RECIPES = [
   {

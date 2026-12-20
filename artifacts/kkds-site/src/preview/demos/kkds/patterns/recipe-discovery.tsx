@@ -11,7 +11,7 @@ import {
   EmptyDescription,
   EmptyHeader,
   EmptyTitle,
-} from '@sverg84/kkds-react';
+} from '@sverg84/kkds-web';
 
 const ALL_RECIPES = [
   {

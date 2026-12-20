@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion as m } from "motion/react";
-import { tokens } from "@sverg84/kkds-react";
+import { tokens } from "@sverg84/kkds-web";
 
 const d = tokens.motion.duration;
 const e = tokens.motion.easing;
@@ -347,7 +347,7 @@ export function MotionTokensPage() {
           <div>
             <p className="font-medium mb-2">Web (Framer Motion)</p>
             <pre className="bg-muted rounded-lg p-4 text-xs overflow-x-auto">
-              <code>{`import { motion } from '@sverg84/kkds-react';
+              <code>{`import { motion } from '@sverg84/kkds-web';
 
 <motion.div
   initial={{ opacity: 0, y: 4 }}

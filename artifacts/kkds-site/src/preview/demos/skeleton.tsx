@@ -1,4 +1,4 @@
-import { Skeleton } from '@sverg84/kkds-react';
+import { Skeleton } from '@sverg84/kkds-web';
 
 export function SkeletonDemo() {
   return (

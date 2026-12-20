@@ -1,4 +1,4 @@
-import { RecipeAuthor } from '@sverg84/kkds-react';
+import { RecipeAuthor } from '@sverg84/kkds-web';
 import { DocBlock, Row, Stack } from '../../parts';
 
 export function RecipeAuthorDemo() {

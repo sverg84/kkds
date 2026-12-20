@@ -2,7 +2,7 @@
 
 A React component library and token system for [KitchenKin](https://github.com/sverg84/kitchenkin), a full-stack recipe app. KKDS turns KitchenKin's warm, food-forward look (coral-orange, cream, warm brown, Quicksand) into versioned npm packages with light and dark themes, a precompiled stylesheet, and an interactive documentation site.
 
-[![@sverg84/kkds-react on npm](https://img.shields.io/npm/v/@sverg84/kkds-react?label=%40sverg84%2Fkkds-react)](https://www.npmjs.com/package/@sverg84/kkds-react)
+[![@sverg84/kkds-web on npm](https://img.shields.io/npm/v/@sverg84/kkds-web?label=%40sverg84%2Fkkds-web)](https://www.npmjs.com/package/@sverg84/kkds-web)
 [![@sverg84/kkds-common on npm](https://img.shields.io/npm/v/@sverg84/kkds-common?label=%40sverg84%2Fkkds-common)](https://www.npmjs.com/package/@sverg84/kkds-common)
 
 ![KKDS documentation site showing the recipe discovery pattern: search bar, filter chips, and recipe cards](docs/images/docs-site-recipe-discovery.png)
@@ -13,7 +13,7 @@ A React component library and token system for [KitchenKin](https://github.com/s
 
 | Package | What it is |
 | --- | --- |
-| [`@sverg84/kkds-react`](artifacts/kitchenkin-ds) | React components, a `"use client"` ESM/CJS bundle with types, and `styles.css`, a precompiled stylesheet. Consumers don't need Tailwind. |
+| [`@sverg84/kkds-web`](artifacts/kitchenkin-web) | React components, a `"use client"` ESM/CJS bundle with types, and `styles.css`, a precompiled stylesheet. Consumers don't need Tailwind. |
 | [`@sverg84/kkds-common`](lib/kkds-common) | Platform-neutral design tokens, motion semantics, and domain types (`RecipeSummary`, `AllergenTag`, …). Pure TypeScript with no React or DOM dependencies, so a future React Native package can share it. |
 | [`kkds-site`](artifacts/kkds-site) | Interactive documentation: foundations, a live preview for every component, and KitchenKin page patterns. Live at [kkds.kitchenkin.app](https://kkds.kitchenkin.app), hosted on Vercel. |
 
@@ -41,8 +41,8 @@ flowchart LR
   json --> ts["Generated TS token object<br/>@sverg84/kkds-common"]
   json --> css["CSS custom properties<br/>light + .dark"]
   css --> tw["Tailwind v4 build<br/>(Vite + @tailwindcss/vite)"]
-  tw --> dist["dist/styles.css<br/>@sverg84/kkds-react"]
-  ts --> react["@sverg84/kkds-react/tokens"]
+  tw --> dist["dist/styles.css<br/>@sverg84/kkds-web"]
+  ts --> react["@sverg84/kkds-web/tokens"]
 ```
 
 All colors, typography, spacing, radius, and motion values live in one file, [`lib/kkds-common/tokens.json`](lib/kkds-common/tokens.json). Build scripts generate the TypeScript token object and the CSS theme from it. The stylesheet is then compiled once with Tailwind v4 and shipped in the package.
@@ -52,12 +52,12 @@ All colors, typography, spacing, radius, and motion values live in one file, [`l
 ## Quick start
 
 ```sh
-npm install @sverg84/kkds-react
+npm install @sverg84/kkds-web
 ```
 
 ```tsx
-import "@sverg84/kkds-react/styles.css";
-import { AllergenBadge, Button, RecipeCard } from "@sverg84/kkds-react";
+import "@sverg84/kkds-web/styles.css";
+import { AllergenBadge, Button, RecipeCard } from "@sverg84/kkds-web";
 
 export function Example() {
   return (
@@ -77,7 +77,7 @@ export function Example() {
 }
 ```
 
-React 19 is a peer dependency. Entry points, the Next.js App Router notes, and the full component reference are in the [`@sverg84/kkds-react` README](artifacts/kitchenkin-ds/README.md).
+React 19 is a peer dependency. Entry points, the Next.js App Router notes, and the full component reference are in the [`@sverg84/kkds-web` README](artifacts/kitchenkin-web/README.md).
 
 ## Releases
 
@@ -93,8 +93,8 @@ Publishing uses **npm trusted publishing (OIDC)**: there is no `NPM_TOKEN` secre
 
 ```
 lib/kkds-common/          @sverg84/kkds-common: tokens.json, generated tokens, motion, domain types
-artifacts/kitchenkin-ds/  @sverg84/kkds-react: components, theme + CSS build scripts, package docs
-artifacts/kkds-site/      Documentation site (Vite + React), consumes @sverg84/kkds-react
+artifacts/kitchenkin-web/  @sverg84/kkds-web: components, theme + CSS build scripts, package docs
+artifacts/kkds-site/      Documentation site (Vite + React), consumes @sverg84/kkds-web
 .changeset/               Release configuration
 .github/workflows/        Release pipeline
 ```
@@ -109,15 +109,15 @@ pnpm --filter @workspace/kkds-site run dev           # docs site at http://local
 
 ## Docs
 
-- [Architecture and design principles](artifacts/kitchenkin-ds/docs/architecture.md)
-- [Consuming KKDS in a web app](artifacts/kitchenkin-ds/docs/consuming-web.md)
-- [Component classification](artifacts/kitchenkin-ds/docs/component-classification.md) · [Patterns](artifacts/kitchenkin-ds/docs/patterns.md)
-- [Mobile readiness](artifacts/kitchenkin-ds/docs/mobile-readiness.md) (React Native package not built yet)
-- Audits: [API consistency](artifacts/kitchenkin-ds/docs/api-consistency-audit.md) · [Accessibility, phase 2](artifacts/kitchenkin-ds/docs/audit-phase2.md)
+- [Architecture and design principles](artifacts/kitchenkin-web/docs/architecture.md)
+- [Consuming KKDS in a web app](artifacts/kitchenkin-web/docs/consuming-web.md)
+- [Component classification](artifacts/kitchenkin-web/docs/component-classification.md) · [Patterns](artifacts/kitchenkin-web/docs/patterns.md)
+- [Mobile readiness](artifacts/kitchenkin-web/docs/mobile-readiness.md) (React Native package not built yet)
+- Audits: [API consistency](artifacts/kitchenkin-web/docs/api-consistency-audit.md) · [Accessibility, phase 2](artifacts/kitchenkin-web/docs/audit-phase2.md)
 
 ## Relationship to KitchenKin
 
-KKDS started from KitchenKin's web styles. The hex palette was converted from the app's OKLCH theme, and Quicksand and the corner radius come from the app too. The components are shaped around KitchenKin's domain: recipes, tags, allergens, and authors. The KitchenKin app still uses its own in-repo shadcn components. Moving it to `@sverg84/kkds-react` is future work.
+KKDS started from KitchenKin's web styles. The hex palette was converted from the app's OKLCH theme, and Quicksand and the corner radius come from the app too. The components are shaped around KitchenKin's domain: recipes, tags, allergens, and authors. The KitchenKin app still uses its own in-repo shadcn components. Moving it to `@sverg84/kkds-web` is future work.
 
 Demo photos on the documentation site are hotlinked from [Unsplash](https://unsplash.com/license).
 

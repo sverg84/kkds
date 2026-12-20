@@ -17,8 +17,8 @@ This package has **zero framework dependencies** — no React, no React Native, 
 
 ## What does NOT live here
 
-- React components → `@sverg84/kkds-react` (kkds-web)
-- CSS / Tailwind styles → `@sverg84/kkds-react/styles.css`
+- React components → `@sverg84/kkds-web` (kkds-web)
+- CSS / Tailwind styles → `@sverg84/kkds-web/styles.css`
 - Future React Native components → `@sverg84/kkds-mobile` (not yet built)
 
 ---
@@ -56,7 +56,7 @@ pnpm tokens
 
 # When working in kkds-web, run from there instead — it regenerates both
 # kkds-common's TS output and kkds-web's CSS theme in one step:
-cd ../../artifacts/kitchenkin-ds && pnpm tokens
+cd ../../artifacts/kitchenkin-web && pnpm tokens
 ```
 
 ---
@@ -71,13 +71,13 @@ cd ../../artifacts/kitchenkin-ds && pnpm tokens
 └────────────────────┬─────────────────────┬──────────────┘
                      │                     │
            ┌─────────▼──────┐   ┌──────────▼──────────┐
-           │ @sverg84/kkds-react │   │  @sverg84/kkds-mobile │
+           │ @sverg84/kkds-web │   │  @sverg84/kkds-mobile │
            │  React / web        │   │  React Native / Expo  │
            │  Base UI, CSS       │   │     (future)          │
            └─────────────────────┘   └───────────────────────┘
 ```
 
-See `artifacts/kitchenkin-ds/docs/architecture.md` for the full architecture guide.
+See `artifacts/kitchenkin-web/docs/architecture.md` for the full architecture guide.
 
 ---
 
