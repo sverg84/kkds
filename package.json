@@ -7,7 +7,7 @@
     "build:libs": "pnpm --filter @sverg84/kkds-common run build && pnpm --filter @sverg84/kkds-web run build:lib",
     "typecheck": "pnpm run build:libs && pnpm -r --if-present run typecheck",
     "build": "pnpm run typecheck && pnpm --filter @workspace/kkds-site run build",
-    "test": "pnpm run build:libs && pnpm --filter @sverg84/kkds-web run test",
+    "test": "pnpm run build:libs && pnpm --filter @sverg84/kkds-common run test && pnpm --filter @sverg84/kkds-web run test",
     "test:stories": "pnpm run build:libs && pnpm --filter @sverg84/kkds-web run test:stories",
     "storybook": "pnpm --filter @sverg84/kkds-web run storybook",
     "build-storybook": "pnpm --filter @sverg84/kkds-web run build-storybook",

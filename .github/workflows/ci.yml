@@ -32,8 +32,12 @@ jobs:
       # every workspace package.
       - run: pnpm run typecheck
 
-      # kkds-common must stay free of DOM / React / Node APIs.
+      # kkds-common's root entry must stay free of React / React Native / DOM
+      # APIs, and its ./react entry free of React Native / DOM.
       - run: pnpm --filter @sverg84/kkds-common run check
+
+      # Editor helpers, native tokens, and the shared React hooks.
+      - run: pnpm --filter @sverg84/kkds-common run test
 
       # Accessibility (axe), keyboard/focus behaviour, and WCAG token contrast.
       - run: pnpm --filter @sverg84/kkds-web run test
