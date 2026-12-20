@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { BookOpen } from "lucide-react";
+import { BookOpen, Smartphone } from "lucide-react";
 import { ButtonLink, Input, ScrollArea, ThemeToggle } from "@sverg84/kkds-web";
 import {
   ALL_ENTRIES,
@@ -160,7 +160,8 @@ export function DesignSystemBrowser() {
             aria-label="Search design system"
             placeholder="Search design system…"
           />
-          {/* Built into dist/storybook by the Vercel build (see vercel.json). */}
+          {/* Built into dist/storybook and dist/storybook-native by the
+              Vercel build (see vercel.json). */}
           <ButtonLink
             href={`${import.meta.env.BASE_URL}storybook/`}
             variant="outline"
@@ -168,6 +169,14 @@ export function DesignSystemBrowser() {
             className="mt-2 w-full"
           >
             <BookOpen /> Component workbench (Storybook)
+          </ButtonLink>
+          <ButtonLink
+            href={`${import.meta.env.BASE_URL}storybook-native/`}
+            variant="outline"
+            size="sm"
+            className="mt-2 w-full"
+          >
+            <Smartphone /> Mobile workbench (React Native)
           </ButtonLink>
         </div>
         <div className="min-h-0 flex-1 max-md:hidden">

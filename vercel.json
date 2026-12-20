@@ -2,12 +2,16 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
   "installCommand": "pnpm install --frozen-lockfile",
-  "buildCommand": "pnpm run build:libs && pnpm --filter @workspace/kkds-site run build && pnpm --filter @sverg84/kkds-web run build-storybook --output-dir ../kkds-site/dist/storybook",
+  "buildCommand": "pnpm run build:vercel",
   "outputDirectory": "artifacts/kkds-site/dist",
   "rewrites": [
     {
       "source": "/storybook/",
       "destination": "/storybook/index.html"
+    },
+    {
+      "source": "/storybook-native/",
+      "destination": "/storybook-native/index.html"
     },
     {
       "source": "/(.*)",
@@ -18,6 +22,11 @@
     {
       "source": "/storybook",
       "destination": "/storybook/",
+      "permanent": false
+    },
+    {
+      "source": "/storybook-native",
+      "destination": "/storybook-native/",
       "permanent": false
     }
   ]

@@ -1,64 +1,63 @@
 # Consuming KitchenKin Design System in Expo apps
 
-Read `artifacts/kitchenkin-web/docs/AGENTS.md` and
-`artifacts/kitchenkin-web/docs/mobile-readiness.md` first.
+Read `artifacts/kitchenkin-web/docs/AGENTS.md` first. The package reference is
+`artifacts/kitchenkin-mobile/README.md`.
 
-**Current status:** `@sverg84/kkds-mobile` does **not** ship yet. Expo apps
-cannot import React Native component paths from `@sverg84/kkds-web`. Share
-tokens, motion, domain types, and component contracts from
-`@sverg84/kkds-common`, and implement native UI in the app (or a future mobile
-package) against those contracts.
+Expo apps use **`@sverg84/kkds-mobile`**: React Native components built on the
+same tokens, domain helpers and behaviour hooks as `@sverg84/kkds-web`. It
+runs in **Expo Go**: no Expo dependency, no native code of its own, and its
+only native peer (`react-native-svg`) ships in Expo Go.
 
-## Shared foundation (`@sverg84/kkds-common`)
+## Install
 
-```tsx
-import {
-  tokens,
-  motion,
-  type RecipeSummary,
-  type RecipeCardContract,
-  allergenLabel,
-  categoryLabel,
-} from "@sverg84/kkds-common";
+```sh
+npx expo install @sverg84/kkds-mobile react-native-svg lucide-react-native @expo-google-fonts/quicksand expo-font
 ```
 
-- Colors are hex strings; radius/spacing are CSS length strings — convert `rem`
-  to density-independent pixels once in your Expo theme helper.
-- Map `motion.*` `{ duration, ease }` specs to Reanimated (or `Animated`) in the
-  app; ease values are CSS `cubic-bezier(...)` strings.
-- Implement Layer 3 concepts by satisfying the `*Contract` interfaces with React
-  Native primitives. Navigation stays platform-specific (no speculative
-  `onPress` fields on the shared contracts).
+Expo is a runtime consumer, so these belong in `dependencies`.
+
+## Set up the theme and fonts
+
+1. Load Quicksand 400, 500, 600 and 700 with `@expo-google-fonts/quicksand`
+   (`useFonts`). The family names match `QUICKSAND_FONTS`.
+2. Wrap the app in `KkdsThemeProvider`. Pass `preference` and
+   `onPreferenceChange`, and persist the value in the app. `"system"` follows
+   the device's appearance.
+3. Read colors with `useKkdsTheme()` (`theme.colors.background`, …) and sizes
+   from `theme.tokens` (`nativeTokens`). Never hard-code hex values, radii or
+   font sizes.
+
+For React Navigation's own theme (headers, tab bars), build it from
+`theme.colors`: `background`, `card`, `foreground`, `border`, `primaryText`.
+
+## Use components, not copies
+
+```tsx
+import { RecipeCard, IngredientList, ServingsStepper } from "@sverg84/kkds-mobile";
+```
+
+- Props follow the web components' names. Navigation is `onPress`; there's no
+  `href`, `renderLink` or `className`.
+- Pass `expo-image` through `renderImage` on `RecipeImage`, `RecipeCard` and
+  `ImagePickerField`.
+- `ImagePickerField` doesn't pick images. Call `expo-image-picker` in its
+  `onPickFromLibrary` / `onTakePhoto` callbacks and pass the result's URI back
+  as `imageUri`.
+- Recipe forms convert stored ingredients with `toIngredientEditorEntries` and
+  back with `fromIngredientEditorEntries`, as on web.
 
 ## What not to import
 
-Do **not** import web DOM components, `styles.css`, `cn`, or
-`@sverg84/kkds-web` hooks into React Native.
-
-There are also **no** published paths such as:
-
-- `@sverg84/kkds-web/components/native/*`
-- `@workspace/kitchenkin-ds/...` (legacy name — do not use)
-
-`ToggleGroup`, `Alert`, `Toast` / `Toaster`, and similar web catalog items are
-not public KKDS exports on web either; treat them as app decisions on mobile.
-
-## Native components (app-owned until kkds-mobile)
-
-Until `@sverg84/kkds-mobile` exists, keep product-agnostic native primitives in
-the Expo app (or a private workspace package). Prefer matching the web family's
-prop names where React Native supports them, and document platform differences
-locally.
-
-Typical early families: Button, typography, Input, Textarea, Label/Field, Card,
-Badge, Toggle, Empty, Spinner, Skeleton — plus RecipeCard / RecipeImage
-implementations driven by the shared contracts.
+- `@sverg84/kkds-web` or its `styles.css` in React Native: they're DOM and
+  Tailwind.
+- `react-native-reanimated` for KKDS motion: map `motion.*` with
+  `motionToAnimated` (core `Animated`) instead.
+- Old paths: `@sverg84/kkds-react` was renamed `@sverg84/kkds-web` at 0.9.0.
+  `@workspace/kitchenkin-ds/...` and `components/native/*` never shipped.
 
 ## Verify
 
-1. Install `@sverg84/kkds-common` and import `tokens` + one domain type.
-2. Run Expo typecheck and the development workflow.
-3. Confirm theme conversion from tokens before broader screen work.
-
-When `kkds-mobile` lands, migrate app-local primitives to that package using the
-same contracts — not by copying web component source.
+1. Render one primitive (`Button`) inside `KkdsThemeProvider` and run the app
+   in Expo Go.
+2. Typecheck the app and run its tests.
+3. Switch the device to dark mode: every KKDS surface should follow.
