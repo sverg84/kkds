@@ -3,7 +3,7 @@
 import * as React from "react";
 import { Check } from "lucide-react";
 import { ToggleGroup, ToggleGroupItem } from "../ui/toggle-group";
-import { useControllableState } from "../../lib/use-controllable-state";
+import { useTagSelection } from "@sverg84/kkds-common/react";
 import { cn } from "../../lib/utils";
 
 export interface TagPickerOption {
@@ -60,11 +60,7 @@ export function TagPicker({
 }: TagPickerProps) {
   const legendId = React.useId();
   const descriptionId = `${legendId}-description`;
-  const [selected, setSelected] = useControllableState({
-    value,
-    defaultValue,
-    onChange: onValueChange,
-  });
+  const { selected, setSelected } = useTagSelection({ value, defaultValue, onValueChange });
 
   return (
     <div data-slot="tag-picker" className={cn("flex flex-col gap-3", className)}>

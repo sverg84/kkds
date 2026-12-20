@@ -3,6 +3,7 @@
 import * as React from "react";
 import { NumberField } from "@base-ui/react/number-field";
 import { Minus, Plus } from "lucide-react";
+import { formatServings } from "@sverg84/kkds-common/react";
 import { Label } from "../ui/label";
 import { cn } from "../../lib/utils";
 
@@ -53,7 +54,7 @@ export function ServingsStepper({
   max = 99,
   label = "Servings",
   hideLabel = false,
-  formatAnnouncement = (n) => `${n} ${n === 1 ? "serving" : "servings"}`,
+  formatAnnouncement = formatServings,
   name,
   id,
   disabled,

@@ -119,4 +119,82 @@ export const tokens = {
 
 export type Tokens = typeof tokens;
 
+/**
+ * The same tokens as numbers, for React Native: sizes in density-independent
+ * pixels (1rem = 16), durations in milliseconds, and easing as cubic-bezier
+ * control points `[x1, y1, x2, y2]`. Colors stay in `tokens.color`.
+ */
+export const nativeTokens = {
+  "radius": {
+    "sm": 6,
+    "md": 8,
+    "lg": 10,
+    "xl": 14,
+    "full": 9999
+  },
+  "spacing": 4,
+  "fontSize": {
+    "xs": 12,
+    "sm": 14,
+    "base": 16,
+    "lg": 18,
+    "xl": 20,
+    "2xl": 24,
+    "3xl": 30
+  },
+  "lineHeight": {
+    "xs": 16,
+    "sm": 20,
+    "base": 24,
+    "lg": 28,
+    "xl": 28,
+    "2xl": 32,
+    "3xl": 36
+  },
+  "fontWeight": {
+    "normal": 400,
+    "medium": 500,
+    "semibold": 600,
+    "bold": 700
+  },
+  "motion": {
+    "duration": {
+      "instant": 50,
+      "fast": 100,
+      "normal": 200,
+      "slow": 350,
+      "deliberate": 500,
+      "skeleton": 1500
+    },
+    "easing": {
+      "standard": [
+        0.4,
+        0,
+        0.2,
+        1
+      ],
+      "enter": [
+        0,
+        0,
+        0.2,
+        1
+      ],
+      "exit": [
+        0.4,
+        0,
+        1,
+        1
+      ],
+      "spring": [
+        0.175,
+        0.885,
+        0.32,
+        1.275
+      ]
+    }
+  }
+} as const;
+
+export type NativeTokens = typeof nativeTokens;
+
 export default tokens;

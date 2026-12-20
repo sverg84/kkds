@@ -2,7 +2,7 @@
   "name": "@sverg84/kkds-common",
   "version": "0.8.1",
   "type": "module",
-  "description": "KitchenKin Design System — platform-neutral tokens, types, motion, and domain contracts",
+  "description": "KitchenKin Design System — platform-neutral tokens, types, motion, domain contracts, and DOM-free React hooks",
   "license": "MIT",
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
@@ -12,6 +12,11 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js",
       "require": "./dist/index.cjs"
+    },
+    "./react": {
+      "types": "./dist/react.d.ts",
+      "import": "./dist/react.js",
+      "require": "./dist/react.cjs"
     },
     "./tokens.json": "./tokens.json"
   },
@@ -34,10 +39,25 @@
     "tokens": "node scripts/build-tokens.mjs",
     "build": "rm -rf dist && pnpm tokens && tsup",
     "typecheck": "tsc --noEmit",
-    "check": "tsc -p tsconfig.strict.json --noEmit && node scripts/check-purity.mjs && node scripts/test-purity.mjs"
+    "check": "tsc -p tsconfig.strict.json --noEmit && tsc -p tsconfig.react.json --noEmit && node scripts/check-purity.mjs && node scripts/test-purity.mjs",
+    "test": "vitest run"
   },
   "devDependencies": {
     "tsup": "^8.0.0",
-    "typescript": "^5.0.0"
+    "typescript": "^5.0.0",
+    "@types/react": "^19.2.0",
+    "react": "^19.1.0",
+    "@testing-library/react": "^16.3.3",
+    "vitest": "^5.1.2",
+    "react-dom": "^19.1.0",
+    "jsdom": "^31.3.0"
+  },
+  "peerDependencies": {
+    "react": ">=19.0.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
   }
 }

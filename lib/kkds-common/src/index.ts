@@ -8,6 +8,17 @@
  * ─── Tokens ──────────────────────────────────────────────────────────────────
  *   tokens  — portable design token object (colors as hex, motion as CSS strings)
  *   Tokens  — TypeScript type for the tokens object
+ *   nativeTokens, NativeTokens — the same sizes, durations and easings as
+ *     numbers (dp, ms, bezier points) for React Native
+ *
+ * ─── Editors and theme ───────────────────────────────────────────────────────
+ *   Ingredient and step editor rows (toIngredientEditorEntries, …),
+ *   ThemePreference, ResolvedTheme, isThemePreference
+ *
+ * ─── React hooks (separate entry) ────────────────────────────────────────────
+ *   @sverg84/kkds-common/react — DOM-free, React Native–free hooks shared by
+ *   kkds-web and kkds-mobile. React is an optional peer dependency used only
+ *   by that entry.
  *
  * ─── Motion ──────────────────────────────────────────────────────────────────
  *   motion    — semantic motion intents composed from duration + easing primitives
@@ -36,7 +47,12 @@
  */
 
 // ── Tokens ─────────────────────────────────────────────────────────────────────
-export { tokens, type Tokens } from "./generated/tokens";
+export {
+  tokens,
+  nativeTokens,
+  type Tokens,
+  type NativeTokens,
+} from "./generated/tokens";
 export { default as defaultTokens } from "./generated/tokens";
 
 // ── Motion ─────────────────────────────────────────────────────────────────────
@@ -80,6 +96,37 @@ export {
   type RecipeStep,
   type RecipeStepInput,
 } from "./types/recipe";
+
+// ── Recipe editor rows ─────────────────────────────────────────────────────────
+export {
+  createRowId,
+  isIngredientSection,
+  toIngredientEditorEntries,
+  fromIngredientEditorEntries,
+  findEmptyIngredientSections,
+  inferIngredientQuantityField,
+  createIngredientItem,
+  ingredientEntryPosition,
+  ingredientSectionAbove,
+  ingredientEntryLabel,
+  describeIngredientEntryPosition,
+  describeIngredientCount,
+  toStepEditorItems,
+  describeStep,
+  type IngredientEditorItem,
+  type IngredientSectionItem,
+  type IngredientEditorEntry,
+  type IngredientQuantityField,
+  type StepEditorItem,
+} from "./editors";
+
+// ── Theme preference ───────────────────────────────────────────────────────────
+export {
+  THEME_PREFERENCES,
+  isThemePreference,
+  type ThemePreference,
+  type ResolvedTheme,
+} from "./theme";
 
 // ── Component contracts ────────────────────────────────────────────────────────
 export type {
