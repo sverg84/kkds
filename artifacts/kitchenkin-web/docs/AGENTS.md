@@ -13,7 +13,7 @@ its theme and components directly.
   `public/favicon.svg` from `@sverg84/kkds-common/tokens.json`.
 - `src/index.css` — GENERATED shadcn theme (web), exported as `./styles.css`.
 - `src/generated/tokens.tsx` — hex token object, the package's `.` and
-  `./tokens` entry. Mobile (Expo) and other platforms import this.
+  `./tokens` entry. Expo apps use `@sverg84/kkds-mobile` instead.
 - `public/favicon.svg` — GENERATED app icon from tokens + the title.
 - `src/components/ui/` — the shadcn / Base UI component library, themed by the
   tokens, re-exported from the package barrel (`@sverg84/kkds-web`), including
@@ -129,9 +129,11 @@ KitchenKin semantic components live under `src/components/kkds/`. Add or update 
 `docs/audit-phase2.md` and `docs/patterns.md` when adding new components or
 patterns.
 
-There is no shipped `src/components/native/` tree in this package today. Future
-React Native work belongs in `@sverg84/kkds-mobile` (see
-`docs/mobile-readiness.md` and `docs/consuming-expo.md`).
+React Native components live in `@sverg84/kkds-mobile`
+(`artifacts/kitchenkin-mobile/`), not here; see `docs/mobile-readiness.md` and
+`docs/consuming-expo.md`. Behaviour both platforms need (row editing, the
+servings stepper, tag selection) lives in `@sverg84/kkds-common/react`; this
+package's components render those hooks, so change the hook, not a copy.
 
 ## Prototyping on the canvas
 

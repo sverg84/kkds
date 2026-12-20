@@ -44,7 +44,7 @@ catalog:
   '@replit/vite-plugin-runtime-error-modal': ^0.0.6
   '@tailwindcss/vite': ^4.1.14
   '@tanstack/react-query': ^5.90.21
-  '@types/node': ^25.3.3
+  '@types/node': ^25.9.5
   '@types/react': ^19.2.0
   '@types/react-dom': ^19.2.0
   '@vitejs/plugin-react': ^5.0.4
@@ -78,6 +78,9 @@ overrides:
 # pnpm 11 replaces `onlyBuiltDependencies` with `allowBuilds`; keep both so
 # installs work on pnpm 10 (CI) and pnpm 11 (local).
 allowBuilds:
+  # Jest's optional native file watcher (kkds-mobile tests). Jest falls back
+  # to its own watcher without it, so its install script stays off.
+  '@parcel/watcher': false
   '@swc/core': true
   esbuild: true
   msw: true

@@ -1,6 +1,6 @@
 # KitchenKin Design System — Architecture
 
-> **Design Principles · Architecture · Package Responsibilities · Future Mobile Strategy · Shared vs Platform-Specific**
+> **Design Principles · Architecture · Package Responsibilities · Mobile · Shared vs Platform-Specific**
 
 ---
 
@@ -16,7 +16,7 @@ The KitchenKin design language — colour, typography, spacing, motion rhythm, c
 Cross-platform APIs are introduced only when a second platform is ready to consume them. Abstractions added speculatively tend to calcify and constrain both platforms. When in doubt, keep the web implementation concrete and document the concept.
 
 ### 4. Explicit platform boundaries
-Browser-specific APIs (`HTMLElement`, `MouseEvent`, `href`, CSS class strings) stay in kkds-web. Native APIs (`StyleSheet`, `Pressable`, `Animated`) will stay in kkds-mobile. `kkds-common` accepts neither.
+Browser-specific APIs (`HTMLElement`, `MouseEvent`, `href`, CSS class strings) stay in kkds-web. Native APIs (`StyleSheet`, `Pressable`, `Animated`) stay in kkds-mobile. `kkds-common` accepts neither; its `./react` entry may use React, but no DOM or React Native.
 
 ### 5. The web experience comes first
 Mobile support is enabled, not forced. The quality of the web implementation is never compromised to satisfy an abstract cross-platform ideal.
@@ -65,28 +65,21 @@ Mobile support is enabled, not forced. The quality of the web implementation is 
              │   (deployed, static)      │
              └──────────────────────────┘
 
-                                   (future)
              ┌─────────────────────────────────────────────┐
-             │              @sverg84/kkds-mobile             │
+             │       artifacts/kitchenkin-mobile             │
+             │       @sverg84/kkds-mobile                    │
              │                                              │
-             │  React Native components                     │
-             │  NativeWind or StyleSheet                    │
-             │  Reanimated motion                           │
-             │  react-native-svg icons                      │
+             │  React Native components (StyleSheet)        │
+             │  core Animated motion (motionToAnimated)     │
+             │  lucide-react-native icons                   │
+             │  runs in Expo Go                             │
              │                                              │
-             │  consumes kkds-common (workspace:*)          │
+             │  consumes kkds-common and kkds-common/react  │
              └─────────────────────────────────────────────┘
 
              ┌─────────────────────────────────────────────┐
-             │       KitchenKin Web App (planned)           │
-             │  will depend on @sverg84/kkds-web; today   │
-             │  it still uses its own shadcn components     │
-             └─────────────────────────────────────────────┘
-
-             ┌─────────────────────────────────────────────┐
-             │         KitchenKin Expo App (future)         │
-             │      depends on @sverg84/kkds-mobile         │
-             │    and optionally @sverg84/kkds-common       │
+             │  KitchenKin web (Next.js) → kkds-web         │
+             │  KitchenKin mobile (Expo) → kkds-mobile      │
              └─────────────────────────────────────────────┘
 ```
 
@@ -104,8 +97,11 @@ Mobile support is enabled, not forced. The quality of the web implementation is 
 | Allergen + dietary domain model | `src/types/allergens.ts` |
 | Recipe domain model | `src/types/recipe.ts` |
 | Component contracts | `src/types/components.ts` |
+| Native token numbers (`nativeTokens`) | `src/generated/tokens.ts` (generated) |
+| Editor row model, theme preference | `src/editors.ts`, `src/theme.ts` |
+| Shared behaviour hooks (`./react` entry) | `src/react/` |
 
-**Must never contain:** React, React Native, DOM types, CSS, Radix, Framer Motion, Reanimated, Next.js.
+**Must never contain:** React, React Native, DOM types, CSS, Radix, Framer Motion, Reanimated, Next.js. The exception is `src/react/`, the `./react` entry, which may import React (an optional peer dependency) and nothing else on that list.
 
 **TypeScript config:** `lib: ["es2022"]` — no DOM lib. Any import that requires `lib: ["dom"]` belongs in a platform package.
 
@@ -137,9 +133,12 @@ foundations, demos, pattern pages). Depends on `@sverg84/kkds-web` via
 
 ---
 
-### `@sverg84/kkds-mobile` (future, `artifacts/kitchenkin-mobile/`)
+### `@sverg84/kkds-mobile` (`artifacts/kitchenkin-mobile/`)
 
-Will consume `@sverg84/kkds-common` and implement the component contracts using React Native primitives.
+React Native components for Expo, on `@sverg84/kkds-common` and its `./react`
+hooks. No Expo dependency and no native code of its own, so consumers can stay
+in Expo Go. See `artifacts/kitchenkin-mobile/README.md` and
+`docs/mobile-readiness.md`.
 
 ---
 
@@ -157,7 +156,7 @@ tokens.json (edit here) ──► build-tokens.mjs
 Component concept (e.g. RecipeCard)
   └─► kkds-common: RecipeCardContract (data + intent)
   └─► kkds-web:    <RecipeCard> React component
-  └─► kkds-mobile: <RecipeCard> (future, React Native)
+  └─► kkds-mobile: <RecipeCard> React Native component
   └─► docs site:   demo + contract documentation
 
 Governance:
@@ -171,7 +170,7 @@ Governance:
 
 ## Shared vs Platform-Specific
 
-| Concept | Shared in kkds-common | Web only | Mobile only (future) |
+| Concept | Shared in kkds-common | Web only | Mobile only |
 |---|---|---|---|
 | Color tokens (hex) | ✓ | | |
 | Color tokens (CSS HSL vars) | | ✓ | |
@@ -180,7 +179,7 @@ Governance:
 | Motion duration + easing | ✓ | | |
 | Semantic motion intents | ✓ | | |
 | Framer Motion variants | | ✓ | |
-| Reanimated withTiming | | | ✓ |
+| `Animated.timing` via `motionToAnimated` | | | ✓ |
 | Domain types (recipe, allergen) | ✓ | | |
 | Component contracts (interfaces) | ✓ | | |
 | React components | | ✓ | |
@@ -191,19 +190,18 @@ Governance:
 | Browser hooks (`useIsMobile`) | | ✓ | |
 | Native device hooks | | | ✓ |
 | Radix UI primitives | | ✓ | |
-| Expo / NativeBase primitives | | | ✓ |
+| Behaviour hooks (repeatable rows, stepper, tags) | ✓ (`./react`) | | |
+| Pressable / Modal primitives | | | ✓ |
 
 ---
 
-## Future Mobile Strategy
+## Mobile
 
-See `docs/mobile-readiness.md` for a full assessment.
+See `docs/mobile-readiness.md` for how work is split between the packages.
+Adding a native component means:
 
-**Key principle:** `kkds-common` is already the shared foundation. Adding `kkds-mobile` means:
-1. Install `@sverg84/kkds-common` as a dependency
-2. Implement each `*Contract` interface from `src/types/components.ts` using React Native primitives
-3. Map `motion.*` durations and easings to Reanimated equivalents
-4. Use `tokens.color.light` / `tokens.color.dark` with `StyleSheet.create` or NativeWind
-5. Generate react-native-svg icons from the same SVG sources as the web
-
-No changes to `kkds-common` or `kkds-web` are required to add mobile.
+1. Put any data logic in `kkds-common`, and any stateful behaviour shared with
+   web in `kkds-common/src/react/` (then use it from both packages).
+2. Implement the component in `artifacts/kitchenkin-mobile/src/` with the web
+   component's prop names, `onPress` for navigation and `renderImage` for images.
+3. Add a Jest test and a story (the story runs axe in light and dark).

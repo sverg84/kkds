@@ -1,0 +1,18 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Introduction" />
+
+# KKDS Mobile
+
+`@sverg84/kkds-mobile` is KitchenKin's design system for React Native and Expo.
+It uses the same tokens, domain helpers and shared hooks as `@sverg84/kkds-web`,
+and every component runs in Expo Go.
+
+These stories render with **react-native-web**, so the browser shows the
+components' web output. Each story is also a test: `pnpm test:stories` renders
+it in Chromium in light and dark and fails on any axe violation, color contrast
+included. iOS and Android behaviour (roles, states and announcements) is covered
+by the Jest tests, which use React Native's own renderer.
+
+Wrap the app in `KkdsThemeProvider` and load Quicksand with
+`@expo-google-fonts/quicksand`. Install guides: `docs/consuming-expo.md`.

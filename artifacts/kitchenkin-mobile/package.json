@@ -1,0 +1,84 @@
+{
+  "name": "@sverg84/kkds-mobile",
+  "version": "0.8.1",
+  "type": "module",
+  "description": "KitchenKin Design System — React Native components for Expo apps",
+  "license": "MIT",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "react-native": "./dist/index.js",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "react-native": "./dist/index.js",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sverg84/kkds.git",
+    "directory": "artifacts/kitchenkin-mobile"
+  },
+  "scripts": {
+    "build:lib": "rm -rf dist && tsup",
+    "build": "pnpm run build:lib",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.stories.json --noEmit",
+    "test": "jest",
+    "test:stories": "vitest run --project \"storybook-*\"",
+    "storybook": "storybook dev -p 6007",
+    "build-storybook": "storybook build"
+  },
+  "peerDependencies": {
+    "lucide-react-native": ">=1.0.0",
+    "react": ">=19.0.0",
+    "react-native": ">=0.81.0",
+    "react-native-svg": ">=15.0.0"
+  },
+  "dependencies": {
+    "@sverg84/kkds-common": "workspace:*"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.28.0",
+    "@expo-google-fonts/quicksand": "0.4.1",
+    "@react-native/babel-preset": "0.88.2",
+    "@react-native/jest-preset": "0.88.2",
+    "@storybook/addon-a11y": "^11.0.7",
+    "@storybook/addon-docs": "^11.0.7",
+    "@storybook/addon-vitest": "^11.0.7",
+    "@storybook/react-native-web-vite": "^11.0.7",
+    "@testing-library/react-native": "^14.1.1",
+    "@types/jest": "^30.0.0",
+    "@types/node": "catalog:",
+    "@types/react": "^19.2.0",
+    "@vitest/browser": "5.1.2",
+    "@vitest/browser-playwright": "5.1.2",
+    "jest": "^30.0.0",
+    "lucide-react": "1.94.0",
+    "lucide-react-native": "^1.94.0",
+    "playwright": "^1.66.1",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "react-native": "0.88.2",
+    "react-native-svg": "15.16.0",
+    "react-native-web": "~0.21.4",
+    "storybook": "^11.0.7",
+    "test-renderer": "^1.0.0",
+    "tsup": "^8.5.0",
+    "typescript": "~5.9.3",
+    "vite": "^7.3.0",
+    "vitest": "^5.1.2"
+  }
+}

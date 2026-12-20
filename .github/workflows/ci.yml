@@ -28,8 +28,8 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
-      # Builds @sverg84/kkds-common and @sverg84/kkds-web, then typechecks
-      # every workspace package.
+      # Builds kkds-common, kkds-web and kkds-mobile, then typechecks every
+      # workspace package.
       - run: pnpm run typecheck
 
       # kkds-common's root entry must stay free of React / React Native / DOM
@@ -41,6 +41,10 @@ jobs:
 
       # Accessibility (axe), keyboard/focus behaviour, and WCAG token contrast.
       - run: pnpm --filter @sverg84/kkds-web run test
+
+      # React Native components on React Native's own renderer (Jest): roles,
+      # states, announcements, and native token contrast.
+      - run: pnpm --filter @sverg84/kkds-mobile run test
 
       # Storybook: every story runs in headless Chromium, in light and dark,
       # with axe (color contrast included) and its play function.
@@ -54,6 +58,11 @@ jobs:
 
       - run: pnpm --filter @sverg84/kkds-web run test:stories
 
+      # Native stories on react-native-web, same axe gate, light and dark.
+      - run: pnpm --filter @sverg84/kkds-mobile run test:stories
+
       - run: pnpm --filter @sverg84/kkds-web run build-storybook
+
+      - run: pnpm --filter @sverg84/kkds-mobile run build-storybook
 
       - run: pnpm --filter @workspace/kkds-site run build

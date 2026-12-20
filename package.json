@@ -4,16 +4,17 @@
   "license": "MIT",
   "scripts": {
     "preinstall": "sh -c 'rm -f package-lock.json yarn.lock; case \"${npm_config_user_agent-}\" in npm/*|yarn/*) echo \"Use pnpm instead\" >&2; exit 1 ;; esac'",
-    "build:libs": "pnpm --filter @sverg84/kkds-common run build && pnpm --filter @sverg84/kkds-web run build:lib",
+    "build:libs": "pnpm --filter @sverg84/kkds-common run build && pnpm --filter @sverg84/kkds-web run build:lib && pnpm --filter @sverg84/kkds-mobile run build:lib",
     "typecheck": "pnpm run build:libs && pnpm -r --if-present run typecheck",
     "build": "pnpm run typecheck && pnpm --filter @workspace/kkds-site run build",
-    "test": "pnpm run build:libs && pnpm --filter @sverg84/kkds-common run test && pnpm --filter @sverg84/kkds-web run test",
-    "test:stories": "pnpm run build:libs && pnpm --filter @sverg84/kkds-web run test:stories",
+    "test": "pnpm run build:libs && pnpm --filter @sverg84/kkds-common run test && pnpm --filter @sverg84/kkds-web run test && pnpm --filter @sverg84/kkds-mobile run test",
+    "test:stories": "pnpm run build:libs && pnpm --filter @sverg84/kkds-web run test:stories && pnpm --filter @sverg84/kkds-mobile run test:stories",
     "storybook": "pnpm --filter @sverg84/kkds-web run storybook",
-    "build-storybook": "pnpm --filter @sverg84/kkds-web run build-storybook",
+    "storybook:mobile": "pnpm --filter @sverg84/kkds-mobile run storybook",
+    "build-storybook": "pnpm --filter @sverg84/kkds-web run build-storybook && pnpm --filter @sverg84/kkds-mobile run build-storybook",
     "tokens": "pnpm --filter @sverg84/kkds-common tokens && pnpm --filter @sverg84/kkds-web tokens",
     "changeset": "changeset",
-    "ci:publish": "pnpm --filter @sverg84/kkds-common run build && pnpm --filter @sverg84/kkds-web run build:lib && changeset publish"
+    "ci:publish": "pnpm run build:libs && changeset publish"
   },
   "private": true,
   "devDependencies": {
