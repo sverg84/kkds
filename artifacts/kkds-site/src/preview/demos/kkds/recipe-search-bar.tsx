@@ -1,25 +1,25 @@
 "use client";
 
-import * as React from 'react';
-import { RecipeSearchBar } from '@sverg84/kkds-web';
-import { DocBlock, Stack } from '../../parts';
+import * as React from "react";
+import { RecipeSearchBar } from "@sverg84/kkds-web";
+import { DocBlock, Stack } from "../../parts";
 
 const DEMO_TITLES = [
-  'Pasta Carbonara',
-  'Mango Avocado Salad',
-  'Chicken Tikka Masala',
-  'Lemon Herb Chicken',
+  "Pasta Carbonara",
+  "Mango Avocado Salad",
+  "Chicken Tikka Masala",
+  "Lemon Herb Chicken",
 ];
 
 function ControlledDemo() {
-  const [value, setValue] = React.useState('');
-  const [submitted, setSubmitted] = React.useState('');
+  const [value, setValue] = React.useState("");
+  const [submitted, setSubmitted] = React.useState("");
   const matches = DEMO_TITLES.filter((t) =>
     t.toLowerCase().includes(value.trim().toLowerCase()),
   ).length;
   const statusMessage = value
-    ? `${matches} ${matches === 1 ? 'recipe' : 'recipes'} found`
-    : '';
+    ? `${matches} ${matches === 1 ? "recipe" : "recipes"} found`
+    : "";
   return (
     <div className="space-y-2">
       <RecipeSearchBar
@@ -31,12 +31,14 @@ function ControlledDemo() {
       />
       {submitted && (
         <p className="text-xs text-muted-foreground">
-          Submitted: <span className="font-medium text-foreground">{submitted}</span>
+          Submitted:{" "}
+          <span className="font-medium text-foreground">{submitted}</span>
         </p>
       )}
       {value && (
         <p className="text-xs text-muted-foreground">
-          Searching for: <span className="font-medium text-foreground">{value}</span>
+          Searching for:{" "}
+          <span className="font-medium text-foreground">{value}</span>
         </p>
       )}
     </div>
@@ -49,14 +51,14 @@ export function RecipeSearchBarDemo() {
       <DocBlock
         purpose="Client-side controlled search input with a Search icon prefix and an inline clear button. Framework-agnostic — wire value and onValueChange to local React state or URL search params. The clear button renders automatically when value is non-empty. Distinct from Combobox (option picking) and Select (closed lists)."
         whenToUse={[
-          'Recipe discovery page as the primary search entry point',
-          'Any KitchenKin surface implementing recipe search or ingredient filtering',
+          "Recipe discovery page as the primary search entry point",
+          "Any KitchenKin surface implementing recipe search or ingredient filtering",
         ]}
         whenNotToUse={[
-          'Non-recipe search flows — use a plain InputGroup instead',
-          'Searchable option picking — use Combobox',
-          'Closed predefined lists — use Select',
-          'Multi-field filter forms where search is one of many inputs and should not dominate',
+          "Non-recipe search flows — use a plain InputGroup instead",
+          "Searchable option picking — use Combobox",
+          "Closed predefined lists — use Select",
+          "Multi-field filter forms where search is one of many inputs and should not dominate",
         ]}
         composition="Control via React state or URL search params. Connect onClear to reset both the input value and any active query state (results, pagination). The clear button appears automatically when value is truthy."
         accessibility="Uses type='search' with aria-label (default 'Search recipes', overridable via ariaLabel). Escape clears; the clear button returns focus to the input. Pass onSubmit to get a role='search' landmark with Enter-to-submit, and statusMessage ('12 recipes found', 'No results for chicken pasta') to announce results through the built-in polite live region."
@@ -84,10 +86,7 @@ export function RecipeSearchBarDemo() {
 
         <Stack label="With value — clear button appears">
           <div className="max-w-md">
-            <RecipeSearchBar
-              value="chicken pasta"
-              onValueChange={() => {}}
-            />
+            <RecipeSearchBar value="chicken pasta" onValueChange={() => {}} />
           </div>
         </Stack>
 

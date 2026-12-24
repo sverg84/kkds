@@ -1,15 +1,15 @@
-import type { ReactNode } from 'react';
-import { User } from 'lucide-react';
-import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
-import { cn } from '../../lib/utils';
+import type { ReactNode } from "react";
+import { User } from "lucide-react";
+import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
+import { cn } from "../../lib/utils";
 
-export type RecipeAuthorSize = 'default' | 'sm';
+export type RecipeAuthorSize = "default" | "sm";
 
 export interface RecipeAuthorLinkRenderProps {
   href: string;
   className: string;
   children: ReactNode;
-  'data-slot': 'recipe-author-link';
+  "data-slot": "recipe-author-link";
 }
 
 export interface RecipeAuthorProps {
@@ -38,11 +38,11 @@ export interface RecipeAuthorProps {
  * "cher" → "C". Returns `""` for a missing or blank name.
  */
 export function getInitials(name: string | null | undefined): string {
-  return (name ?? '')
+  return (name ?? "")
     .split(/\s+/)
     .filter(Boolean)
     .map((n) => n[0])
-    .join('')
+    .join("")
     .toUpperCase()
     .slice(0, 2);
 }
@@ -73,24 +73,24 @@ export function getInitials(name: string | null | undefined): string {
  */
 export function RecipeAuthor({
   name,
-  fallbackName = 'Unknown cook',
+  fallbackName = "Unknown cook",
   avatarUrl,
   subtitle,
-  size = 'default',
+  size = "default",
   href,
   renderLink,
   className,
 }: RecipeAuthorProps) {
-  const isSm = size === 'sm';
+  const isSm = size === "sm";
   const displayName = name?.trim() || fallbackName;
   const initials = getInitials(name);
 
   const content = (
     <>
       {/* Decorative: the name is visible text, so initials would be read twice. */}
-      <Avatar aria-hidden="true" className={cn(isSm ? 'size-8' : 'size-10')}>
+      <Avatar aria-hidden="true" className={cn(isSm ? "size-8" : "size-10")}>
         {avatarUrl && <AvatarImage src={avatarUrl} alt="" />}
-        <AvatarFallback className={cn(isSm ? 'text-xs' : 'text-sm')}>
+        <AvatarFallback className={cn(isSm ? "text-xs" : "text-sm")}>
           {initials || <User aria-hidden="true" className="size-1/2" />}
         </AvatarFallback>
       </Avatar>
@@ -98,8 +98,8 @@ export function RecipeAuthor({
       <div className="min-w-0">
         <p
           className={cn(
-            'font-medium leading-tight truncate',
-            isSm ? 'text-sm' : 'text-base',
+            "font-medium leading-tight truncate",
+            isSm ? "text-sm" : "text-base",
           )}
         >
           {displayName}
@@ -111,7 +111,7 @@ export function RecipeAuthor({
     </>
   );
 
-  const rowClassName = cn('flex items-center gap-3', className);
+  const rowClassName = cn("flex items-center gap-3", className);
 
   if (!href) {
     return <div className={rowClassName}>{content}</div>;
@@ -119,7 +119,7 @@ export function RecipeAuthor({
 
   const linkClassName = cn(
     rowClassName,
-    'w-fit rounded-md outline-none hover:[&_p:first-child]:underline focus-visible:ring-3 focus-visible:ring-ring/50',
+    "w-fit rounded-md outline-none hover:[&_p:first-child]:underline focus-visible:ring-3 focus-visible:ring-ring/50",
   );
 
   return renderLink ? (
@@ -127,7 +127,7 @@ export function RecipeAuthor({
       href,
       className: linkClassName,
       children: content,
-      'data-slot': 'recipe-author-link',
+      "data-slot": "recipe-author-link",
     })
   ) : (
     <a data-slot="recipe-author-link" href={href} className={linkClassName}>

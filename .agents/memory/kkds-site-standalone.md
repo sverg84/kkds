@@ -6,17 +6,20 @@ description: Key differences between artifacts/kkds-site (standalone docs Vite a
 `artifacts/kkds-site` is the only Vite docs/preview app. `artifacts/kitchenkin-web` (`@sverg84/kkds-web`) is a library built with `theme` + `tsup` + `build:css` — no Vite SPA, no Replit artifact.
 
 **kkds-site vite.config.ts**
+
 - `base: "/"` hardcoded — no `BASE_PATH` env var needed
 - `PORT` is optional: `Number(process.env.PORT ?? "5173")` — no throw if missing
 - No `resolve.alias` block (KKDS components use relative imports, not `@/`)
 
 **kkds-site package.json**
+
 - Name: `@workspace/kkds-site` (required for artifact.toml filter compatibility)
 - No library fields (`exports`, `main`, `module`, `types`, `files`, `peerDependencies`)
 - No `tsup` — consumes `@sverg84/kkds-web` as a workspace dependency
 - `react`/`react-dom` in `dependencies`
 
 **artifact.toml**
+
 - Only `artifacts/kkds-site/.replit-artifact/artifact.toml` exists for deploy
 - `serve = "static"`, `publicDir = "artifacts/kkds-site/dist"`
 - `rewrites: /* → /index.html` for client-side routing

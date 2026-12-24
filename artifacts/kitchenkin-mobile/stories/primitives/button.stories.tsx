@@ -4,7 +4,14 @@ import { Heart, Plus } from "lucide-react-native";
 import { expect, fn, userEvent, within } from "storybook/test";
 import { Button, type ButtonSize, type ButtonVariant } from "../../src";
 
-const VARIANTS: ButtonVariant[] = ["default", "secondary", "outline", "ghost", "destructive", "link"];
+const VARIANTS: ButtonVariant[] = [
+  "default",
+  "secondary",
+  "outline",
+  "ghost",
+  "destructive",
+  "link",
+];
 const SIZES: ButtonSize[] = ["sm", "default", "lg"];
 
 const meta = {
@@ -64,12 +71,16 @@ export const Sizes: Story = {
   ),
 };
 
-export const WithIcon: Story = { args: { icon: Heart, variant: "outline", children: "Favorite" } };
+export const WithIcon: Story = {
+  args: { icon: Heart, variant: "outline", children: "Favorite" },
+};
 
 export const Loading: Story = {
   args: { loading: true },
   play: async ({ canvasElement, args }) => {
-    const button = within(canvasElement).getByRole("button", { name: "Save recipe" });
+    const button = within(canvasElement).getByRole("button", {
+      name: "Save recipe",
+    });
     await expect(button).toHaveAttribute("aria-busy", "true");
     // A busy button ignores pointers too.
     await userEvent.click(button, { pointerEventsCheck: 0 });

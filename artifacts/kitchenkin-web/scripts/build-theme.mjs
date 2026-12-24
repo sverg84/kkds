@@ -159,5 +159,7 @@ export function buildTheme() {
 
 if (import.meta.url === `file://${process.argv[1]}`) {
   buildTheme();
-  process.stdout.write("Generated src/index.css, public/favicon.svg and tokens.json\n");
+  process.stdout.write(
+    "Generated src/index.css, public/favicon.svg and tokens.json\n",
+  );
 }

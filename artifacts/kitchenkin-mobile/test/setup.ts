@@ -11,7 +11,10 @@ jest.mock("lucide-react-native", () => {
       get: (_target, name: string) => {
         if (name === "__esModule") return true;
         const Icon = (props: Record<string, unknown>) =>
-          React.createElement(View, { testID: `icon-${name}`, "aria-hidden": props["aria-hidden"] });
+          React.createElement(View, {
+            testID: `icon-${name}`,
+            "aria-hidden": props["aria-hidden"],
+          });
         Icon.displayName = name;
         return Icon;
       },
@@ -22,8 +25,12 @@ jest.mock("lucide-react-native", () => {
 // Screen reader announcements are recorded, not spoken.
 beforeEach(() => {
   jest.clearAllMocks();
-  jest.spyOn(AccessibilityInfo, "announceForAccessibility").mockImplementation(() => undefined);
-  jest.spyOn(AccessibilityInfo, "sendAccessibilityEvent").mockImplementation(() => undefined);
+  jest
+    .spyOn(AccessibilityInfo, "announceForAccessibility")
+    .mockImplementation(() => undefined);
+  jest
+    .spyOn(AccessibilityInfo, "sendAccessibilityEvent")
+    .mockImplementation(() => undefined);
 });
 
 afterEach(() => {

@@ -10,7 +10,9 @@ const meta = {
   component: Dialog,
   args: { open: false, onOpenChange: () => undefined, title: "Dialog" },
   parameters: {
-    docs: { description: { component: "Dialog, AlertDialog, Select and Avatar." } },
+    docs: {
+      description: { component: "Dialog, AlertDialog, Select and Avatar." },
+    },
   },
 } satisfies Meta<typeof Dialog>;
 
@@ -39,10 +41,14 @@ export const DialogStory: Story = {
   name: "Dialog",
   render: () => <DialogDemo />,
   play: async ({ canvasElement }) => {
-    await userEvent.click(within(canvasElement).getByRole("button", { name: "Share recipe" }));
+    await userEvent.click(
+      within(canvasElement).getByRole("button", { name: "Share recipe" }),
+    );
     const dialog = await screen.findByRole("dialog", { name: "Share recipe" });
     await userEvent.click(within(dialog).getByRole("button", { name: "Done" }));
-    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+    await waitFor(() =>
+      expect(screen.queryByRole("dialog")).not.toBeInTheDocument(),
+    );
   },
 };
 
@@ -70,14 +76,22 @@ export const AlertDialogStory: Story = {
   name: "AlertDialog",
   render: () => <AlertDialogDemo />,
   play: async ({ canvasElement }) => {
-    await userEvent.click(within(canvasElement).getByRole("button", { name: "Delete recipe" }));
-    const dialog = await screen.findByRole("dialog", { name: "Delete this recipe?" });
-    await expect(within(dialog).getByRole("button", { name: "Cancel" })).toBeInTheDocument();
+    await userEvent.click(
+      within(canvasElement).getByRole("button", { name: "Delete recipe" }),
+    );
+    const dialog = await screen.findByRole("dialog", {
+      name: "Delete this recipe?",
+    });
+    await expect(
+      within(dialog).getByRole("button", { name: "Cancel" }),
+    ).toBeInTheDocument();
   },
 };
 
 function SelectDemo() {
-  const [value, setValue] = React.useState<"light" | "dark" | "system">("system");
+  const [value, setValue] = React.useState<"light" | "dark" | "system">(
+    "system",
+  );
   return (
     <View style={{ maxWidth: 320 }}>
       <Select
@@ -98,9 +112,15 @@ export const SelectStory: Story = {
   name: "Select",
   render: () => <SelectDemo />,
   play: async ({ canvasElement }) => {
-    await userEvent.click(within(canvasElement).getByRole("button", { name: "Theme: Match device" }));
+    await userEvent.click(
+      within(canvasElement).getByRole("button", {
+        name: "Theme: Match device",
+      }),
+    );
     await userEvent.click(await screen.findByRole("radio", { name: "Dark" }));
-    await expect(within(canvasElement).getByRole("button", { name: "Theme: Dark" })).toBeInTheDocument();
+    await expect(
+      within(canvasElement).getByRole("button", { name: "Theme: Dark" }),
+    ).toBeInTheDocument();
   },
 };
 

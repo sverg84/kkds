@@ -21,7 +21,12 @@ export interface InputProps extends TextInputProps {
   invalid?: boolean;
 }
 
-function inputStyle(theme: KkdsTheme, focused: boolean, invalid: boolean, disabled: boolean) {
+function inputStyle(
+  theme: KkdsTheme,
+  focused: boolean,
+  invalid: boolean,
+  disabled: boolean,
+) {
   return {
     ...textStyle(theme, "base"),
     color: theme.colors.foreground,
@@ -47,7 +52,10 @@ function inputStyle(theme: KkdsTheme, focused: boolean, invalid: boolean, disabl
  * size (16, so iOS doesn't zoom web views). Name it with `aria-label`, or
  * use `TextField` for a visible label.
  */
-export const Input = React.forwardRef<React.ComponentRef<typeof TextInput>, InputProps>(function Input(
+export const Input = React.forwardRef<
+  React.ComponentRef<typeof TextInput>,
+  InputProps
+>(function Input(
   { invalid = false, editable = true, style, onFocus, onBlur, ...props },
   ref,
 ) {
@@ -75,10 +83,10 @@ export const Input = React.forwardRef<React.ComponentRef<typeof TextInput>, Inpu
 });
 
 /** Textarea: a multi-line Input that grows from 88pt. */
-export const Textarea = React.forwardRef<React.ComponentRef<typeof TextInput>, InputProps>(function Textarea(
-  { style, ...props },
-  ref,
-) {
+export const Textarea = React.forwardRef<
+  React.ComponentRef<typeof TextInput>,
+  InputProps
+>(function Textarea({ style, ...props }, ref) {
   return (
     <Input
       ref={ref}
@@ -111,12 +119,23 @@ export interface FieldProps {
  * `<label for>`, so name the control yourself (`aria-label`); `TextField`
  * does this for text inputs.
  */
-export function Field({ label, description, error, optional, children, style }: FieldProps) {
+export function Field({
+  label,
+  description,
+  error,
+  optional,
+  children,
+  style,
+}: FieldProps) {
   return (
     <View style={[styles.field, style]}>
       <Text size="sm" weight="medium" aria-hidden>
         {label}
-        {optional ? <Text size="sm" tone="muted">{" (optional)"}</Text> : null}
+        {optional ? (
+          <Text size="sm" tone="muted">
+            {" (optional)"}
+          </Text>
+        ) : null}
       </Text>
       {description ? (
         <Text size="sm" tone="muted" aria-hidden>
@@ -133,19 +152,33 @@ export function Field({ label, description, error, optional, children, style }: 
 export function FieldError({ message }: { message?: string | null }) {
   if (!message) return null;
   return (
-    <Text size="sm" tone="destructive" aria-live="polite" accessibilityLiveRegion="polite">
+    <Text
+      size="sm"
+      tone="destructive"
+      aria-live="polite"
+      accessibilityLiveRegion="polite"
+    >
       {message}
     </Text>
   );
 }
 
 /** The hint screen readers read after a field's name: its error, then its description. */
-export function fieldHint(description?: string, error?: string | null): string | undefined {
-  const parts = [error, description].filter((part): part is string => Boolean(part?.trim()));
+export function fieldHint(
+  description?: string,
+  error?: string | null,
+): string | undefined {
+  const parts = [error, description].filter((part): part is string =>
+    Boolean(part?.trim()),
+  );
   if (parts.length === 0) return undefined;
   // "Enter a title." + "Max 80 characters" → "Enter a title. Max 80 characters"
   return parts
-    .map((part, i) => (i < parts.length - 1 && !/[.!?]$/.test(part.trim()) ? `${part.trim()}.` : part.trim()))
+    .map((part, i) =>
+      i < parts.length - 1 && !/[.!?]$/.test(part.trim())
+        ? `${part.trim()}.`
+        : part.trim(),
+    )
     .join(" ");
 }
 
@@ -166,7 +199,10 @@ export interface TextFieldProps extends InputProps {
  * readers: the input is named by `label` and its hint reads the error and
  * description.
  */
-export const TextField = React.forwardRef<React.ComponentRef<typeof TextInput>, TextFieldProps>(function TextField(
+export const TextField = React.forwardRef<
+  React.ComponentRef<typeof TextInput>,
+  TextFieldProps
+>(function TextField(
   { label, description, error, optional, multiline, containerStyle, ...props },
   ref,
 ) {
@@ -237,13 +273,17 @@ export function Checkbox({
           },
         ]}
       >
-        {checked ? <Icon icon={Check} size={14} color="primaryForeground" /> : null}
+        {checked ? (
+          <Icon icon={Check} size={14} color="primaryForeground" />
+        ) : null}
       </View>
       {label ? (
         <Text
           size="base"
           aria-hidden
-          style={checked && strikeThroughWhenChecked ? styles.struck : undefined}
+          style={
+            checked && strikeThroughWhenChecked ? styles.struck : undefined
+          }
           tone={checked && strikeThroughWhenChecked ? "muted" : "default"}
         >
           {label}
@@ -266,7 +306,14 @@ export interface SwitchProps {
 }
 
 /** Switch: the platform switch in KKDS colors, with a visible label. */
-export function Switch({ value, onValueChange, label, description, disabled, style }: SwitchProps) {
+export function Switch({
+  value,
+  onValueChange,
+  label,
+  description,
+  disabled,
+  style,
+}: SwitchProps) {
   const theme = useKkdsTheme();
   return (
     <View style={[styles.switchRow, style]}>
@@ -328,7 +375,10 @@ export function Tabs<V extends string = string>({
       aria-label={ariaLabel}
       style={[
         styles.tabs,
-        { backgroundColor: theme.colors.muted, borderRadius: theme.tokens.radius.lg },
+        {
+          backgroundColor: theme.colors.muted,
+          borderRadius: theme.tokens.radius.lg,
+        },
         style,
       ]}
     >
@@ -344,11 +394,17 @@ export function Tabs<V extends string = string>({
               styles.tab,
               {
                 borderRadius: theme.tokens.radius.md,
-                backgroundColor: selected ? theme.colors.background : "transparent",
+                backgroundColor: selected
+                  ? theme.colors.background
+                  : "transparent",
               },
             ]}
           >
-            <Text size="sm" weight="medium" tone={selected ? "default" : "muted"}>
+            <Text
+              size="sm"
+              weight="medium"
+              tone={selected ? "default" : "muted"}
+            >
               {option.label}
             </Text>
           </Pressable>
@@ -361,7 +417,12 @@ export function Tabs<V extends string = string>({
 const styles = StyleSheet.create({
   textarea: { minHeight: 88, paddingTop: 10 },
   field: { gap: 6 },
-  checkboxRow: { flexDirection: "row", alignItems: "center", gap: 12, minHeight: 44 },
+  checkboxRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 12,
+    minHeight: 44,
+  },
   checkbox: {
     width: 20,
     height: 20,
@@ -370,8 +431,19 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
   struck: { textDecorationLine: "line-through" },
-  switchRow: { flexDirection: "row", alignItems: "center", gap: 12, minHeight: 44 },
+  switchRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 12,
+    minHeight: 44,
+  },
   switchText: { flex: 1, gap: 2 },
   tabs: { flexDirection: "row", padding: 4, gap: 4 },
-  tab: { flex: 1, minHeight: 40, alignItems: "center", justifyContent: "center", paddingHorizontal: 12 },
+  tab: {
+    flex: 1,
+    minHeight: 40,
+    alignItems: "center",
+    justifyContent: "center",
+    paddingHorizontal: 12,
+  },
 });

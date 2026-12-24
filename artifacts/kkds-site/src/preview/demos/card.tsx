@@ -6,7 +6,7 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from '@sverg84/kkds-web';
+} from "@sverg84/kkds-web";
 export function CardDemo() {
   return (
     <Card className="max-w-md">

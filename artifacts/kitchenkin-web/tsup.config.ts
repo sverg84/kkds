@@ -79,7 +79,10 @@ export default defineConfig([
     // RSC-safe subset: no "use client" banner. Local client modules are
     // imported from the main entry instead of inlined (see clientBoundary).
     // theme-script has no imports: build tooling can load it without React.
-    entry: { server: "src/server.ts", "theme-script": "src/lib/theme-script.tsx" },
+    entry: {
+      server: "src/server.ts",
+      "theme-script": "src/lib/theme-script.tsx",
+    },
     esbuildPlugins: [clientBoundary],
   },
 ]);

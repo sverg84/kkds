@@ -1,12 +1,6 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": [
-    "eslint",
-    "typescript",
-    "import",
-    "react",
-    "jsx-a11y"
-  ],
+  "plugins": ["eslint", "typescript", "import", "react", "jsx-a11y"],
   "categories": {
     "correctness": "error"
   },
@@ -98,12 +92,8 @@
     "jsx-a11y/alt-text": [
       "warn",
       {
-        "elements": [
-          "img"
-        ],
-        "img": [
-          "Image"
-        ]
+        "elements": ["img"],
+        "img": ["Image"]
       }
     ],
     "jsx-a11y/aria-props": "warn",

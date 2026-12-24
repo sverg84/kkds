@@ -7,18 +7,23 @@
 ## Design Principles
 
 ### 1. Shared language, platform-specific implementation
+
 The KitchenKin design language — colour, typography, spacing, motion rhythm, component concepts — is defined once and shared across platforms. How those concepts are rendered is each platform's responsibility.
 
 ### 2. One source of truth
+
 `lib/kkds-common/tokens.json` (DTCG-format) is the single authority for every design decision. Build scripts generate platform-appropriate outputs from it: CSS custom properties for the web, a portable TypeScript object for mobile.
 
 ### 3. Avoid premature abstraction
+
 Cross-platform APIs are introduced only when a second platform is ready to consume them. Abstractions added speculatively tend to calcify and constrain both platforms. When in doubt, keep the web implementation concrete and document the concept.
 
 ### 4. Explicit platform boundaries
+
 Browser-specific APIs (`HTMLElement`, `MouseEvent`, `href`, CSS class strings) stay in kkds-web. Native APIs (`StyleSheet`, `Pressable`, `Animated`) stay in kkds-mobile. `kkds-common` accepts neither; its `./react` entry may use React, but no DOM or React Native.
 
 ### 5. The web experience comes first
+
 Mobile support is enabled, not forced. The quality of the web implementation is never compromised to satisfy an abstract cross-platform ideal.
 
 ---
@@ -89,17 +94,17 @@ Mobile support is enabled, not forced. The quality of the web implementation is 
 
 ### `@sverg84/kkds-common` (`lib/kkds-common/`)
 
-| What | Where |
-|---|---|
-| Token source of truth | `tokens.json` (DTCG) |
-| Portable token object | `src/generated/tokens.ts` (generated) |
-| Semantic motion tokens | `src/motion.ts` |
-| Allergen + dietary domain model | `src/types/allergens.ts` |
-| Recipe domain model | `src/types/recipe.ts` |
-| Component contracts | `src/types/components.ts` |
-| Native token numbers (`nativeTokens`) | `src/generated/tokens.ts` (generated) |
-| Editor row model, theme preference | `src/editors.ts`, `src/theme.ts` |
-| Shared behaviour hooks (`./react` entry) | `src/react/` |
+| What                                     | Where                                 |
+| ---------------------------------------- | ------------------------------------- |
+| Token source of truth                    | `tokens.json` (DTCG)                  |
+| Portable token object                    | `src/generated/tokens.ts` (generated) |
+| Semantic motion tokens                   | `src/motion.ts`                       |
+| Allergen + dietary domain model          | `src/types/allergens.ts`              |
+| Recipe domain model                      | `src/types/recipe.ts`                 |
+| Component contracts                      | `src/types/components.ts`             |
+| Native token numbers (`nativeTokens`)    | `src/generated/tokens.ts` (generated) |
+| Editor row model, theme preference       | `src/editors.ts`, `src/theme.ts`      |
+| Shared behaviour hooks (`./react` entry) | `src/react/`                          |
 
 **Must never contain:** React, React Native, DOM types, CSS, Radix, Framer Motion, Reanimated, Next.js. The exception is `src/react/`, the `./react` entry, which may import React (an optional peer dependency) and nothing else on that list.
 
@@ -109,14 +114,14 @@ Mobile support is enabled, not forced. The quality of the web implementation is 
 
 ### `@sverg84/kkds-web` (`artifacts/kitchenkin-web/`)
 
-| What | Where |
-|---|---|
-| Web CSS theme | `src/index.css` (generated from tokens.json) |
-| React components | `src/components/ui/` (Layer 1 — shadcn/ui) |
-| KKDS custom primitives | `src/components/ui/` (Layer 2) |
-| KitchenKin semantic components | `src/components/kkds/` (Layer 3) |
-| Hooks | `src/hooks/` (`useIsMobile`) |
-| Utilities | `src/lib/` (`cn`) |
+| What                           | Where                                        |
+| ------------------------------ | -------------------------------------------- |
+| Web CSS theme                  | `src/index.css` (generated from tokens.json) |
+| React components               | `src/components/ui/` (Layer 1 — shadcn/ui)   |
+| KKDS custom primitives         | `src/components/ui/` (Layer 2)               |
+| KitchenKin semantic components | `src/components/kkds/` (Layer 3)             |
+| Hooks                          | `src/hooks/` (`useIsMobile`)                 |
+| Utilities                      | `src/lib/` (`cn`)                            |
 
 **Depends on:** `@sverg84/kkds-common` (re-exports motion, domain types, contracts).
 
@@ -170,28 +175,28 @@ Governance:
 
 ## Shared vs Platform-Specific
 
-| Concept | Shared in kkds-common | Web only | Mobile only |
-|---|---|---|---|
-| Color tokens (hex) | ✓ | | |
-| Color tokens (CSS HSL vars) | | ✓ | |
-| Typography tokens | ✓ | | |
-| Spacing / radius tokens | ✓ | | |
-| Motion duration + easing | ✓ | | |
-| Semantic motion intents | ✓ | | |
-| Framer Motion variants | | ✓ | |
-| `Animated.timing` via `motionToAnimated` | | | ✓ |
-| Domain types (recipe, allergen) | ✓ | | |
-| Component contracts (interfaces) | ✓ | | |
-| React components | | ✓ | |
-| CSS class utilities (cn, tw) | | ✓ | |
-| React Native StyleSheet | | | ✓ |
-| lucide-react icons | | ✓ | |
-| react-native-svg icons | | | ✓ |
-| Browser hooks (`useIsMobile`) | | ✓ | |
-| Native device hooks | | | ✓ |
-| Radix UI primitives | | ✓ | |
-| Behaviour hooks (repeatable rows, stepper, tags) | ✓ (`./react`) | | |
-| Pressable / Modal primitives | | | ✓ |
+| Concept                                          | Shared in kkds-common | Web only | Mobile only |
+| ------------------------------------------------ | --------------------- | -------- | ----------- |
+| Color tokens (hex)                               | ✓                     |          |             |
+| Color tokens (CSS HSL vars)                      |                       | ✓        |             |
+| Typography tokens                                | ✓                     |          |             |
+| Spacing / radius tokens                          | ✓                     |          |             |
+| Motion duration + easing                         | ✓                     |          |             |
+| Semantic motion intents                          | ✓                     |          |             |
+| Framer Motion variants                           |                       | ✓        |             |
+| `Animated.timing` via `motionToAnimated`         |                       |          | ✓           |
+| Domain types (recipe, allergen)                  | ✓                     |          |             |
+| Component contracts (interfaces)                 | ✓                     |          |             |
+| React components                                 |                       | ✓        |             |
+| CSS class utilities (cn, tw)                     |                       | ✓        |             |
+| React Native StyleSheet                          |                       |          | ✓           |
+| lucide-react icons                               |                       | ✓        |             |
+| react-native-svg icons                           |                       |          | ✓           |
+| Browser hooks (`useIsMobile`)                    |                       | ✓        |             |
+| Native device hooks                              |                       |          | ✓           |
+| Radix UI primitives                              |                       | ✓        |             |
+| Behaviour hooks (repeatable rows, stepper, tags) | ✓ (`./react`)         |          |             |
+| Pressable / Modal primitives                     |                       |          | ✓           |
 
 ---
 

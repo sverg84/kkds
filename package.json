@@ -9,6 +9,8 @@
     "build": "pnpm run typecheck && pnpm --filter @workspace/kkds-site run build",
     "build:vercel": "pnpm run build:libs && pnpm --filter @workspace/kkds-site run build && pnpm --filter @sverg84/kkds-web run build-storybook --output-dir ../kkds-site/dist/storybook && pnpm --filter @sverg84/kkds-mobile run build-storybook --output-dir ../kkds-site/dist/storybook-native",
     "lint": "oxlint .",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
     "test": "pnpm run build:libs && pnpm --filter @sverg84/kkds-common run test && pnpm --filter @sverg84/kkds-web run test && pnpm --filter @sverg84/kkds-mobile run test",
     "test:stories": "pnpm run build:libs && pnpm --filter @sverg84/kkds-web run test:stories && pnpm --filter @sverg84/kkds-mobile run test:stories",
     "storybook": "pnpm --filter @sverg84/kkds-web run storybook",
@@ -21,8 +23,8 @@
   "private": true,
   "devDependencies": {
     "@changesets/cli": "^2.31.1",
+    "oxfmt": "0.84.0",
     "oxlint": "1.99.0",
-    "prettier": "^3.9.6",
     "typescript": "~5.9.3"
   }
 }

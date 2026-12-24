@@ -1,7 +1,12 @@
 import type { Meta, StoryObj } from "@storybook/react-native-web-vite";
 import { View } from "react-native";
 import { expect, fn, userEvent, within } from "storybook/test";
-import { FavoriteButton, Heading, RecipeCard, RecipeCardSkeleton } from "../../src";
+import {
+  FavoriteButton,
+  Heading,
+  RecipeCard,
+  RecipeCardSkeleton,
+} from "../../src";
 import { CARBONARA, CURRY } from "../fixtures";
 
 const meta = {
@@ -42,7 +47,9 @@ export const WithFavorite: Story = {
   args: { action: <FavoriteButton recipeTitle={CARBONARA.title} /> },
   play: async ({ canvasElement, args }) => {
     const canvas = within(canvasElement);
-    const favorite = canvas.getByRole("switch", { name: `Save ${CARBONARA.title} to favorites` });
+    const favorite = canvas.getByRole("switch", {
+      name: `Save ${CARBONARA.title} to favorites`,
+    });
     await userEvent.click(favorite);
     await expect(favorite).toHaveAttribute("aria-checked", "true");
     await expect(args.onPress).not.toHaveBeenCalled();
@@ -51,6 +58,16 @@ export const WithFavorite: Story = {
 
 export const NoPhoto: Story = { args: { ...CURRY, imageUrl: null } };
 
-export const Minimal: Story = { args: { title: "Toast", description: null, tags: [], allergens: [], prepMinutes: null, cookMinutes: null, imageUrl: null } };
+export const Minimal: Story = {
+  args: {
+    title: "Toast",
+    description: null,
+    tags: [],
+    allergens: [],
+    prepMinutes: null,
+    cookMinutes: null,
+    imageUrl: null,
+  },
+};
 
 export const Skeleton: Story = { render: () => <RecipeCardSkeleton /> };

@@ -1,8 +1,5 @@
-import {
-  Label,
-  Switch,
-} from '@sverg84/kkds-web';
-import { Stack } from '../parts';
+import { Label, Switch } from "@sverg84/kkds-web";
+import { Stack } from "../parts";
 
 export function SwitchDemo() {
   return (

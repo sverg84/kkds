@@ -18,8 +18,17 @@ export function RecipeStepsDemo() {
             <RecipeSteps
               title="Instructions"
               steps={[
-                { step: 1, instruction: "Bring a large pot of salted water to the boil and cook the spaghetti until al dente." },
-                { step: 2, instruction: "Fry the guanciale over medium heat until crisp.", tip: "Start in a cold pan so the fat renders slowly." },
+                {
+                  step: 1,
+                  instruction:
+                    "Bring a large pot of salted water to the boil and cook the spaghetti until al dente.",
+                },
+                {
+                  step: 2,
+                  instruction:
+                    "Fry the guanciale over medium heat until crisp.",
+                  tip: "Start in a cold pan so the fat renders slowly.",
+                },
                 "Whisk the yolks with the Pecorino and plenty of pepper.",
                 "Toss the pasta with the guanciale off the heat, then stir in the egg mixture with a splash of pasta water.",
               ]}

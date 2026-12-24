@@ -48,23 +48,30 @@ describe("RecipeCard", () => {
 
   it("names the link with hidden text when there is no id", () => {
     render(<RecipeCard {...recipe} href="/r" />);
-    expect(screen.getByRole("link", { name: "View recipe: Pasta Carbonara" })).toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: "View recipe: Pasta Carbonara" }),
+    ).toBeInTheDocument();
   });
 
   it("treats the photo as decorative and honours headingLevel", () => {
     const { container } = render(<RecipeCard {...recipe} headingLevel={2} />);
     expect(container.querySelector("img")).toHaveAttribute("alt", "");
-    expect(screen.getByRole("heading", { level: 2, name: "Pasta Carbonara" })).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { level: 2, name: "Pasta Carbonara" }),
+    ).toBeInTheDocument();
   });
 
   it("routes dietary tags to DietaryBadge and lists allergens under Contains", () => {
     const { container } = render(<RecipeCard {...recipe} />);
-    expect(container.querySelector("[data-slot=dietary-badge]")).toHaveTextContent("Vegetarian");
+    expect(
+      container.querySelector("[data-slot=dietary-badge]"),
+    ).toHaveTextContent("Vegetarian");
     const contains = screen.getByRole("list", { name: "Contains" });
-    expect(within(contains).getAllByRole("listitem").map((li) => li.textContent)).toEqual([
-      "Dairy",
-      "Eggs",
-    ]);
+    expect(
+      within(contains)
+        .getAllByRole("listitem")
+        .map((li) => li.textContent),
+    ).toEqual(["Dairy", "Eggs"]);
   });
 });
 
@@ -72,7 +79,9 @@ describe("RecipeCardSkeleton", () => {
   it("is a status region with hidden placeholder shapes", async () => {
     const { container } = render(<RecipeCardSkeleton count={3} />);
     expect(screen.getByRole("status")).toHaveTextContent("Loading recipes");
-    expect(container.querySelector("[aria-hidden=true] [data-slot=card]")).not.toBeNull();
+    expect(
+      container.querySelector("[aria-hidden=true] [data-slot=card]"),
+    ).not.toBeNull();
     await expectNoAxeViolations(container);
   });
 });
@@ -80,7 +89,9 @@ describe("RecipeCardSkeleton", () => {
 describe("RecipeImage", () => {
   it("renders an inline placeholder named 'No photo' without fetching", async () => {
     const { container } = render(<RecipeImage alt="Lava cake" />);
-    expect(screen.getByRole("img", { name: "No photo: Lava cake" })).toBeInTheDocument();
+    expect(
+      screen.getByRole("img", { name: "No photo: Lava cake" }),
+    ).toBeInTheDocument();
     expect(container.querySelector("img")).toBeNull();
     await expectNoAxeViolations(container);
   });
@@ -94,9 +105,16 @@ describe("RecipeImage", () => {
 describe("RecipeMetadata", () => {
   it("is a description list pairing labels with values", async () => {
     const { container } = render(
-      <RecipeMetadata prepTime="10 min" cookTime="1 hr" cookDateTime="PT1H" servings={0} />,
+      <RecipeMetadata
+        prepTime="10 min"
+        cookTime="1 hr"
+        cookDateTime="PT1H"
+        servings={0}
+      />,
     );
-    const terms = [...container.querySelectorAll("dt")].map((dt) => dt.textContent?.trim());
+    const terms = [...container.querySelectorAll("dt")].map((dt) =>
+      dt.textContent?.trim(),
+    );
     expect(terms).toEqual(["Prep:", "Cook:", "Servings"]);
     expect(container.querySelector("time")).toHaveAttribute("datetime", "PT1H");
     expect(screen.getByText("0 servings")).toBeInTheDocument();
@@ -113,7 +131,9 @@ describe("RecipeMetadata", () => {
         yieldLabel=" 24 cookies "
       />,
     );
-    const terms = [...container.querySelectorAll("dt")].map((dt) => dt.textContent?.trim());
+    const terms = [...container.querySelectorAll("dt")].map((dt) =>
+      dt.textContent?.trim(),
+    );
     expect(terms).toEqual(["Prep:", "Servings", "Makes"]);
     const time = container.querySelector("time");
     expect(time).toHaveTextContent("1 hr 15 min");
@@ -133,9 +153,9 @@ describe("Allergen and dietary badges", () => {
     );
     expect(screen.getByText("Tree nuts")).toBeInTheDocument();
     expect(screen.getByText("Gluten free")).toBeInTheDocument();
-    container.querySelectorAll("svg").forEach((svg) =>
-      expect(svg).toHaveAttribute("aria-hidden", "true"),
-    );
+    container
+      .querySelectorAll("svg")
+      .forEach((svg) => expect(svg).toHaveAttribute("aria-hidden", "true"));
   });
 
   it("AllergenList is a labelled section that dedupes tags", async () => {
@@ -144,7 +164,9 @@ describe("Allergen and dietary badges", () => {
     );
     const region = screen.getByRole("region", { name: "Contains" });
     expect(within(region).getAllByRole("listitem")).toHaveLength(2);
-    expect(screen.getByRole("heading", { level: 2, name: "Contains" })).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { level: 2, name: "Contains" }),
+    ).toBeInTheDocument();
     await expectNoAxeViolations(container);
   });
 
@@ -160,14 +182,23 @@ describe("RecipeAuthor", () => {
   it("falls back for a missing name and hides the avatar", () => {
     const { container } = render(<RecipeAuthor name={null} />);
     expect(screen.getByText("Unknown cook")).toBeInTheDocument();
-    expect(container.querySelector("[data-slot=avatar]")).toHaveAttribute("aria-hidden", "true");
+    expect(container.querySelector("[data-slot=avatar]")).toHaveAttribute(
+      "aria-hidden",
+      "true",
+    );
   });
 
   it("as a link, is named by the author without the initials", async () => {
     const { container } = render(
-      <RecipeAuthor name="Maria Santos" subtitle="View profile" href="/u/maria" />,
+      <RecipeAuthor
+        name="Maria Santos"
+        subtitle="View profile"
+        href="/u/maria"
+      />,
     );
-    expect(screen.getByRole("link")).toHaveAccessibleName("Maria Santos View profile");
+    expect(screen.getByRole("link")).toHaveAccessibleName(
+      "Maria Santos View profile",
+    );
     await expectNoAxeViolations(container);
   });
 });
@@ -182,7 +213,11 @@ describe("IngredientList", () => {
   it("scales quantities into cook-friendly amounts", () => {
     render(<IngredientList ingredients={ingredients} scale={1.25} />);
     const items = screen.getAllByRole("listitem").map((li) => li.textContent);
-    expect(items).toEqual(["5/8 cup Pecorino", "188 g guanciale", "a pinch salt"]);
+    expect(items).toEqual([
+      "5/8 cup Pecorino",
+      "188 g guanciale",
+      "a pinch salt",
+    ]);
   });
 
   it("groups rows by section under headings one level down, and marks optional rows", async () => {
@@ -193,21 +228,39 @@ describe("IngredientList", () => {
         scale={2}
         ingredients={[
           { id: "a", amount: "1", unit: "tbsp", name: "oil" },
-          { id: "b", amount: "500", unit: "g", name: "flour", section: "For the dough" },
-          { id: "c", amount: "2-3", name: "garlic cloves", note: "grated", section: "For the sauce" },
-          { id: "d", name: "basil", note: "to finish", optional: true, section: "For the sauce" },
+          {
+            id: "b",
+            amount: "500",
+            unit: "g",
+            name: "flour",
+            section: "For the dough",
+          },
+          {
+            id: "c",
+            amount: "2-3",
+            name: "garlic cloves",
+            note: "grated",
+            section: "For the sauce",
+          },
+          {
+            id: "d",
+            name: "basil",
+            note: "to finish",
+            optional: true,
+            section: "For the sauce",
+          },
         ]}
       />,
     );
-    expect(screen.getAllByRole("heading", { level: 3 }).map((h) => h.textContent)).toEqual([
-      "For the dough",
-      "For the sauce",
-    ]);
+    expect(
+      screen.getAllByRole("heading", { level: 3 }).map((h) => h.textContent),
+    ).toEqual(["For the dough", "For the sauce"]);
     const sauce = screen.getByRole("region", { name: "For the sauce" });
-    expect(within(sauce).getAllByRole("listitem").map((li) => li.textContent)).toEqual([
-      "4-6 garlic cloves, grated",
-      "basil, to finish (optional)",
-    ]);
+    expect(
+      within(sauce)
+        .getAllByRole("listitem")
+        .map((li) => li.textContent),
+    ).toEqual(["4-6 garlic cloves, grated", "basil, to finish (optional)"]);
     // The ungrouped row is its own list, before the sections, with no heading.
     expect(screen.getAllByRole("list")).toHaveLength(3);
     expect(screen.getAllByRole("list")[0]).toHaveTextContent("2 tbsp oil");
@@ -216,9 +269,15 @@ describe("IngredientList", () => {
 
   it("checkable rows are checkboxes named by the ingredient", async () => {
     const { container } = render(
-      <IngredientList ingredients={ingredients} title="Ingredients" checkable />,
+      <IngredientList
+        ingredients={ingredients}
+        title="Ingredients"
+        checkable
+      />,
     );
-    expect(screen.getByRole("region", { name: "Ingredients" })).toBeInTheDocument();
+    expect(
+      screen.getByRole("region", { name: "Ingredients" }),
+    ).toBeInTheDocument();
     const box = screen.getByRole("checkbox", { name: "1/2 cup Pecorino" });
     await userEvent.click(box);
     expect(box).toBeChecked();
@@ -231,16 +290,19 @@ describe("RecipeSteps", () => {
     const { container } = render(
       <RecipeSteps
         title="Instructions"
-        steps={["Boil water.", { step: 2, instruction: "Cook pasta.", tip: "Salt the water." }]}
+        steps={[
+          "Boil water.",
+          { step: 2, instruction: "Cook pasta.", tip: "Salt the water." },
+        ]}
       />,
     );
     const list = screen.getByRole("list");
     expect(list.tagName).toBe("OL");
     expect(within(list).getAllByRole("listitem")).toHaveLength(2);
     expect(screen.queryByRole("complementary")).toBeNull();
-    container.querySelectorAll("li > span:first-child").forEach((badge) =>
-      expect(badge).toHaveAttribute("aria-hidden", "true"),
-    );
+    container
+      .querySelectorAll("li > span:first-child")
+      .forEach((badge) => expect(badge).toHaveAttribute("aria-hidden", "true"));
     await expectNoAxeViolations(container);
   });
 });
@@ -283,7 +345,9 @@ describe("domain helpers", () => {
       { name: "e", section: "Sauce" },
       { name: "f", section: "" },
     ]);
-    expect(groups.map((g) => [g.section, g.ingredients.map((i) => i.name)])).toEqual([
+    expect(
+      groups.map((g) => [g.section, g.ingredients.map((i) => i.name)]),
+    ).toEqual([
       [null, ["a"]],
       ["Sauce", ["b", "c"]],
       ["Dough", ["d"]],

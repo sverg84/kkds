@@ -32,10 +32,7 @@ import { cn } from "#lib/utils";
  * parts below take themselves out of the Tab order while hidden; F6 (or
  * tabbing into a visible toast) brings focus in and unhides them.
  */
-function ToastProvider({
-  children,
-  ...props
-}: ToastPrimitive.Provider.Props) {
+function ToastProvider({ children, ...props }: ToastPrimitive.Provider.Props) {
   return (
     <ToastPrimitive.Provider {...props}>
       {children}
@@ -123,7 +120,9 @@ function ToastClose() {
         <button
           {...props}
           tabIndex={
-            rootHidden || isAriaHidden(props["aria-hidden"]) ? -1 : props.tabIndex
+            rootHidden || isAriaHidden(props["aria-hidden"])
+              ? -1
+              : props.tabIndex
           }
         />
       )}

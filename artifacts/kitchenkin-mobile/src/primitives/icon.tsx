@@ -23,7 +23,11 @@ export interface IconProps {
  * A decorative icon in a theme color. Icons are hidden from screen readers;
  * the control or text next to them carries the meaning.
  */
-export function Icon({ icon: IconImpl, size = 16, color = "foreground" }: IconProps) {
+export function Icon({
+  icon: IconImpl,
+  size = 16,
+  color = "foreground",
+}: IconProps) {
   const theme = useKkdsTheme();
   return (
     <IconHidden>
@@ -35,7 +39,9 @@ export function Icon({ icon: IconImpl, size = 16, color = "foreground" }: IconPr
 /** Hides decorative content from iOS, Android and web screen readers. */
 export function IconHidden({ children }: { children: React.ReactNode }) {
   // A wrapper View would change layout; the props go on a fragment's child instead.
-  const child = React.Children.only(children) as React.ReactElement<Record<string, unknown>>;
+  const child = React.Children.only(children) as React.ReactElement<
+    Record<string, unknown>
+  >;
   return React.cloneElement(
     child,
     Platform.OS === "web"

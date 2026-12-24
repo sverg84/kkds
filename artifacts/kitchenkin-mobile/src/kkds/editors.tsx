@@ -8,7 +8,13 @@ import {
   type TextInput,
   type ViewStyle,
 } from "react-native";
-import { ChevronDown, ChevronUp, Heading as HeadingIcon, Plus, Trash2 } from "lucide-react-native";
+import {
+  ChevronDown,
+  ChevronUp,
+  Heading as HeadingIcon,
+  Plus,
+  Trash2,
+} from "lucide-react-native";
 import {
   describeIngredientCount,
   describeIngredientEntryPosition,
@@ -30,7 +36,13 @@ import {
 import { useKkdsTheme } from "../theme/theme";
 import { useAnnounce } from "../primitives/announce";
 import { Button } from "../primitives/button";
-import { Checkbox, FieldError, Input, Textarea, fieldHint } from "../primitives/form";
+import {
+  Checkbox,
+  FieldError,
+  Input,
+  Textarea,
+  fieldHint,
+} from "../primitives/form";
 import { type IconComponent } from "../primitives/icon";
 import { Text } from "../primitives/text";
 
@@ -55,10 +67,15 @@ export interface RepeatableFieldListRow<T> {
    */
   fieldRef: (input: TextInputRef | null) => void;
   /** Props that mark a field invalid and read its message as the hint. */
-  fieldProps: (field: string) => { invalid: boolean; accessibilityHint?: string };
+  fieldProps: (field: string) => {
+    invalid: boolean;
+    accessibilityHint?: string;
+  };
 }
 
-export interface RepeatableFieldAddOption<T> extends RepeatableListAddOption<T> {
+export interface RepeatableFieldAddOption<
+  T,
+> extends RepeatableListAddOption<T> {
   icon?: IconComponent;
 }
 
@@ -174,14 +191,15 @@ export function RepeatableFieldList<T>({
     } else if (focusRequest.target === "field") {
       fieldRefs.current.get(focusRequest.index)?.focus();
     } else {
-      focusForAccessibility(moveRefs.current.get(`${focusRequest.index}-${focusRequest.target}`));
+      focusForAccessibility(
+        moveRefs.current.get(`${focusRequest.index}-${focusRequest.target}`),
+      );
     }
     focusHandled();
   }, [focusRequest, focusHandled]);
 
-  const addButtons: ReadonlyArray<RepeatableFieldAddOption<T> | undefined> = addOptions?.length
-    ? addOptions
-    : [undefined];
+  const addButtons: ReadonlyArray<RepeatableFieldAddOption<T> | undefined> =
+    addOptions?.length ? addOptions : [undefined];
 
   return (
     <View style={[styles.list, style]}>
@@ -198,7 +216,11 @@ export function RepeatableFieldList<T>({
       <View role="list" aria-label={legend} style={styles.rows}>
         {/* oxlint-disable-next-line react/refs -- fieldRef runs when an input mounts, not while rendering */}
         {list.rows.map((row) => (
-          <View key={row.key} role="listitem" style={[styles.row, getRowStyle?.(row.item, row.index)]}>
+          <View
+            key={row.key}
+            role="listitem"
+            style={[styles.row, getRowStyle?.(row.item, row.index)]}
+          >
             <View style={styles.rowBody}>
               {renderItem(row.item, {
                 index: row.index,
@@ -225,7 +247,8 @@ export function RepeatableFieldList<T>({
                 <>
                   <Button
                     ref={(ref) => {
-                      if (ref) moveRefs.current.set(`${row.index}-move-up`, ref);
+                      if (ref)
+                        moveRefs.current.set(`${row.index}-move-up`, ref);
                     }}
                     variant="ghost"
                     size="icon"
@@ -236,7 +259,8 @@ export function RepeatableFieldList<T>({
                   />
                   <Button
                     ref={(ref) => {
-                      if (ref) moveRefs.current.set(`${row.index}-move-down`, ref);
+                      if (ref)
+                        moveRefs.current.set(`${row.index}-move-down`, ref);
                     }}
                     variant="ghost"
                     size="icon"
@@ -279,7 +303,9 @@ export function RepeatableFieldList<T>({
 
 // ─── IngredientEditor ─────────────────────────────────────────────────────────
 
-export interface IngredientEditorProps<T extends IngredientEditorEntry = IngredientEditorItem> {
+export interface IngredientEditorProps<
+  T extends IngredientEditorEntry = IngredientEditorItem,
+> {
   ingredients: readonly T[];
   onIngredientsChange: (ingredients: T[]) => void;
   /** Default: "Ingredients". */
@@ -310,7 +336,9 @@ export interface IngredientEditorProps<T extends IngredientEditorEntry = Ingredi
  * row model as web: convert stored ingredients with
  * `toIngredientEditorEntries` and back with `fromIngredientEditorEntries`.
  */
-export function IngredientEditor<T extends IngredientEditorEntry = IngredientEditorItem>({
+export function IngredientEditor<
+  T extends IngredientEditorEntry = IngredientEditorItem,
+>({
   ingredients,
   onIngredientsChange,
   legend = "Ingredients",
@@ -326,13 +354,21 @@ export function IngredientEditor<T extends IngredientEditorEntry = IngredientEdi
   style,
 }: IngredientEditorProps<T>) {
   const listField = quantityField ?? inferIngredientQuantityField(ingredients);
-  const otherField: IngredientQuantityField = listField === "amount" ? "quantity" : "amount";
-  const ingredientCount = ingredients.filter((item) => !isIngredientSection(item)).length;
-  const createIngredient = () => ({ name: "", [listField]: "", unit: "" }) as unknown as T;
+  const otherField: IngredientQuantityField =
+    listField === "amount" ? "quantity" : "amount";
+  const ingredientCount = ingredients.filter(
+    (item) => !isIngredientSection(item),
+  ).length;
+  const createIngredient = () =>
+    ({ name: "", [listField]: "", unit: "" }) as unknown as T;
   const addOptions: RepeatableFieldAddOption<T>[] | undefined = sections
     ? [
         { label: "Add ingredient", createItem: createIngredient },
-        { label: "Add section", createItem: () => ({ kind: "section", title: "" }) as T, icon: HeadingIcon },
+        {
+          label: "Add section",
+          createItem: () => ({ kind: "section", title: "" }) as T,
+          icon: HeadingIcon,
+        },
       ]
     : undefined;
 
@@ -347,14 +383,20 @@ export function IngredientEditor<T extends IngredientEditorEntry = IngredientEdi
       getKey={getKey}
       getRowErrors={getRowErrors}
       itemNoun="ingredient"
-      describeItem={(item) => (isIngredientSection(item) ? item.title : item.name)}
+      describeItem={(item) =>
+        isIngredientSection(item) ? item.title : item.name
+      }
       getItemLabel={ingredientEntryLabel}
       describePosition={describeIngredientEntryPosition}
       describeCount={describeIngredientCount}
-      canRemoveItem={(item) => isIngredientSection(item) || ingredientCount > minItems}
+      canRemoveItem={(item) =>
+        isIngredientSection(item) || ingredientCount > minItems
+      }
       reorderable={reorderable}
       minItems={minItems}
-      getRowStyle={(item, index) => (isIngredientSection(item) && index > 0 ? styles.sectionGap : undefined)}
+      getRowStyle={(item, index) =>
+        isIngredientSection(item) && index > 0 ? styles.sectionGap : undefined
+      }
       style={style}
       renderItem={(item, row) => {
         if (isIngredientSection(item)) {
@@ -419,7 +461,9 @@ export function IngredientEditor<T extends IngredientEditorEntry = IngredientEdi
                 aria-label={`Optional, ${row.label}`}
                 label="Optional"
                 checked={item.optional ?? false}
-                onCheckedChange={(optional) => row.update({ ...item, optional } as T)}
+                onCheckedChange={(optional) =>
+                  row.update({ ...item, optional } as T)
+                }
               />
             ) : null}
           </View>
@@ -440,7 +484,10 @@ export interface StepEditorProps {
   minItems?: number;
   reorderable?: boolean;
   getKey?: (item: StepEditorItem, index: number) => string | undefined;
-  getRowErrors?: (item: StepEditorItem, index: number) => RepeatableRowErrors | undefined;
+  getRowErrors?: (
+    item: StepEditorItem,
+    index: number,
+  ) => RepeatableRowErrors | undefined;
   style?: StyleProp<ViewStyle>;
 }
 
@@ -475,7 +522,10 @@ export function StepEditor({
         <View style={styles.step}>
           <View
             aria-hidden
-            style={[styles.stepNumber, { backgroundColor: theme.colors.secondary, borderRadius: 14 }]}
+            style={[
+              styles.stepNumber,
+              { backgroundColor: theme.colors.secondary, borderRadius: 14 },
+            ]}
           >
             <Text size="xs" weight="semibold" color="secondaryForeground">
               {row.position}
@@ -511,5 +561,11 @@ const styles = StyleSheet.create({
   amount: { width: 96 },
   unit: { flex: 1 },
   step: { flexDirection: "row", alignItems: "flex-start", gap: 10 },
-  stepNumber: { width: 28, height: 28, alignItems: "center", justifyContent: "center", marginTop: 8 },
+  stepNumber: {
+    width: 28,
+    height: 28,
+    alignItems: "center",
+    justifyContent: "center",
+    marginTop: 8,
+  },
 });

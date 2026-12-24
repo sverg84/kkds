@@ -34,7 +34,8 @@ export function renderSlot<State extends Record<string, unknown>>(
   const stateAttributes: Record<string, string> = {};
   for (const [key, value] of Object.entries(state)) {
     if (value === true) stateAttributes[`data-${key.toLowerCase()}`] = "";
-    else if (value) stateAttributes[`data-${key.toLowerCase()}`] = String(value);
+    else if (value)
+      stateAttributes[`data-${key.toLowerCase()}`] = String(value);
   }
   props = { ...stateAttributes, ...props };
 

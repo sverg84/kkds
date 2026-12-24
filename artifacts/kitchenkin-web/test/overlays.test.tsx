@@ -25,12 +25,15 @@ import { expectNoAxeViolations } from "./axe";
 
 /** Elements a screen reader can't see but the Tab key still reaches. */
 function hiddenTabbables() {
-  return [...document.querySelectorAll<HTMLElement>("[aria-hidden=true]")].flatMap(
-    (hidden) =>
+  return [...document.querySelectorAll<HTMLElement>("[aria-hidden=true]")]
+    .flatMap((hidden) =>
       [hidden, ...hidden.querySelectorAll<HTMLElement>("*")].filter(
         (el) => el.tabIndex >= 0 && !(el as HTMLButtonElement).disabled,
       ),
-  ).map((el) => el.getAttribute("aria-label") ?? el.dataset.slot ?? el.tagName);
+    )
+    .map(
+      (el) => el.getAttribute("aria-label") ?? el.dataset.slot ?? el.tagName,
+    );
 }
 
 describe("Select", () => {
@@ -65,35 +68,37 @@ describe("Combobox", () => {
   it.each([
     ["trigger", { showTrigger: true }],
     ["trigger and clear button", { showClear: true }],
-  ])("keeps the %s out of the Tab order while the popup hides them", async (_name, props) => {
-    render(
-      <>
-        <Label htmlFor="cuisine">Cuisine</Label>
-        <Combobox items={["Italian", "Thai"]} defaultValue="Italian">
-          <ComboboxInput id="cuisine" {...props} />
-          <ComboboxContent>
-            <ComboboxList>
-              {(item: string) => (
-                <ComboboxItem key={item} value={item}>
-                  {item}
-                </ComboboxItem>
-              )}
-            </ComboboxList>
-          </ComboboxContent>
-        </Combobox>
-      </>,
-    );
-    const input = screen.getByRole("combobox", { name: "Cuisine" });
-    await userEvent.click(input);
-    await screen.findByRole("listbox");
-    await waitFor(() =>
-      expect(document.querySelector("[data-slot=input-group-addon]")).toHaveAttribute(
-        "aria-hidden",
-        "true",
-      ),
-    );
-    expect(hiddenTabbables()).toEqual([]);
-  });
+  ])(
+    "keeps the %s out of the Tab order while the popup hides them",
+    async (_name, props) => {
+      render(
+        <>
+          <Label htmlFor="cuisine">Cuisine</Label>
+          <Combobox items={["Italian", "Thai"]} defaultValue="Italian">
+            <ComboboxInput id="cuisine" {...props} />
+            <ComboboxContent>
+              <ComboboxList>
+                {(item: string) => (
+                  <ComboboxItem key={item} value={item}>
+                    {item}
+                  </ComboboxItem>
+                )}
+              </ComboboxList>
+            </ComboboxContent>
+          </Combobox>
+        </>,
+      );
+      const input = screen.getByRole("combobox", { name: "Cuisine" });
+      await userEvent.click(input);
+      await screen.findByRole("listbox");
+      await waitFor(() =>
+        expect(
+          document.querySelector("[data-slot=input-group-addon]"),
+        ).toHaveAttribute("aria-hidden", "true"),
+      );
+      expect(hiddenTabbables()).toEqual([]);
+    },
+  );
 });
 
 describe("Toast", () => {

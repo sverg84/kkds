@@ -1,11 +1,6 @@
-import {
-  Card,
-  CardContent,
-  CardFooter,
-  CardHeader,
-} from '../ui/card';
-import { Skeleton } from '../ui/skeleton';
-import { cn } from '../../lib/utils';
+import { Card, CardContent, CardFooter, CardHeader } from "../ui/card";
+import { Skeleton } from "../ui/skeleton";
+import { cn } from "../../lib/utils";
 
 /**
  * A single skeleton card that matches the RecipeCard layout exactly,

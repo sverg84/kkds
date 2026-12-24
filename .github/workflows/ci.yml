@@ -31,6 +31,9 @@ jobs:
       # Oxlint, over every package (.oxlintrc.json). Needs no build.
       - run: pnpm run lint
 
+      # Oxfmt, over every supported file (.oxfmtrc.json).
+      - run: pnpm run format:check
+
       # Builds kkds-common, kkds-web and kkds-mobile, then typechecks every
       # workspace package.
       - run: pnpm run typecheck

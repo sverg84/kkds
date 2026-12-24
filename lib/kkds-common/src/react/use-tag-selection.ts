@@ -28,10 +28,17 @@ export function useTagSelection({
     defaultValue,
     onChange: onValueChange,
   });
-  const isSelected = useCallback((tag: string) => selected.includes(tag), [selected]);
+  const isSelected = useCallback(
+    (tag: string) => selected.includes(tag),
+    [selected],
+  );
   const toggle = useCallback(
     (tag: string) =>
-      setSelected(selected.includes(tag) ? selected.filter((t) => t !== tag) : [...selected, tag]),
+      setSelected(
+        selected.includes(tag)
+          ? selected.filter((t) => t !== tag)
+          : [...selected, tag],
+      ),
     [selected, setSelected],
   );
   return { selected, isSelected, toggle, setSelected };

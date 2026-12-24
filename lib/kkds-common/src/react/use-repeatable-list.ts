@@ -3,7 +3,9 @@ import { createRowId } from "../editors";
 import { useAnnouncement, type Announcement } from "./use-announcement";
 
 /** Error messages for one row, keyed by field name (e.g. `{ name: "Enter an ingredient." }`). */
-export type RepeatableRowErrors = Partial<Record<string, string | null | undefined>>;
+export type RepeatableRowErrors = Partial<
+  Record<string, string | null | undefined>
+>;
 
 /** One Add action of a list with several kinds of row. */
 export interface RepeatableListAddOption<T> {
@@ -120,7 +122,8 @@ function capitalize(text: string): string {
 function useInternalKeys(length: number) {
   const keys = useRef<string[]>([]);
   /* oxlint-disable react/refs -- repeating this render gives the same keys */
-  if (keys.current.length > length) keys.current = keys.current.slice(0, length);
+  if (keys.current.length > length)
+    keys.current = keys.current.slice(0, length);
   while (keys.current.length < length) keys.current.push(createRowId());
   /* oxlint-enable react/refs */
   return keys;
@@ -154,10 +157,13 @@ export function useRepeatableList<T>({
   const plural = itemNounPlural ?? `${itemNoun}s`;
   const countText =
     describeCount ??
-    ((list: readonly T[]) => `${list.length} ${list.length === 1 ? itemNoun : plural}`);
+    ((list: readonly T[]) =>
+      `${list.length} ${list.length === 1 ? itemNoun : plural}`);
   const positionText = describePosition ?? getItemLabel;
   const internalKeys = useInternalKeys(items.length);
-  const [pendingFocus, setPendingFocus] = useState<PendingFocus<T> | null>(null);
+  const [pendingFocus, setPendingFocus] = useState<PendingFocus<T> | null>(
+    null,
+  );
   const [announcement, announce] = useAnnouncement();
 
   const add = (option?: RepeatableListAddOption<T>) => {
@@ -167,7 +173,11 @@ export function useRepeatableList<T>({
     internalKeys.current = [...internalKeys.current, createRowId()];
     if (onAdd) onAdd(item);
     else onItemsChange?.(next);
-    setPendingFocus({ index: items.length, target: "field", length: next.length });
+    setPendingFocus({
+      index: items.length,
+      target: "field",
+      length: next.length,
+    });
     announce(`${capitalize(getItemLabel(item, items.length, next))} added`);
   };
 
@@ -225,7 +235,9 @@ export function useRepeatableList<T>({
     const detail = describeItem?.(item)?.trim();
     const suffix = detail ? `: ${detail}` : "";
     const errors: Record<string, string> = {};
-    for (const [field, message] of Object.entries(getRowErrors?.(item, index) ?? {})) {
+    for (const [field, message] of Object.entries(
+      getRowErrors?.(item, index) ?? {},
+    )) {
       if (message) errors[field] = message;
     }
     return {
@@ -235,13 +247,16 @@ export function useRepeatableList<T>({
       key: getKey?.(item, index) ?? internalKeys.current[index]!,
       label,
       errors,
-      canRemove: canRemoveItem ? canRemoveItem(item, index, items) : items.length > minItems,
+      canRemove: canRemoveItem
+        ? canRemoveItem(item, index, items)
+        : items.length > minItems,
       canMoveUp: canReorder && index > 0,
       canMoveDown: canReorder && index < items.length - 1,
       removeLabel: `Remove ${label}${suffix}`,
       moveUpLabel: `Move ${label} up${suffix}`,
       moveDownLabel: `Move ${label} down${suffix}`,
-      update: (nextItem) => onItemsChange?.(items.map((it, i) => (i === index ? nextItem : it))),
+      update: (nextItem) =>
+        onItemsChange?.(items.map((it, i) => (i === index ? nextItem : it))),
       remove: () => removeAt(index),
       moveUp: () => move(index, "up"),
       moveDown: () => move(index, "down"),

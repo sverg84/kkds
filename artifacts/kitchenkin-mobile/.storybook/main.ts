@@ -11,7 +11,11 @@ import type { StorybookConfig } from "@storybook/react-native-web-vite";
 const config: StorybookConfig = {
   framework: "@storybook/react-native-web-vite",
   stories: ["../stories/**/*.mdx", "../stories/**/*.stories.tsx"],
-  addons: ["@storybook/addon-docs", "@storybook/addon-a11y", "@storybook/addon-vitest"],
+  addons: [
+    "@storybook/addon-docs",
+    "@storybook/addon-a11y",
+    "@storybook/addon-vitest",
+  ],
   typescript: {
     reactDocgen: "react-docgen-typescript",
     reactDocgenTypescriptOptions: {
@@ -19,7 +23,8 @@ const config: StorybookConfig = {
       shouldExtractLiteralValuesFromEnum: true,
       shouldRemoveUndefinedFromOptional: true,
       // Keep React Native's View/Text props out of the tables.
-      propFilter: (prop) => !prop.parent || !/node_modules/.test(prop.parent.fileName),
+      propFilter: (prop) =>
+        !prop.parent || !/node_modules/.test(prop.parent.fileName),
     },
   },
   async viteFinal(config) {

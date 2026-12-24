@@ -15,15 +15,24 @@ const CLIENT_DIRECTIVE = /^\s*["']use client["']/;
 // of Base UI's useRender, which merges refs with useRef.
 const CLIENT_ONLY_CALL =
   /\b(useState|useReducer|useEffect|useLayoutEffect|useInsertionEffect|useRef|useContext|createContext|useImperativeHandle|useSyncExternalStore|useTransition|useOptimistic|useActionState|useDeferredValue|useRender)\s*[(<]/;
-const VALUE_IMPORT_OF_USE_RENDER = /import\s+\{[^}]*\buseRender\b[^}]*\}\s+from\s+["']@base-ui\/react\/use-render["']/;
+const VALUE_IMPORT_OF_USE_RENDER =
+  /import\s+\{[^}]*\buseRender\b[^}]*\}\s+from\s+["']@base-ui\/react\/use-render["']/;
 
 function resolveLocal(from: string, specifier: string): string {
   // "#lib/utils" → src/lib/utils (tsconfig paths); "./x" → relative.
   const base = specifier.startsWith("#")
     ? resolve(src, specifier.slice(1))
     : resolve(dirname(from), specifier);
-  const candidates = [`${base}.ts`, `${base}.tsx`, `${base}/index.ts`, `${base}/index.tsx`, base];
-  const found = candidates.find((path) => existsSync(path) && statSync(path).isFile());
+  const candidates = [
+    `${base}.ts`,
+    `${base}.tsx`,
+    `${base}/index.ts`,
+    `${base}/index.tsx`,
+    base,
+  ];
+  const found = candidates.find(
+    (path) => existsSync(path) && statSync(path).isFile(),
+  );
   if (!found) throw new Error(`Cannot resolve ${specifier} from ${from}`);
   return found;
 }
@@ -42,7 +51,9 @@ function serverGraph(entry: string) {
       continue;
     }
     serverModules.add(file);
-    for (const match of code.matchAll(/(?:import|export)\s+(?!type\b)[^"';]*?from\s+["']([.#][^"']+)["']/g)) {
+    for (const match of code.matchAll(
+      /(?:import|export)\s+(?!type\b)[^"';]*?from\s+["']([.#][^"']+)["']/g,
+    )) {
       queue.push(resolveLocal(file, match[1]));
     }
   }
@@ -53,18 +64,26 @@ const stripComments = (code: string) =>
   code.replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[^:])\/\/.*$/gm, "$1");
 
 describe("@sverg84/kkds-web/server", () => {
-  const { serverModules, clientBoundaries } = serverGraph(resolve(src, "server.ts"));
+  const { serverModules, clientBoundaries } = serverGraph(
+    resolve(src, "server.ts"),
+  );
 
   it("reaches only modules without client-only React APIs", () => {
     const offenders = [...serverModules].flatMap((file) => {
       const code = stripComments(readFileSync(file, "utf8"));
-      const hit = code.match(CLIENT_ONLY_CALL)?.[0] ?? code.match(VALUE_IMPORT_OF_USE_RENDER)?.[0];
+      const hit =
+        code.match(CLIENT_ONLY_CALL)?.[0] ??
+        code.match(VALUE_IMPORT_OF_USE_RENDER)?.[0];
       return hit ? [`${file.replace(`${root}/`, "")}: ${hit}`] : [];
     });
     expect(offenders).toEqual([]);
     // Sanity: the walk found the composites and stopped at client primitives.
-    expect([...serverModules].some((f) => f.endsWith("recipe-card.tsx"))).toBe(true);
-    expect([...clientBoundaries].some((f) => f.endsWith("checkbox.tsx"))).toBe(true);
+    expect([...serverModules].some((f) => f.endsWith("recipe-card.tsx"))).toBe(
+      true,
+    );
+    expect([...clientBoundaries].some((f) => f.endsWith("checkbox.tsx"))).toBe(
+      true,
+    );
   });
 
   it("exports a subset of the main entry, and is declared in package.json", () => {
@@ -102,7 +121,9 @@ describe("@sverg84/kkds-web/server", () => {
           id="1"
           title="Carbonara"
           href="/r/1"
-          renderLink={({ href, ...props }) => <a href={href} data-router-link="" {...props} />}
+          renderLink={({ href, ...props }) => (
+            <a href={href} data-router-link="" {...props} />
+          )}
         />
         <Card>
           <CardTitle render={<h2 />}>Card heading</CardTitle>
@@ -113,16 +134,19 @@ describe("@sverg84/kkds-web/server", () => {
         </Empty>
       </>,
     );
-    expect(screen.getByRole("link", { name: "Carbonara" })).toHaveAttribute("data-router-link");
-    expect(screen.getByRole("heading", { level: 2, name: "Card heading" })).toHaveAttribute(
-      "data-slot",
-      "card-title",
+    expect(screen.getByRole("link", { name: "Carbonara" })).toHaveAttribute(
+      "data-router-link",
     );
-    expect(screen.getByText("New")).toHaveAttribute("data-variant", "secondary");
-    expect(screen.getByRole("heading", { name: "Nothing here" })).toHaveAttribute(
-      "data-slot",
-      "empty-title",
+    expect(
+      screen.getByRole("heading", { level: 2, name: "Card heading" }),
+    ).toHaveAttribute("data-slot", "card-title");
+    expect(screen.getByText("New")).toHaveAttribute(
+      "data-variant",
+      "secondary",
     );
+    expect(
+      screen.getByRole("heading", { name: "Nothing here" }),
+    ).toHaveAttribute("data-slot", "empty-title");
     await expectNoAxeViolations(container);
   });
 });

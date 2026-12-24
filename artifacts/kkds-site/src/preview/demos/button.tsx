@@ -1,6 +1,6 @@
-import { ArrowRight, Mail } from 'lucide-react';
-import { Button, ButtonLink } from '@sverg84/kkds-web';
-import { Row } from '../parts';
+import { ArrowRight, Mail } from "lucide-react";
+import { Button, ButtonLink } from "@sverg84/kkds-web";
+import { Row } from "../parts";
 
 export function ButtonDemo() {
   return (
@@ -36,11 +36,11 @@ export function ButtonDemo() {
         </ButtonLink>
       </Row>
       <p className="text-sm text-muted-foreground">
-        For navigation, use <code>ButtonLink</code>: it renders a real link (announced as a
-        link, opened with Enter) with button styling. Pass{' '}
-        <code>{'render={<NextLink href="…" />}'}</code> for client-side routing. Don&apos;t
-        use <code>{'<Button render={<a />}>'}</code>: Base UI gives it{' '}
-        <code>role="button"</code>, and Button warns in development.
+        For navigation, use <code>ButtonLink</code>: it renders a real link
+        (announced as a link, opened with Enter) with button styling. Pass{" "}
+        <code>{'render={<NextLink href="…" />}'}</code> for client-side routing.
+        Don&apos;t use <code>{"<Button render={<a />}>"}</code>: Base UI gives
+        it <code>role="button"</code>, and Button warns in development.
       </p>
       <Row label="States">
         <Button disabled>Disabled</Button>

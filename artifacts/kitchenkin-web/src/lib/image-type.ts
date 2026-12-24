@@ -18,7 +18,16 @@ export const IMAGE_SIGNATURE_BYTES = 64;
 const ascii = (bytes: Uint8Array, start: number, length: number) =>
   String.fromCharCode(...bytes.subarray(start, start + length));
 
-const HEIC_BRANDS = new Set(["heic", "heix", "hevc", "hevx", "heim", "heis", "mif1", "msf1"]);
+const HEIC_BRANDS = new Set([
+  "heic",
+  "heix",
+  "hevc",
+  "hevx",
+  "heim",
+  "heis",
+  "mif1",
+  "msf1",
+]);
 const AVIF_BRANDS = new Set(["avif", "avis"]);
 
 /** The image format in `bytes` (a file's start), or `null` if it isn't one ImageDropzone knows. */
@@ -29,8 +38,10 @@ export function detectImageFormat(bytes: Uint8Array): ImageFormat | null {
 
   if (at(0, 0xff, 0xd8, 0xff)) return "image/jpeg";
   if (at(0, 0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a)) return "image/png";
-  if (ascii(bytes, 0, 6) === "GIF87a" || ascii(bytes, 0, 6) === "GIF89a") return "image/gif";
-  if (ascii(bytes, 0, 4) === "RIFF" && ascii(bytes, 8, 4) === "WEBP") return "image/webp";
+  if (ascii(bytes, 0, 6) === "GIF87a" || ascii(bytes, 0, 6) === "GIF89a")
+    return "image/gif";
+  if (ascii(bytes, 0, 4) === "RIFF" && ascii(bytes, 8, 4) === "WEBP")
+    return "image/webp";
   // "BM", reserved zeros, then a known DIB header size: "BM" alone is too
   // easy to hit with text.
   if (
@@ -48,7 +59,8 @@ export function detectImageFormat(bytes: Uint8Array): ImageFormat | null {
   if (ascii(bytes, 4, 4) === "ftyp") {
     const boxEnd = Math.min(
       bytes.length,
-      ((bytes[0]! << 24) | (bytes[1]! << 16) | (bytes[2]! << 8) | bytes[3]!) >>> 0,
+      ((bytes[0]! << 24) | (bytes[1]! << 16) | (bytes[2]! << 8) | bytes[3]!) >>>
+        0,
     );
     const brands = [ascii(bytes, 8, 4)];
     for (let i = 16; i + 4 <= boxEnd; i += 4) brands.push(ascii(bytes, i, 4));

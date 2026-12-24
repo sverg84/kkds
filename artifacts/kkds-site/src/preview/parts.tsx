@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { ReactNode } from "react";
 
 export function Row({
   label,
@@ -41,7 +41,7 @@ export function Stack({
 export function Guidelines({
   items,
 }: {
-  items: Array<{ kind: 'do' | 'dont'; text: string }>;
+  items: Array<{ kind: "do" | "dont"; text: string }>;
 }) {
   return (
     <ul className="space-y-2 text-sm">
@@ -49,10 +49,10 @@ export function Guidelines({
         <li key={`${item.kind}-${item.text}`} className="flex gap-3">
           <span
             className={`shrink-0 font-medium ${
-              item.kind === 'do' ? 'text-primary' : 'text-destructive'
+              item.kind === "do" ? "text-primary" : "text-destructive"
             }`}
           >
-            {item.kind === 'do' ? 'Do' : "Don't"}
+            {item.kind === "do" ? "Do" : "Don't"}
           </span>
           <span className="text-muted-foreground">{item.text}</span>
         </li>
@@ -98,8 +98,12 @@ export function DocBlock({
           <ul className="space-y-1.5">
             {whenToUse.map((item) => (
               <li key={item} className="flex gap-2">
-                <span className="shrink-0 text-primary font-semibold leading-snug mt-px">✓</span>
-                <span className="text-muted-foreground leading-snug">{item}</span>
+                <span className="shrink-0 text-primary font-semibold leading-snug mt-px">
+                  ✓
+                </span>
+                <span className="text-muted-foreground leading-snug">
+                  {item}
+                </span>
               </li>
             ))}
           </ul>
@@ -111,8 +115,12 @@ export function DocBlock({
           <ul className="space-y-1.5">
             {whenNotToUse.map((item) => (
               <li key={item} className="flex gap-2">
-                <span className="shrink-0 text-destructive font-semibold leading-snug mt-px">✗</span>
-                <span className="text-muted-foreground leading-snug">{item}</span>
+                <span className="shrink-0 text-destructive font-semibold leading-snug mt-px">
+                  ✗
+                </span>
+                <span className="text-muted-foreground leading-snug">
+                  {item}
+                </span>
               </li>
             ))}
           </ul>

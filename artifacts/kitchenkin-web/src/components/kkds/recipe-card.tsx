@@ -127,9 +127,7 @@ export function RecipeCard({
 
   // One naming strategy: label by the visible title when we can reference it,
   // otherwise use visually hidden link text. Never both.
-  const linkAccessibilityProps = titleId
-    ? { "aria-labelledby": titleId }
-    : {};
+  const linkAccessibilityProps = titleId ? { "aria-labelledby": titleId } : {};
 
   const linkChildren = titleId ? null : (
     <span className="sr-only">{linkLabel}</span>

@@ -9,14 +9,27 @@ declare const __KKDS_STORY_THEME__: ResolvedTheme | undefined;
 const initialTheme: ResolvedTheme =
   typeof __KKDS_STORY_THEME__ === "undefined" ? "light" : __KKDS_STORY_THEME__;
 
-function Canvas({ children, bare }: { children: React.ReactNode; bare: boolean }) {
+function Canvas({
+  children,
+  bare,
+}: {
+  children: React.ReactNode;
+  bare: boolean;
+}) {
   const theme = useKkdsTheme();
   React.useEffect(() => {
     // Modal content renders outside this view, on the page background.
     document.body.style.backgroundColor = theme.colors.background;
   }, [theme.colors.background]);
   return (
-    <View style={{ flex: 1, minHeight: "100%", padding: bare ? 0 : 24, backgroundColor: theme.colors.background }}>
+    <View
+      style={{
+        flex: 1,
+        minHeight: "100%",
+        padding: bare ? 0 : 24,
+        backgroundColor: theme.colors.background,
+      }}
+    >
       {children}
     </View>
   );
@@ -24,7 +37,9 @@ function Canvas({ children, bare }: { children: React.ReactNode; bare: boolean }
 
 const withTheme: Decorator = (Story, context) => {
   const preference = (context.globals.theme ?? initialTheme) as ResolvedTheme;
-  const bare = Boolean((context.parameters.kkds as { bare?: boolean } | undefined)?.bare);
+  const bare = Boolean(
+    (context.parameters.kkds as { bare?: boolean } | undefined)?.bare,
+  );
   return (
     <KkdsThemeProvider preference={preference}>
       <Canvas bare={bare}>
@@ -62,7 +77,14 @@ const preview: Preview = {
       options: {
         runOnly: {
           type: "tag",
-          values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"],
+          values: [
+            "wcag2a",
+            "wcag2aa",
+            "wcag21a",
+            "wcag21aa",
+            "wcag22aa",
+            "best-practice",
+          ],
         },
         rules: {
           // Stories render components outside page landmarks.
@@ -72,7 +94,11 @@ const preview: Preview = {
     },
     viewport: {
       options: {
-        phone: { name: "Phone (390)", styles: { width: "390px", height: "844px" }, type: "mobile" },
+        phone: {
+          name: "Phone (390)",
+          styles: { width: "390px", height: "844px" },
+          type: "mobile",
+        },
       },
     },
     options: {

@@ -67,11 +67,9 @@ export function LoadingEmptyPattern() {
         <div className="space-y-3">
           <p className="text-xs text-muted-foreground">
             <strong className="text-foreground">Loading state.</strong>{" "}
-            RecipeCardSkeleton count matches the page size (6). It is its
-            own polite{" "}
-            <code className="rounded bg-muted px-1 py-0.5">
-              role="status"
-            </code>{" "}
+            RecipeCardSkeleton count matches the page size (6). It is its own
+            polite{" "}
+            <code className="rounded bg-muted px-1 py-0.5">role="status"</code>{" "}
             region, so no extra wrapper is needed.
           </p>
           <RecipeCardSkeleton count={6} />

@@ -1,7 +1,7 @@
-import { useId, type ReactNode } from 'react';
-import { normalizeTagKey } from '@sverg84/kkds-common';
-import { AllergenBadge } from './allergen-badge';
-import { cn } from '../../lib/utils';
+import { useId, type ReactNode } from "react";
+import { normalizeTagKey } from "@sverg84/kkds-common";
+import { AllergenBadge } from "./allergen-badge";
+import { cn } from "../../lib/utils";
 
 export type AllergenListHeadingLevel = 2 | 3 | 4 | 5 | 6;
 
@@ -15,7 +15,7 @@ export interface AllergenListProps {
    * - `inline`: just the badge list, named by `title` for screen readers. For
    *   compact surfaces such as `RecipeCard`.
    */
-  variant?: 'section' | 'inline';
+  variant?: "section" | "inline";
   /** Heading level for `variant="section"`. Default: 3. */
   headingLevel?: AllergenListHeadingLevel;
   /**
@@ -43,8 +43,8 @@ export interface AllergenListProps {
  */
 export function AllergenList({
   allergens,
-  title = 'Contains',
-  variant = 'section',
+  title = "Contains",
+  variant = "section",
   headingLevel = 3,
   emptyText,
   className,
@@ -59,7 +59,7 @@ export function AllergenList({
     unique.length > 0 ? (
       <ul
         className="flex flex-wrap gap-1.5"
-        aria-label={variant === 'inline' ? title : undefined}
+        aria-label={variant === "inline" ? title : undefined}
       >
         {unique.map((allergen) => (
           <li key={normalizeTagKey(allergen)}>
@@ -73,7 +73,7 @@ export function AllergenList({
 
   if (!list) return null;
 
-  if (variant === 'inline') {
+  if (variant === "inline") {
     return (
       <div data-slot="allergen-list" className={className}>
         {list}
@@ -87,7 +87,7 @@ export function AllergenList({
     <section
       data-slot="allergen-list"
       aria-labelledby={headingId}
-      className={cn('space-y-1.5', className)}
+      className={cn("space-y-1.5", className)}
     >
       <Heading
         id={headingId}

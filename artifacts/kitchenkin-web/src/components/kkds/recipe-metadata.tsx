@@ -1,6 +1,6 @@
-import { CookingPot, Flame, Timer, Users } from 'lucide-react';
-import { formatDuration, toIsoDuration } from '@sverg84/kkds-common';
-import { cn } from '../../lib/utils';
+import { CookingPot, Flame, Timer, Users } from "lucide-react";
+import { formatDuration, toIsoDuration } from "@sverg84/kkds-common";
+import { cn } from "../../lib/utils";
 
 export interface RecipeMetadataProps {
   /** Preparation time label, e.g. "15 min". */
@@ -83,14 +83,14 @@ export function RecipeMetadata({
     cookDateTimeProp,
   );
   const yieldText = yieldLabel?.trim();
-  const hasServings = servings != null && servings !== '';
+  const hasServings = servings != null && servings !== "";
   if (!prepTime && !cookTime && !hasServings && !yieldText) return null;
 
   return (
     <dl
       data-slot="recipe-metadata"
       className={cn(
-        'flex flex-wrap items-center gap-4 text-sm text-muted-foreground',
+        "flex flex-wrap items-center gap-4 text-sm text-muted-foreground",
         className,
       )}
     >
@@ -131,8 +131,8 @@ export function RecipeMetadata({
             <span className="sr-only">Servings</span>
           </dt>
           <dd>
-            {typeof servings === 'number'
-              ? `${servings} ${servings === 1 ? 'serving' : 'servings'}`
+            {typeof servings === "number"
+              ? `${servings} ${servings === 1 ? "serving" : "servings"}`
               : servings}
           </dd>
         </div>

@@ -1,5 +1,5 @@
-import { Avatar, AvatarFallback, AvatarImage } from '@sverg84/kkds-web';
-import { Row } from '../parts';
+import { Avatar, AvatarFallback, AvatarImage } from "@sverg84/kkds-web";
+import { Row } from "../parts";
 
 export function AvatarDemo() {
   return (

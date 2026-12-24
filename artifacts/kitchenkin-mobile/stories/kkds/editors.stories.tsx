@@ -31,7 +31,9 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 function IngredientsDemo() {
-  const [entries, setEntries] = React.useState<IngredientEditorEntry[]>(() => toIngredientEditorEntries(INGREDIENTS));
+  const [entries, setEntries] = React.useState<IngredientEditorEntry[]>(() =>
+    toIngredientEditorEntries(INGREDIENTS),
+  );
   return (
     <View style={{ maxWidth: 480 }}>
       <IngredientEditor<IngredientEditorEntry>
@@ -50,10 +52,18 @@ export const Ingredients: Story = {
   render: () => <IngredientsDemo />,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await userEvent.click(canvas.getByRole("button", { name: "Add ingredient" }));
-    await expect(canvas.getByLabelText("Name, ingredient 6")).toBeInTheDocument();
-    await userEvent.click(canvas.getByRole("button", { name: "Move ingredient 1 down: spaghetti" }));
-    await expect(canvas.getByLabelText("Name, ingredient 2")).toHaveValue("spaghetti");
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Add ingredient" }),
+    );
+    await expect(
+      canvas.getByLabelText("Name, ingredient 6"),
+    ).toBeInTheDocument();
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Move ingredient 1 down: spaghetti" }),
+    );
+    await expect(canvas.getByLabelText("Name, ingredient 2")).toHaveValue(
+      "spaghetti",
+    );
   },
 };
 
@@ -72,7 +82,9 @@ export const Steps: Story = {
   render: () => <StepsDemo />,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await userEvent.click(canvas.getByRole("button", { name: /^Remove step 1/ }));
+    await userEvent.click(
+      canvas.getByRole("button", { name: /^Remove step 1/ }),
+    );
     await expect(canvas.getAllByLabelText(/^Step \d$/)).toHaveLength(3);
   },
 };
@@ -96,8 +108,12 @@ export const Photo: Story = {
   render: () => <PhotoDemo initial={null} />,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await userEvent.click(canvas.getByRole("button", { name: "Choose photo from library" }));
-    await expect(canvas.getByRole("button", { name: "Remove photo" })).toBeInTheDocument();
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Choose photo from library" }),
+    );
+    await expect(
+      canvas.getByRole("button", { name: "Remove photo" }),
+    ).toBeInTheDocument();
   },
 };
 

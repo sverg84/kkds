@@ -39,10 +39,18 @@ export function FavoriteButtonDemo() {
             showLabel
             onPressedChange={() => fakeSave(false)}
           />
-          <FavoriteButton recipeTitle="Mango Avocado Salad" showLabel defaultPressed size="default" />
+          <FavoriteButton
+            recipeTitle="Mango Avocado Salad"
+            showLabel
+            defaultPressed
+            size="default"
+          />
         </Row>
         <Row label="Icon only (default)">
-          <FavoriteButton recipeTitle="Pasta Carbonara" onPressedChange={() => fakeSave(false)} />
+          <FavoriteButton
+            recipeTitle="Pasta Carbonara"
+            onPressedChange={() => fakeSave(false)}
+          />
           <FavoriteButton recipeTitle="Mango Avocado Salad" defaultPressed />
           <FavoriteButton
             recipeTitle="Lava Cake"

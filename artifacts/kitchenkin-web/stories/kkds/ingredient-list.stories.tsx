@@ -58,12 +58,44 @@ const WITH_NOTES: RecipeIngredient[] = [
 /** A two-part recipe, as KitchenKin stores it: a `section` on each row. */
 const SECTIONED: RecipeIngredient[] = [
   { id: "s1", amount: "1", unit: "tbsp", name: "olive oil" },
-  { id: "s2", amount: "500", unit: "g", name: "bread flour", section: "For the dough" },
-  { id: "s3", amount: "325", unit: "mL", name: "water", note: "lukewarm", section: "For the dough" },
+  {
+    id: "s2",
+    amount: "500",
+    unit: "g",
+    name: "bread flour",
+    section: "For the dough",
+  },
+  {
+    id: "s3",
+    amount: "325",
+    unit: "mL",
+    name: "water",
+    note: "lukewarm",
+    section: "For the dough",
+  },
   { id: "s4", amount: "10", unit: "g", name: "salt", section: "For the dough" },
-  { id: "s5", amount: "1", unit: "can", name: "crushed tomatoes", section: "For the sauce" },
-  { id: "s6", amount: "2-3", name: "garlic cloves", note: "grated", section: "For the sauce" },
-  { id: "s7", amount: null, name: "basil leaves", note: "to finish", optional: true, section: "For the sauce" },
+  {
+    id: "s5",
+    amount: "1",
+    unit: "can",
+    name: "crushed tomatoes",
+    section: "For the sauce",
+  },
+  {
+    id: "s6",
+    amount: "2-3",
+    name: "garlic cloves",
+    note: "grated",
+    section: "For the sauce",
+  },
+  {
+    id: "s7",
+    amount: null,
+    name: "basil leaves",
+    note: "to finish",
+    optional: true,
+    section: "For the sauce",
+  },
 ];
 
 const meta = {
@@ -185,7 +217,9 @@ export const Sections: Story = {
       canvas.getByRole("region", { name: "For the sauce" }),
     ).toBeInTheDocument();
     await expect(canvas.getAllByRole("list")).toHaveLength(3);
-    await expect(canvas.getByText("(optional)", { exact: false })).toBeVisible();
+    await expect(
+      canvas.getByText("(optional)", { exact: false }),
+    ).toBeVisible();
   },
 };
 

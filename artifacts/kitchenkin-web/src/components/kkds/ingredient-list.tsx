@@ -1,12 +1,12 @@
-import { Fragment, useId, type ReactNode } from 'react';
+import { Fragment, useId, type ReactNode } from "react";
 import {
   groupIngredients,
   ingredientQuantity,
   scaleQuantity,
   type RecipeIngredient,
-} from '@sverg84/kkds-common';
-import { Checkbox } from '../ui/checkbox';
-import { TitledSection, type HeadingLevel } from './section-heading';
+} from "@sverg84/kkds-common";
+import { Checkbox } from "../ui/checkbox";
+import { TitledSection, type HeadingLevel } from "./section-heading";
 
 export interface IngredientListProps {
   /**
@@ -29,11 +29,20 @@ export interface IngredientListProps {
   className?: string;
 }
 
-function IngredientText({ ingredient, scale }: { ingredient: RecipeIngredient; scale: number }) {
+function IngredientText({
+  ingredient,
+  scale,
+}: {
+  ingredient: RecipeIngredient;
+  scale: number;
+}) {
   const quantity = ingredientQuantity(ingredient);
-  const amount = [quantity ? scaleQuantity(quantity, scale) : null, ingredient.unit]
+  const amount = [
+    quantity ? scaleQuantity(quantity, scale) : null,
+    ingredient.unit,
+  ]
     .filter(Boolean)
-    .join(' ');
+    .join(" ");
 
   return (
     <span className="min-w-0">
@@ -126,7 +135,10 @@ export function IngredientList({
         aria-labelledby={headingId}
         className="space-y-2"
       >
-        <SectionHeading id={headingId} className="text-sm font-semibold text-foreground">
+        <SectionHeading
+          id={headingId}
+          className="text-sm font-semibold text-foreground"
+        >
           {group.section}
         </SectionHeading>
         {list}

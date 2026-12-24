@@ -1,7 +1,7 @@
-import { TriangleAlert } from 'lucide-react';
-import { allergenLabel, allergenMeta } from '@sverg84/kkds-common';
-import { Badge } from '../ui/badge';
-import { cn } from '../../lib/utils';
+import { TriangleAlert } from "lucide-react";
+import { allergenLabel, allergenMeta } from "@sverg84/kkds-common";
+import { Badge } from "../ui/badge";
+import { cn } from "../../lib/utils";
 
 export interface AllergenBadgeProps {
   /**
@@ -37,14 +37,14 @@ export interface AllergenBadgeProps {
  * **RSC compatible:** Yes.
  */
 export function AllergenBadge({ tag, label, className }: AllergenBadgeProps) {
-  const raw = tag ?? label ?? '';
+  const raw = tag ?? label ?? "";
 
   return (
     <Badge
       variant="outline"
       data-slot="allergen-badge"
       title={allergenMeta(raw)?.description}
-      className={cn('gap-1 text-foreground', className)}
+      className={cn("gap-1 text-foreground", className)}
     >
       <TriangleAlert
         aria-hidden="true"

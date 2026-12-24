@@ -65,7 +65,10 @@ export function Dialog({
           role="button"
           disabled={!dismissible}
           onPress={() => onOpenChange(false)}
-          style={[StyleSheet.absoluteFill, { backgroundColor: withAlpha("#000000", 0.5) }]}
+          style={[
+            StyleSheet.absoluteFill,
+            { backgroundColor: withAlpha("#000000", 0.5) },
+          ]}
         />
         <View
           // iOS: VoiceOver stays inside the dialog.
@@ -138,7 +141,11 @@ export function AlertDialog({
       dismissible={false}
       footer={
         <>
-          <Button variant="outline" disabled={busy} onPress={() => onOpenChange(false)}>
+          <Button
+            variant="outline"
+            disabled={busy}
+            onPress={() => onOpenChange(false)}
+          >
             {cancelLabel}
           </Button>
           <Button
@@ -225,7 +232,11 @@ export function Select<V extends string = string>({
         <Icon icon={ChevronDown} color="mutedForeground" />
       </Pressable>
       <Dialog open={open} onOpenChange={setOpen} title={label}>
-        <ScrollView role="radiogroup" aria-label={label} style={styles.selectList}>
+        <ScrollView
+          role="radiogroup"
+          aria-label={label}
+          style={styles.selectList}
+        >
           {options.map((option) => {
             const checked = option.value === value;
             return (
@@ -241,7 +252,9 @@ export function Select<V extends string = string>({
                   styles.selectOption,
                   {
                     borderRadius: theme.tokens.radius.md,
-                    backgroundColor: pressed ? theme.colors.muted : "transparent",
+                    backgroundColor: pressed
+                      ? theme.colors.muted
+                      : "transparent",
                   },
                 ]}
               >
@@ -272,7 +285,10 @@ export interface AvatarProps {
 /** Initials for an avatar fallback: "Ada Lovelace" → "AL". */
 export function initialsOf(name: string): string {
   const parts = name.trim().split(/\s+/).filter(Boolean);
-  const letters = parts.length > 1 ? [parts[0]![0], parts[parts.length - 1]![0]] : [parts[0]?.[0]];
+  const letters =
+    parts.length > 1
+      ? [parts[0]![0], parts[parts.length - 1]![0]]
+      : [parts[0]?.[0]];
   return letters.filter(Boolean).join("").toUpperCase() || "?";
 }
 
@@ -285,12 +301,27 @@ export function Avatar({ name, imageUrl, size = 40, style }: AvatarProps) {
     <View
       role="img"
       aria-label={name}
-      style={[styles.avatar, round, { backgroundColor: theme.colors.muted }, style]}
+      style={[
+        styles.avatar,
+        round,
+        { backgroundColor: theme.colors.muted },
+        style,
+      ]}
     >
       {imageUrl && !failed ? (
-        <Image source={{ uri: imageUrl }} style={round} onError={() => setFailed(true)} aria-hidden />
+        <Image
+          source={{ uri: imageUrl }}
+          style={round}
+          onError={() => setFailed(true)}
+          aria-hidden
+        />
       ) : (
-        <Text size={size >= 40 ? "sm" : "xs"} weight="semibold" tone="muted" aria-hidden>
+        <Text
+          size={size >= 40 ? "sm" : "xs"}
+          weight="semibold"
+          tone="muted"
+          aria-hidden
+        >
           {initialsOf(name)}
         </Text>
       )}
@@ -299,9 +330,26 @@ export function Avatar({ name, imageUrl, size = 40, style }: AvatarProps) {
 }
 
 const styles = StyleSheet.create({
-  backdropRoot: { flex: 1, alignItems: "center", justifyContent: "center", padding: 24 },
-  dialog: { width: "100%", maxWidth: 480, borderWidth: 1, padding: 24, gap: 12 },
-  footer: { flexDirection: "row", justifyContent: "flex-end", flexWrap: "wrap", gap: 8, marginTop: 8 },
+  backdropRoot: {
+    flex: 1,
+    alignItems: "center",
+    justifyContent: "center",
+    padding: 24,
+  },
+  dialog: {
+    width: "100%",
+    maxWidth: 480,
+    borderWidth: 1,
+    padding: 24,
+    gap: 12,
+  },
+  footer: {
+    flexDirection: "row",
+    justifyContent: "flex-end",
+    flexWrap: "wrap",
+    gap: 8,
+    marginTop: 8,
+  },
   select: { gap: 6 },
   selectTrigger: {
     minHeight: 44,
@@ -319,5 +367,9 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "space-between",
   },
-  avatar: { alignItems: "center", justifyContent: "center", overflow: "hidden" },
+  avatar: {
+    alignItems: "center",
+    justifyContent: "center",
+    overflow: "hidden",
+  },
 });

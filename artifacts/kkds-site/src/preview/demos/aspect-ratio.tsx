@@ -1,4 +1,4 @@
-import { AspectRatio } from '@sverg84/kkds-web';
+import { AspectRatio } from "@sverg84/kkds-web";
 
 export function AspectRatioDemo() {
   return (
@@ -7,7 +7,9 @@ export function AspectRatioDemo() {
         <div className="flex h-full items-end bg-gradient-to-br from-primary/80 via-primary/40 to-muted p-6 text-primary-foreground">
           <div>
             <p className="text-lg font-semibold">16:9 media</p>
-            <p className="text-sm opacity-80">Responsive, proportional content.</p>
+            <p className="text-sm opacity-80">
+              Responsive, proportional content.
+            </p>
           </div>
         </div>
       </AspectRatio>

@@ -14,10 +14,16 @@ function mediaQueryList(query: string): MediaQueryList {
     },
     media: query,
     onchange: null,
-    addEventListener: (_type: string, listener: (event: MediaQueryListEvent) => void) => {
+    addEventListener: (
+      _type: string,
+      listener: (event: MediaQueryListEvent) => void,
+    ) => {
       if (isDarkQuery) listeners.add(listener);
     },
-    removeEventListener: (_type: string, listener: (event: MediaQueryListEvent) => void) => {
+    removeEventListener: (
+      _type: string,
+      listener: (event: MediaQueryListEvent) => void,
+    ) => {
       listeners.delete(listener);
     },
     addListener: () => {},

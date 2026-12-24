@@ -2,7 +2,11 @@
 import { act, renderHook } from "@testing-library/react";
 import { useState } from "react";
 import { describe, expect, it, vi } from "vitest";
-import { useRepeatableList, useServingsStepper, useTagSelection } from "../src/react";
+import {
+  useRepeatableList,
+  useServingsStepper,
+  useTagSelection,
+} from "../src/react";
 
 function useList(initial: string[], minItems = 1) {
   const [items, setItems] = useState(initial);
@@ -23,7 +27,10 @@ describe("useRepeatableList", () => {
     act(() => result.current.list.add());
     expect(result.current.items).toEqual(["boil", ""]);
     expect(result.current.list.announcement.text).toBe("Step 2 added");
-    expect(result.current.list.focusRequest).toEqual({ index: 1, target: "field" });
+    expect(result.current.list.focusRequest).toEqual({
+      index: 1,
+      target: "field",
+    });
     act(() => result.current.list.focusHandled());
     expect(result.current.list.focusRequest).toBeNull();
   });
@@ -32,8 +39,13 @@ describe("useRepeatableList", () => {
     const { result } = renderHook(() => useList(["boil", "drain", "serve"]));
     act(() => result.current.list.rows[1]!.remove());
     expect(result.current.items).toEqual(["boil", "serve"]);
-    expect(result.current.list.announcement.text).toBe("Step 2 removed. 2 steps.");
-    expect(result.current.list.focusRequest).toEqual({ index: 1, target: "field" });
+    expect(result.current.list.announcement.text).toBe(
+      "Step 2 removed. 2 steps.",
+    );
+    expect(result.current.list.focusRequest).toEqual({
+      index: 1,
+      target: "field",
+    });
   });
 
   it("keeps the last row when minItems is 1", () => {
@@ -44,12 +56,19 @@ describe("useRepeatableList", () => {
   it("moves a row, keeps its key, and focuses its Move button", () => {
     const { result } = renderHook(() => useList(["boil", "drain"]));
     const key = result.current.list.rows[1]!.key;
-    expect(result.current.list.rows[1]!.moveUpLabel).toBe("Move step 2 up: drain");
+    expect(result.current.list.rows[1]!.moveUpLabel).toBe(
+      "Move step 2 up: drain",
+    );
     act(() => result.current.list.rows[1]!.moveUp());
     expect(result.current.items).toEqual(["drain", "boil"]);
     expect(result.current.list.rows[0]!.key).toBe(key);
-    expect(result.current.list.announcement.text).toBe("Moved drain up to step 1.");
-    expect(result.current.list.focusRequest).toEqual({ index: 0, target: "move-up" });
+    expect(result.current.list.announcement.text).toBe(
+      "Moved drain up to step 1.",
+    );
+    expect(result.current.list.focusRequest).toEqual({
+      index: 0,
+      target: "move-up",
+    });
     expect(result.current.list.rows[0]!.canMoveUp).toBe(false);
   });
 
@@ -79,7 +98,9 @@ describe("useServingsStepper", () => {
   });
 
   it("clamps typed values without announcing them", () => {
-    const { result } = renderHook(() => useServingsStepper({ defaultValue: 4, max: 10 }));
+    const { result } = renderHook(() =>
+      useServingsStepper({ defaultValue: 4, max: 10 }),
+    );
     act(() => result.current.setText("40"));
     expect(result.current.value).toBe(10);
     act(() => result.current.setText("abc"));
@@ -90,7 +111,9 @@ describe("useServingsStepper", () => {
 
 describe("useTagSelection", () => {
   it("toggles tags in selection order", () => {
-    const { result } = renderHook(() => useTagSelection({ defaultValue: ["vegan"] }));
+    const { result } = renderHook(() =>
+      useTagSelection({ defaultValue: ["vegan"] }),
+    );
     act(() => result.current.toggle("quick"));
     expect(result.current.selected).toEqual(["vegan", "quick"]);
     act(() => result.current.toggle("vegan"));

@@ -1,11 +1,13 @@
-import { Separator } from '@sverg84/kkds-web';
+import { Separator } from "@sverg84/kkds-web";
 
 export function SeparatorDemo() {
   return (
     <div className="max-w-md rounded-xl border bg-card p-6">
       <div>
         <p className="font-medium">Design system</p>
-        <p className="text-sm text-muted-foreground">Reusable interface foundations.</p>
+        <p className="text-sm text-muted-foreground">
+          Reusable interface foundations.
+        </p>
       </div>
       <Separator className="my-4" />
       <div className="flex h-5 items-center gap-4 text-sm">

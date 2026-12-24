@@ -63,6 +63,8 @@ export const Headings: Story = {
   ),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await expect(canvas.getByRole("heading", { level: 2, name: "Ingredients" })).toBeInTheDocument();
+    await expect(
+      canvas.getByRole("heading", { level: 2, name: "Ingredients" }),
+    ).toBeInTheDocument();
   },
 };

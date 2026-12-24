@@ -12,12 +12,12 @@ A React component library and token system for [KitchenKin](https://github.com/s
 
 ## What's in it
 
-| Package | What it is |
-| --- | --- |
-| [`@sverg84/kkds-web`](artifacts/kitchenkin-web) | React components for the web, a `"use client"` ESM/CJS bundle with types, and `styles.css`, a precompiled stylesheet. Consumers don't need Tailwind. Published as `@sverg84/kkds-react` up to 0.8.1. |
-| [`@sverg84/kkds-mobile`](artifacts/kitchenkin-mobile) | React Native components for Expo apps, styled from the same tokens. Runs in Expo Go: no Expo dependency and no native code of its own. |
-| [`@sverg84/kkds-common`](lib/kkds-common) | Platform-neutral design tokens (`tokens`, and `nativeTokens` in dp/ms for React Native), motion semantics, domain types and helpers. Pure TypeScript. Its `./react` entry holds the behaviour hooks both component packages render (row editing, the servings stepper, tag selection). |
-| [`kkds-site`](artifacts/kkds-site) | Interactive documentation: foundations, a live preview for every component, and KitchenKin page patterns. Live at [kkds.kitchenkin.app](https://kkds.kitchenkin.app), hosted on Vercel. |
+| Package                                               | What it is                                                                                                                                                                                                                                                                             |
+| ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`@sverg84/kkds-web`](artifacts/kitchenkin-web)       | React components for the web, a `"use client"` ESM/CJS bundle with types, and `styles.css`, a precompiled stylesheet. Consumers don't need Tailwind. Published as `@sverg84/kkds-react` up to 0.8.1.                                                                                   |
+| [`@sverg84/kkds-mobile`](artifacts/kitchenkin-mobile) | React Native components for Expo apps, styled from the same tokens. Runs in Expo Go: no Expo dependency and no native code of its own.                                                                                                                                                 |
+| [`@sverg84/kkds-common`](lib/kkds-common)             | Platform-neutral design tokens (`tokens`, and `nativeTokens` in dp/ms for React Native), motion semantics, domain types and helpers. Pure TypeScript. Its `./react` entry holds the behaviour hooks both component packages render (row editing, the servings stepper, tag selection). |
+| [`kkds-site`](artifacts/kkds-site)                    | Interactive documentation: foundations, a live preview for every component, and KitchenKin page patterns. Live at [kkds.kitchenkin.app](https://kkds.kitchenkin.app), hosted on Vercel.                                                                                                |
 
 ### Components
 
@@ -94,7 +94,12 @@ npx expo install @sverg84/kkds-mobile react-native-svg lucide-react-native @expo
 import { KkdsThemeProvider, RecipeCard } from "@sverg84/kkds-mobile";
 
 <KkdsThemeProvider>
-  <RecipeCard title="Spaghetti Carbonara" prepMinutes={10} cookMinutes={15} onPress={openRecipe} />
+  <RecipeCard
+    title="Spaghetti Carbonara"
+    prepMinutes={10}
+    cookMinutes={15}
+    onPress={openRecipe}
+  />
 </KkdsThemeProvider>;
 ```
 

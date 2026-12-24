@@ -24,7 +24,12 @@ export interface SectionHeadingProps {
 }
 
 /** SectionHeading: a section title with an optional trailing control. */
-export function SectionHeading({ children, level = 2, trailing, style }: SectionHeadingProps) {
+export function SectionHeading({
+  children,
+  level = 2,
+  trailing,
+  style,
+}: SectionHeadingProps) {
   return (
     <View style={[styles.sectionHeading, style]}>
       <Heading level={level} size="xl" style={styles.flex}>
@@ -51,12 +56,18 @@ export interface IngredientListProps {
 }
 
 /** "1 1/2 cup flour, sifted (optional)" for one ingredient, scaled. */
-export function ingredientText(ingredient: RecipeIngredient, scale = 1): {
+export function ingredientText(
+  ingredient: RecipeIngredient,
+  scale = 1,
+): {
   amount: string;
   rest: string;
 } {
   const quantity = ingredientQuantity(ingredient);
-  const amount = [quantity ? scaleQuantity(quantity, scale) : null, ingredient.unit]
+  const amount = [
+    quantity ? scaleQuantity(quantity, scale) : null,
+    ingredient.unit,
+  ]
     .filter(Boolean)
     .join(" ");
   const rest = [
@@ -112,7 +123,10 @@ export function IngredientList({
                 const phrase = amount ? `${amount} ${rest}` : rest;
                 const row = [
                   styles.row,
-                  i > 0 && { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: theme.colors.border },
+                  i > 0 && {
+                    borderTopWidth: StyleSheet.hairlineWidth,
+                    borderTopColor: theme.colors.border,
+                  },
                 ];
                 const key = ingredient.id ?? `${ingredient.name}-${index}`;
                 if (checkable) {
@@ -136,12 +150,29 @@ export function IngredientList({
                   );
                 }
                 return (
-                  <View key={key} role="listitem" accessible aria-label={phrase} style={row}>
+                  <View
+                    key={key}
+                    role="listitem"
+                    accessible
+                    aria-label={phrase}
+                    style={row}
+                  >
                     <Text size="sm">
-                      {amount ? <Text size="sm" weight="semibold">{`${amount} `}</Text> : null}
+                      {amount ? (
+                        <Text size="sm" weight="semibold">{`${amount} `}</Text>
+                      ) : null}
                       {ingredient.name}
-                      {ingredient.note ? <Text size="sm" tone="muted">{`, ${ingredient.note}`}</Text> : null}
-                      {ingredient.optional ? <Text size="sm" tone="muted">{" (optional)"}</Text> : null}
+                      {ingredient.note ? (
+                        <Text
+                          size="sm"
+                          tone="muted"
+                        >{`, ${ingredient.note}`}</Text>
+                      ) : null}
+                      {ingredient.optional ? (
+                        <Text size="sm" tone="muted">
+                          {" (optional)"}
+                        </Text>
+                      ) : null}
                     </Text>
                   </View>
                 );
@@ -166,7 +197,12 @@ export interface RecipeStepsProps {
 }
 
 /** RecipeSteps: numbered instructions; each step reads "Step 2: …". */
-export function RecipeSteps({ steps, title, headingLevel = 2, style }: RecipeStepsProps) {
+export function RecipeSteps({
+  steps,
+  title,
+  headingLevel = 2,
+  style,
+}: RecipeStepsProps) {
   const theme = useKkdsTheme();
   const items = normalizeRecipeSteps(steps);
   return (
@@ -184,7 +220,10 @@ export function RecipeSteps({ steps, title, headingLevel = 2, style }: RecipeSte
             <View
               style={[
                 styles.stepNumber,
-                { backgroundColor: theme.colors.secondary, borderRadius: theme.tokens.radius.full },
+                {
+                  backgroundColor: theme.colors.secondary,
+                  borderRadius: theme.tokens.radius.full,
+                },
               ]}
             >
               <Text size="xs" weight="semibold" color="secondaryForeground">
@@ -212,8 +251,19 @@ const styles = StyleSheet.create({
   stack: { gap: 12 },
   group: { gap: 8 },
   list: { borderWidth: 1, overflow: "hidden" },
-  row: { paddingHorizontal: 16, paddingVertical: 10, minHeight: 44, justifyContent: "center" },
+  row: {
+    paddingHorizontal: 16,
+    paddingVertical: 10,
+    minHeight: 44,
+    justifyContent: "center",
+  },
   steps: { gap: 16 },
   step: { flexDirection: "row", gap: 12, alignItems: "flex-start" },
-  stepNumber: { width: 28, height: 28, alignItems: "center", justifyContent: "center", marginTop: 1 },
+  stepNumber: {
+    width: 28,
+    height: 28,
+    alignItems: "center",
+    justifyContent: "center",
+    marginTop: 1,
+  },
 });

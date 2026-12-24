@@ -194,7 +194,8 @@ export const NAV_GROUPS: NavGroup[] = [
       {
         id: "toggle-group",
         name: "Toggle group",
-        description: "Related toggles with one tab stop and arrow-key movement.",
+        description:
+          "Related toggles with one tab stop and arrow-key movement.",
         Page: ToggleGroupDemo,
       },
       {
@@ -401,7 +402,8 @@ export const NAV_GROUPS: NavGroup[] = [
       {
         id: "kkds-ingredient-list",
         name: "Ingredient list",
-        description: "Ingredients with servings scaling and a checkable cooking mode.",
+        description:
+          "Ingredients with servings scaling and a checkable cooking mode.",
         Page: IngredientListDemo,
       },
       {
@@ -437,7 +439,8 @@ export const NAV_GROUPS: NavGroup[] = [
       {
         id: "kkds-image-dropzone",
         name: "Image dropzone",
-        description: "Keyboard-accessible photo picker with drop, preview, and remove.",
+        description:
+          "Keyboard-accessible photo picker with drop, preview, and remove.",
         Page: ImageDropzoneDemo,
       },
     ],

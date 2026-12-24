@@ -8,7 +8,14 @@ import {
   type StyleProp,
   type ViewStyle,
 } from "react-native";
-import { ChefHat, Flame, Leaf, Timer, TriangleAlert, Users } from "lucide-react-native";
+import {
+  ChefHat,
+  Flame,
+  Leaf,
+  Timer,
+  TriangleAlert,
+  Users,
+} from "lucide-react-native";
 import {
   allergenLabel,
   categoryLabel,
@@ -139,7 +146,10 @@ export interface RecipeMetadataProps {
   style?: StyleProp<ViewStyle>;
 }
 
-function duration(minutes: number | null | undefined, text: string | null | undefined) {
+function duration(
+  minutes: number | null | undefined,
+  text: string | null | undefined,
+) {
   if (minutes == null) return text?.trim() || null;
   return minutes > 0 ? formatDuration(minutes) : null;
 }
@@ -165,18 +175,51 @@ export function RecipeMetadata({
   const hasServings = servings != null && servings !== "";
   if (!prep && !cook && !hasServings && !yieldText) return null;
 
-  const items: { key: string; icon: typeof Timer; text: string; label: string }[] = [];
-  if (prep) items.push({ key: "prep", icon: Timer, text: `Prep: ${prep}`, label: `Prep: ${prep}` });
-  if (cook) items.push({ key: "cook", icon: Flame, text: `Cook: ${cook}`, label: `Cook: ${cook}` });
+  const items: {
+    key: string;
+    icon: typeof Timer;
+    text: string;
+    label: string;
+  }[] = [];
+  if (prep)
+    items.push({
+      key: "prep",
+      icon: Timer,
+      text: `Prep: ${prep}`,
+      label: `Prep: ${prep}`,
+    });
+  if (cook)
+    items.push({
+      key: "cook",
+      icon: Flame,
+      text: `Cook: ${cook}`,
+      label: `Cook: ${cook}`,
+    });
   if (hasServings) {
-    items.push({ key: "servings", icon: Users, text: String(servings), label: `Servings: ${servings}` });
+    items.push({
+      key: "servings",
+      icon: Users,
+      text: String(servings),
+      label: `Servings: ${servings}`,
+    });
   }
-  if (yieldText) items.push({ key: "yield", icon: ChefHat, text: yieldText, label: `Makes ${yieldText}` });
+  if (yieldText)
+    items.push({
+      key: "yield",
+      icon: ChefHat,
+      text: yieldText,
+      label: `Makes ${yieldText}`,
+    });
 
   return (
     <View style={[styles.metadata, style]}>
       {items.map((item) => (
-        <View key={item.key} style={styles.metadataItem} accessible aria-label={item.label}>
+        <View
+          key={item.key}
+          style={styles.metadataItem}
+          accessible
+          aria-label={item.label}
+        >
           <Icon icon={item.icon} color="mutedForeground" />
           <Text size="sm" tone="muted">
             {item.text}
@@ -218,7 +261,11 @@ export function RecipeAuthor({
     <>
       <Avatar name={display} imageUrl={avatarUrl} size={small ? 28 : 40} />
       <View style={styles.authorText}>
-        <Text size={small ? "xs" : "sm"} weight="medium" tone={onPress ? "primary" : "default"}>
+        <Text
+          size={small ? "xs" : "sm"}
+          weight="medium"
+          tone={onPress ? "primary" : "default"}
+        >
           {display}
         </Text>
         {subtitle ? (
@@ -266,7 +313,12 @@ export interface AllergenBadgeProps {
 /** AllergenBadge: an outline chip with a warning icon. */
 export function AllergenBadge({ tag, label, style }: AllergenBadgeProps) {
   return (
-    <Badge variant="outline" icon={TriangleAlert} iconColor="destructiveText" style={style}>
+    <Badge
+      variant="outline"
+      icon={TriangleAlert}
+      iconColor="destructiveText"
+      style={style}
+    >
       {allergenLabel(tag ?? label ?? "")}
     </Badge>
   );
@@ -280,7 +332,12 @@ export interface DietaryBadgeProps {
 /** DietaryBadge: an outline chip with a leaf icon ("Vegan", "Gluten-free"). */
 export function DietaryBadge({ tag, style }: DietaryBadgeProps) {
   return (
-    <Badge variant="outline" icon={Leaf} iconColor="mutedForeground" style={style}>
+    <Badge
+      variant="outline"
+      icon={Leaf}
+      iconColor="mutedForeground"
+      style={style}
+    >
       {dietaryLabel(tag)}
     </Badge>
   );
@@ -413,7 +470,9 @@ export function RecipeCard({
             ))}
           </View>
         ) : null}
-        {allergens.length > 0 ? <AllergenList allergens={allergens} variant="inline" /> : null}
+        {allergens.length > 0 ? (
+          <AllergenList allergens={allergens} variant="inline" />
+        ) : null}
         <RecipeMetadata
           prepTime={prepTime}
           cookTime={cookTime}
@@ -440,7 +499,10 @@ export function RecipeCard({
         <Pressable
           role="link"
           onPress={onPress}
-          style={({ pressed }) => [styles.cardInner, pressed && { opacity: 0.85 }]}
+          style={({ pressed }) => [
+            styles.cardInner,
+            pressed && { opacity: 0.85 },
+          ]}
         >
           {body}
         </Pressable>
@@ -453,18 +515,31 @@ export function RecipeCard({
 }
 
 /** RecipeCardSkeleton: a loading placeholder with RecipeCard's proportions. */
-export function RecipeCardSkeleton({ style }: { style?: StyleProp<ViewStyle> }) {
+export function RecipeCardSkeleton({
+  style,
+}: {
+  style?: StyleProp<ViewStyle>;
+}) {
   const theme = useKkdsTheme();
   return (
     <View
       aria-hidden
       style={[
         styles.card,
-        { borderColor: theme.colors.border, borderRadius: theme.tokens.radius.xl, backgroundColor: theme.colors.card },
+        {
+          borderColor: theme.colors.border,
+          borderRadius: theme.tokens.radius.xl,
+          backgroundColor: theme.colors.card,
+        },
         style,
       ]}
     >
-      <Skeleton radius={0} width="100%" height={null} style={{ aspectRatio: 16 / 9 }} />
+      <Skeleton
+        radius={0}
+        width="100%"
+        height={null}
+        style={{ aspectRatio: 16 / 9 }}
+      />
       <View style={styles.cardBody}>
         <Skeleton width="70%" height={24} />
         <View style={styles.wrap}>
@@ -480,13 +555,34 @@ export function RecipeCardSkeleton({ style }: { style?: StyleProp<ViewStyle> }) 
 
 const styles = StyleSheet.create({
   image: { width: "100%", overflow: "hidden" },
-  placeholder: { flex: 1, alignItems: "center", justifyContent: "center", gap: 6 },
-  metadata: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", columnGap: 16, rowGap: 4 },
+  placeholder: {
+    flex: 1,
+    alignItems: "center",
+    justifyContent: "center",
+    gap: 6,
+  },
+  metadata: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    alignItems: "center",
+    columnGap: 16,
+    rowGap: 4,
+  },
   metadataItem: { flexDirection: "row", alignItems: "center", gap: 4 },
-  author: { flexDirection: "row", alignItems: "center", gap: 10, minHeight: 44 },
+  author: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 10,
+    minHeight: 44,
+  },
   authorText: { flexShrink: 1 },
   wrap: { flexDirection: "row", flexWrap: "wrap", gap: 6 },
-  inline: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: 6 },
+  inline: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    alignItems: "center",
+    gap: 6,
+  },
   section: { gap: 8 },
   card: { borderWidth: 1, overflow: "hidden" },
   cardInner: { gap: 0 },

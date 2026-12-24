@@ -95,7 +95,10 @@ export interface IngredientEditorProps<
    * `aria-describedby`. Messages under other keys are shown but not linked
    * to a field.
    */
-  getRowErrors?: (item: T, index: number) => RepeatableFieldRowErrors | undefined;
+  getRowErrors?: (
+    item: T,
+    index: number,
+  ) => RepeatableFieldRowErrors | undefined;
   className?: string;
 }
 
@@ -127,7 +130,9 @@ export interface IngredientEditorProps<
  *
  * **`"use client"` boundary:** Required.
  */
-export function IngredientEditor<T extends IngredientEditorEntry = IngredientEditorItem>({
+export function IngredientEditor<
+  T extends IngredientEditorEntry = IngredientEditorItem,
+>({
   ingredients,
   onIngredientsChange,
   legend = "Ingredients",
@@ -155,11 +160,14 @@ export function IngredientEditor<T extends IngredientEditorEntry = IngredientEdi
   const columns =
     "grid-cols-[5.5rem_minmax(0,1fr)] gap-2 @md/ingredients:grid-cols-[5.5rem_5.5rem_minmax(0,1fr)] md:@md/ingredients:grid-cols-[4.5rem_5.5rem_minmax(0,1fr)]";
   const grid = `grid ${columns}`;
-  const ingredientCount = ingredients.filter((item) => !isIngredientSection(item)).length;
+  const ingredientCount = ingredients.filter(
+    (item) => !isIngredientSection(item),
+  ).length;
 
   // `T` admits both kinds of row whenever these are created: section rows
   // only with `sections`, which the props allow only when `T` includes them.
-  const createIngredient = () => ({ name: "", [listField]: "", unit: "" }) as unknown as T;
+  const createIngredient = () =>
+    ({ name: "", [listField]: "", unit: "" }) as unknown as T;
   const addOptions: RepeatableFieldAddOption<T>[] | undefined = sections
     ? [
         { label: "Add ingredient", createItem: createIngredient },
@@ -183,11 +191,15 @@ export function IngredientEditor<T extends IngredientEditorEntry = IngredientEdi
         getKey={getKey}
         getRowErrors={getRowErrors}
         itemNoun="ingredient"
-        describeItem={(item) => (isIngredientSection(item) ? item.title : item.name)}
+        describeItem={(item) =>
+          isIngredientSection(item) ? item.title : item.name
+        }
         getItemLabel={ingredientEntryLabel}
         describePosition={describeIngredientEntryPosition}
         describeCount={describeIngredientCount}
-        canRemoveItem={(item) => isIngredientSection(item) || ingredientCount > minItems}
+        canRemoveItem={(item) =>
+          isIngredientSection(item) || ingredientCount > minItems
+        }
         reorderable={reorderable}
         minItems={minItems}
         className={className}
@@ -214,20 +226,26 @@ export function IngredientEditor<T extends IngredientEditorEntry = IngredientEdi
                 className="bg-muted/50 font-semibold"
                 {...row.errorProps("title")}
                 value={item.title}
-                onChange={(e) => row.update({ ...item, title: e.target.value } as T)}
+                onChange={(e) =>
+                  row.update({ ...item, title: e.target.value } as T)
+                }
               />
             );
           }
           // Write the list's field. Read it, falling back to the other name for
           // rows that arrived with it; editing such a row moves the value over.
           const value = item[listField] ?? item[otherField] ?? "";
-          const quantityErrorKey = row.errors[listField] ? listField : otherField;
+          const quantityErrorKey = row.errors[listField]
+            ? listField
+            : otherField;
           const twoLines = withNote || withOptional;
           return (
             <div
               className={
                 // Two-line rows get a divider, so each note reads with its ingredient.
-                twoLines ? "flex flex-col gap-2 border-b border-border/60 pb-2" : "flex flex-col gap-2"
+                twoLines
+                  ? "flex flex-col gap-2 border-b border-border/60 pb-2"
+                  : "flex flex-col gap-2"
               }
             >
               <div className={grid}>
@@ -239,7 +257,10 @@ export function IngredientEditor<T extends IngredientEditorEntry = IngredientEdi
                   value={value}
                   onChange={(e) => {
                     const { [otherField]: _legacy, ...rest } = item;
-                    row.update({ ...rest, [listField]: e.target.value } as unknown as T);
+                    row.update({
+                      ...rest,
+                      [listField]: e.target.value,
+                    } as unknown as T);
                   }}
                 />
                 <Input
@@ -248,7 +269,9 @@ export function IngredientEditor<T extends IngredientEditorEntry = IngredientEdi
                   list={unitOptions ? unitListId : undefined}
                   {...row.errorProps("unit")}
                   value={item.unit ?? ""}
-                  onChange={(e) => row.update({ ...item, unit: e.target.value } as T)}
+                  onChange={(e) =>
+                    row.update({ ...item, unit: e.target.value } as T)
+                  }
                 />
                 <Input
                   aria-label={`Name, ${row.label}`}
@@ -257,7 +280,9 @@ export function IngredientEditor<T extends IngredientEditorEntry = IngredientEdi
                   className="col-span-2 @md/ingredients:col-span-1"
                   {...row.errorProps("name")}
                   value={item.name}
-                  onChange={(e) => row.update({ ...item, name: e.target.value } as T)}
+                  onChange={(e) =>
+                    row.update({ ...item, name: e.target.value } as T)
+                  }
                 />
               </div>
               {twoLines && (
@@ -271,7 +296,9 @@ export function IngredientEditor<T extends IngredientEditorEntry = IngredientEdi
                       className="min-w-0 @md/ingredients:flex-1"
                       {...row.errorProps("note")}
                       value={item.note ?? ""}
-                      onChange={(e) => row.update({ ...item, note: e.target.value } as T)}
+                      onChange={(e) =>
+                        row.update({ ...item, note: e.target.value } as T)
+                      }
                     />
                   )}
                   {withOptional && (
@@ -279,7 +306,9 @@ export function IngredientEditor<T extends IngredientEditorEntry = IngredientEdi
                       <Checkbox
                         aria-label={`Optional, ${row.label}`}
                         checked={item.optional ?? false}
-                        onCheckedChange={(checked) => row.update({ ...item, optional: checked } as T)}
+                        onCheckedChange={(checked) =>
+                          row.update({ ...item, optional: checked } as T)
+                        }
                       />
                       <span aria-hidden="true">Optional</span>
                     </label>
@@ -318,7 +347,10 @@ export interface StepEditorProps {
    * Validation messages for a row, keyed by field (`instruction`). Shown under
    * the row and linked to its textarea.
    */
-  getRowErrors?: (item: StepEditorItem, index: number) => RepeatableFieldRowErrors | undefined;
+  getRowErrors?: (
+    item: StepEditorItem,
+    index: number,
+  ) => RepeatableFieldRowErrors | undefined;
   className?: string;
 }
 
@@ -375,7 +407,9 @@ export function StepEditor({
             aria-label={`Step ${row.position}`}
             {...row.errorProps("instruction")}
             value={item.instruction}
-            onChange={(e) => row.update({ ...item, instruction: e.target.value })}
+            onChange={(e) =>
+              row.update({ ...item, instruction: e.target.value })
+            }
           />
         </div>
       )}
