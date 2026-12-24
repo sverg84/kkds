@@ -6,7 +6,6 @@ import {
   type RecipeIngredient,
 } from '@sverg84/kkds-common';
 import { Checkbox } from '../ui/checkbox';
-import { cn } from '../../lib/utils';
 import { TitledSection, type HeadingLevel } from './section-heading';
 
 export interface IngredientListProps {
@@ -92,6 +91,7 @@ export function IngredientList({
   let offset = 0;
   const lists = groups.map((group, groupIndex) => {
     const start = offset;
+    // oxlint-disable-next-line react/immutability -- a running count, used only while this maps
     offset += group.ingredients.length;
     const list = (
       <ul className="divide-y rounded-lg border">

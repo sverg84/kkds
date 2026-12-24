@@ -96,6 +96,7 @@ export function IngredientList({
       {title ? <Heading level={headingLevel}>{title}</Heading> : null}
       {groups.map((group, groupIndex) => {
         const start = offset;
+        // oxlint-disable-next-line react/immutability -- a running count, used only while this maps
         offset += group.ingredients.length;
         return (
           <View key={`group-${groupIndex}`} style={styles.group}>

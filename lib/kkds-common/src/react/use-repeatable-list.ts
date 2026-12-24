@@ -119,8 +119,10 @@ function capitalize(text: string): string {
  */
 function useInternalKeys(length: number) {
   const keys = useRef<string[]>([]);
+  /* oxlint-disable react/refs -- repeating this render gives the same keys */
   if (keys.current.length > length) keys.current = keys.current.slice(0, length);
   while (keys.current.length < length) keys.current.push(createRowId());
+  /* oxlint-enable react/refs */
   return keys;
 }
 
@@ -161,6 +163,7 @@ export function useRepeatableList<T>({
   const add = (option?: RepeatableListAddOption<T>) => {
     const item = option ? option.createItem() : createItem();
     const next = [...items, item];
+    // oxlint-disable-next-line react/immutability -- a ref, set in an event handler
     internalKeys.current = [...internalKeys.current, createRowId()];
     if (onAdd) onAdd(item);
     else onItemsChange?.(next);
@@ -171,6 +174,7 @@ export function useRepeatableList<T>({
   const removeAt = (index: number) => {
     const next = items.filter((_, i) => i !== index);
     const label = getItemLabel(items[index]!, index, items);
+    // oxlint-disable-next-line react/immutability -- a ref, set in an event handler
     internalKeys.current = internalKeys.current.filter((_, i) => i !== index);
     if (onRemove) onRemove(index);
     else onItemsChange?.(next);
@@ -189,6 +193,7 @@ export function useRepeatableList<T>({
     [next[index], next[target]] = [next[target]!, next[index]!];
     const keys = [...internalKeys.current];
     [keys[index], keys[target]] = [keys[target]!, keys[index]!];
+    // oxlint-disable-next-line react/immutability -- a ref, set in an event handler
     internalKeys.current = keys;
     const item = items[index]!;
     const detail = describeItem?.(item)?.trim();

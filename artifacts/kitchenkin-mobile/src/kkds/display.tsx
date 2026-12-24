@@ -72,6 +72,7 @@ export function RecipeImage({
 }: RecipeImageProps) {
   const theme = useKkdsTheme();
   const [failed, setFailed] = React.useState(false);
+  // oxlint-disable-next-line react/set-state-in-effect -- a new photo gets a new try
   React.useEffect(() => setFailed(false), [src]);
   const borderRadius = radius ?? theme.tokens.radius.lg;
   const showImage = Boolean(src) && !failed;

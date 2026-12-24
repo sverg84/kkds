@@ -28,6 +28,9 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
+      # Oxlint, over every package (.oxlintrc.json). Needs no build.
+      - run: pnpm run lint
+
       # Builds kkds-common, kkds-web and kkds-mobile, then typechecks every
       # workspace package.
       - run: pnpm run typecheck

@@ -49,7 +49,7 @@ Thumbs.db
 .local/
 .replit
 attached_assets/
-scripts/
+/scripts/
 replit.md
 .vercel
 .env*

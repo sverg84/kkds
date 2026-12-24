@@ -8,7 +8,7 @@ import { mergeProps } from "@base-ui/react/merge-props";
  */
 export type RenderSlotProp<State = Record<string, unknown>> =
   | React.ReactElement
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- matches Base UI's RenderProp, whose props type varies by tag
+  // oxlint-disable-next-line typescript/no-explicit-any -- matches Base UI's RenderProp, whose props type varies by tag
   | ((props: any, state: State) => React.ReactElement);
 
 /**

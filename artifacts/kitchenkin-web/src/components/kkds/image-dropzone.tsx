@@ -88,6 +88,7 @@ export function ImageDropzone({
 
   React.useEffect(() => {
     if (!value) {
+      // oxlint-disable-next-line react/set-state-in-effect -- the object URL is created and revoked here
       setPreviewUrl(null);
       return;
     }
@@ -164,6 +165,7 @@ export function ImageDropzone({
         </div>
       )}
 
+      {/* oxlint-disable-next-line jsx-a11y/no-noninteractive-element-interactions -- drag and drop is an extra; the file input is the control */}
       <label
         htmlFor={inputId}
         data-dragging={dragging || undefined}
