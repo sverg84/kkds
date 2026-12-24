@@ -31,7 +31,10 @@ describe("Spinner", () => {
     const { container } = render(<Spinner label="Loading recipes" />);
     const status = screen.getByRole("status");
     expect(status).toHaveTextContent("Loading recipes");
-    expect(container.querySelector("svg")).toHaveAttribute("aria-hidden", "true");
+    expect(container.querySelector("svg")).toHaveAttribute(
+      "aria-hidden",
+      "true",
+    );
     await expectNoAxeViolations(container);
   });
 
@@ -84,7 +87,9 @@ describe("Field wiring", () => {
       "aria-live",
       "polite",
     );
-    expect(container.querySelector("[data-slot=field]")).not.toHaveAttribute("role");
+    expect(container.querySelector("[data-slot=field]")).not.toHaveAttribute(
+      "role",
+    );
     await expectNoAxeViolations(container);
   });
 
@@ -112,7 +117,10 @@ describe("Field wiring", () => {
         <Input id="custom" />
       </Field>,
     );
-    expect(screen.getByRole("textbox", { name: "Name" })).toHaveAttribute("id", "custom");
+    expect(screen.getByRole("textbox", { name: "Name" })).toHaveAttribute(
+      "id",
+      "custom",
+    );
   });
 });
 
@@ -150,8 +158,12 @@ describe("Headings", () => {
         </Empty>
       </>,
     );
-    expect(screen.getByRole("heading", { level: 2, name: "Weeknight dinners" })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { level: 2, name: "No recipes yet" })).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { level: 2, name: "Weeknight dinners" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { level: 2, name: "No recipes yet" }),
+    ).toBeInTheDocument();
   });
 });
 
@@ -162,7 +174,9 @@ describe("Checkbox", () => {
         <Checkbox /> Email me new recipes
       </label>,
     );
-    const checkbox = screen.getByRole("checkbox", { name: "Email me new recipes" });
+    const checkbox = screen.getByRole("checkbox", {
+      name: "Email me new recipes",
+    });
     expect(checkbox).not.toBeChecked();
     await userEvent.tab();
     await userEvent.keyboard(" ");

@@ -87,7 +87,10 @@ export interface RepeatableFieldListProps<T> {
    * They're shown under the row in a polite live region. Link each control to
    * its message with `row.errorProps(field)`.
    */
-  getRowErrors?: (item: T, index: number) => RepeatableFieldRowErrors | undefined;
+  getRowErrors?: (
+    item: T,
+    index: number,
+  ) => RepeatableFieldRowErrors | undefined;
   /** Renders a row's fields. Label every control, e.g. `aria-label={\`Amount, ingredient ${row.position}\`}`. */
   renderItem: (item: T, row: RepeatableFieldListRow<T>) => React.ReactNode;
   /** Singular noun for labels and announcements. Default: "item". */
@@ -234,19 +237,21 @@ export function RepeatableFieldList<T>({
     const target =
       focusRequest.index === null
         ? addRef.current
-        : listRef.current?.children[focusRequest.index]?.querySelector<HTMLElement>(
-            FOCUS_SELECTOR[focusRequest.target],
-          );
+        : listRef.current?.children[
+            focusRequest.index
+          ]?.querySelector<HTMLElement>(FOCUS_SELECTOR[focusRequest.target]);
     target?.focus();
     focusHandled();
   }, [focusRequest, focusHandled]);
 
-  const addButtons: ReadonlyArray<RepeatableFieldAddOption<T> | undefined> = addOptions?.length
-    ? addOptions
-    : [undefined];
+  const addButtons: ReadonlyArray<RepeatableFieldAddOption<T> | undefined> =
+    addOptions?.length ? addOptions : [undefined];
 
   return (
-    <FieldSet data-slot="repeatable-field-list" className={cn("gap-3", className)}>
+    <FieldSet
+      data-slot="repeatable-field-list"
+      className={cn("gap-3", className)}
+    >
       <FieldLegend variant="label" className="mb-0">
         {legend}
       </FieldLegend>
@@ -255,12 +260,16 @@ export function RepeatableFieldList<T>({
       <ol ref={listRef} className="flex flex-col gap-2">
         {list.rows.map((row) => {
           const { item, index, errors } = row;
-          const errorId = (field: string) => `${baseId}-row${index}-${field}-error`;
+          const errorId = (field: string) =>
+            `${baseId}-row${index}-${field}-error`;
           return (
             <li
               key={row.key}
               data-slot="repeatable-field-row"
-              className={cn("flex items-start gap-2", getRowClassName?.(item, index))}
+              className={cn(
+                "flex items-start gap-2",
+                getRowClassName?.(item, index),
+              )}
             >
               <div className="min-w-0 flex-1">
                 {renderItem(item, {
@@ -272,7 +281,9 @@ export function RepeatableFieldList<T>({
                   errors,
                   errorProps: (field) => ({
                     "aria-invalid": errors[field] ? true : undefined,
-                    "aria-describedby": errors[field] ? errorId(field) : undefined,
+                    "aria-describedby": errors[field]
+                      ? errorId(field)
+                      : undefined,
                   }),
                 })}
                 <div

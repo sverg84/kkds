@@ -1,5 +1,5 @@
-import type { ReactNode } from 'react';
-import { cn } from '../../lib/utils';
+import type { ReactNode } from "react";
+import { cn } from "../../lib/utils";
 
 export type HeadingLevel = 2 | 3 | 4 | 5 | 6;
 
@@ -36,7 +36,7 @@ export function TitledSection({
     <section
       data-slot={slot}
       aria-labelledby={titleId}
-      className={cn('space-y-3', className)}
+      className={cn("space-y-3", className)}
     >
       <Heading id={titleId} className="text-base font-semibold text-foreground">
         {title}

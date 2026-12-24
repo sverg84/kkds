@@ -76,10 +76,15 @@ function EmptyTitle({
   render,
   ...props
 }: useRender.ComponentProps<"div">) {
-  return renderSlot("div", render, mergeProps<"div">(
+  return renderSlot(
+    "div",
+    render,
+    mergeProps<"div">(
       { className: cn("text-lg font-medium tracking-tight", className) },
       props,
-    ), { slot: "empty-title" });
+    ),
+    { slot: "empty-title" },
+  );
 }
 
 /** Supporting copy; renders a semantic paragraph. */

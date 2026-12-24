@@ -1,7 +1,7 @@
-import { Leaf } from 'lucide-react';
-import { dietaryLabel, dietaryMeta } from '@sverg84/kkds-common';
-import { Badge } from '../ui/badge';
-import { cn } from '../../lib/utils';
+import { Leaf } from "lucide-react";
+import { dietaryLabel, dietaryMeta } from "@sverg84/kkds-common";
+import { Badge } from "../ui/badge";
+import { cn } from "../../lib/utils";
 
 export interface DietaryBadgeProps {
   /**
@@ -38,9 +38,12 @@ export function DietaryBadge({ tag, className }: DietaryBadgeProps) {
       variant="outline"
       data-slot="dietary-badge"
       title={dietaryMeta(tag)?.description}
-      className={cn('gap-1 text-foreground', className)}
+      className={cn("gap-1 text-foreground", className)}
     >
-      <Leaf aria-hidden="true" className="size-3 shrink-0 text-muted-foreground" />
+      <Leaf
+        aria-hidden="true"
+        className="size-3 shrink-0 text-muted-foreground"
+      />
       {dietaryLabel(tag)}
     </Badge>
   );

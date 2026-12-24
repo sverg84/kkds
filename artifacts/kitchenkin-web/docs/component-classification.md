@@ -60,12 +60,12 @@ the mobile package only — do not backfill speculative `onPress` into kkds-comm
 
 ## Layer 2: KKDS Custom Primitives (shipped)
 
-| Component | Status | Notes |
-|---|---|---|
-| Empty (+ parts) | Shipped | Compound layout; `EmptyContract` is a content model |
-| Field (+ parts) | Shipped | Form field stacking |
-| InputGroup (+ parts) | Shipped | Addon composition |
-| Spinner | Shipped | `size` + `label` aligned with `SpinnerContract` |
+| Component            | Status  | Notes                                               |
+| -------------------- | ------- | --------------------------------------------------- |
+| Empty (+ parts)      | Shipped | Compound layout; `EmptyContract` is a content model |
+| Field (+ parts)      | Shipped | Form field stacking                                 |
+| InputGroup (+ parts) | Shipped | Addon composition                                   |
+| Spinner              | Shipped | `size` + `label` aligned with `SpinnerContract`     |
 
 ---
 
@@ -84,28 +84,28 @@ Switch, Tabs, Textarea, **Toggle**
 Listed in the barrel exclusion comment and **not** exported. Do not document them
 as available KKDS components:
 
-| Concept | Notes |
-|---|---|
-| Alert | Use `Empty` + `Button` or app UI for errors |
-| Toast / Toaster / Sonner / useToast | Use an app-level toast library |
-| Sheet | Excluded overlay |
-| Tooltip | Excluded |
-| ToggleGroup | Excluded (single `Toggle` is shipped) |
-| ButtonGroup | Not implemented / not exported |
-| Item / ItemContent / ItemGroup | Not implemented / not exported |
-| Accordion, Breadcrumb, Calendar, Carousel, Chart, Checkbox, Collapsible, Command, ContextMenu, Drawer, Form, HoverCard, InputOtp, Menubar, NavigationMenu, Pagination, Progress, RadioGroup, Resizable, Sidebar, Slider, Table | Excluded catalog |
+| Concept                                                                                                                                                                                                                        | Notes                                       |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------- |
+| Alert                                                                                                                                                                                                                          | Use `Empty` + `Button` or app UI for errors |
+| Toast / Toaster / Sonner / useToast                                                                                                                                                                                            | Use an app-level toast library              |
+| Sheet                                                                                                                                                                                                                          | Excluded overlay                            |
+| Tooltip                                                                                                                                                                                                                        | Excluded                                    |
+| ToggleGroup                                                                                                                                                                                                                    | Excluded (single `Toggle` is shipped)       |
+| ButtonGroup                                                                                                                                                                                                                    | Not implemented / not exported              |
+| Item / ItemContent / ItemGroup                                                                                                                                                                                                 | Not implemented / not exported              |
+| Accordion, Breadcrumb, Calendar, Carousel, Chart, Checkbox, Collapsible, Command, ContextMenu, Drawer, Form, HoverCard, InputOtp, Menubar, NavigationMenu, Pagination, Progress, RadioGroup, Resizable, Sidebar, Slider, Table | Excluded catalog                            |
 
 ---
 
 ## Pattern / app-owned (not exported)
 
-| Concept | Guidance |
-|---|---|
-| FavoriteButton | Compose Layer 1 `Toggle` + icon; wire favorites state in the app |
-| Filter chips | Interactive selection row in discovery — not `CategoryBadge` |
-| Ingredient / instruction rows | Plain markup + `Separator` as needed |
-| Pagination controls | `Button` + `<nav>` or a library |
-| Error banners | Compose exported primitives; no public `Alert` |
+| Concept                       | Guidance                                                         |
+| ----------------------------- | ---------------------------------------------------------------- |
+| FavoriteButton                | Compose Layer 1 `Toggle` + icon; wire favorites state in the app |
+| Filter chips                  | Interactive selection row in discovery — not `CategoryBadge`     |
+| Ingredient / instruction rows | Plain markup + `Separator` as needed                             |
+| Pagination controls           | `Button` + `<nav>` or a library                                  |
+| Error banners                 | Compose exported primitives; no public `Alert`                   |
 
 ---
 
@@ -125,19 +125,19 @@ Until then, keep them out of the public barrel and out of “shipped” docs.
 
 ## Web-specific APIs (shipped on web, not in contracts)
 
-| Prop | Component | Role | Mobile equivalent (future package) |
-|---|---|---|---|
-| `href` / `renderLink` | RecipeCard | Navigation surface | Native press + navigator |
-| `renderImage` | RecipeImage / RecipeCard | Framework image override | RN `Image` / Expo Image |
-| `action` | RecipeCard | Separate control slot | Same composition idea |
-| `className` | Most roots | Tailwind escape hatch | `style` / NativeWind |
-| `ref` | DOM / Base UI roots | React 19 ref-as-prop | Native refs |
+| Prop                  | Component                | Role                     | Mobile equivalent (future package) |
+| --------------------- | ------------------------ | ------------------------ | ---------------------------------- |
+| `href` / `renderLink` | RecipeCard               | Navigation surface       | Native press + navigator           |
+| `renderImage`         | RecipeImage / RecipeCard | Framework image override | RN `Image` / Expo Image            |
+| `action`              | RecipeCard               | Separate control slot    | Same composition idea              |
+| `className`           | Most roots               | Tailwind escape hatch    | `style` / NativeWind               |
+| `ref`                 | DOM / Base UI roots      | React 19 ref-as-prop     | Native refs                        |
 
 ---
 
 ## Hooks & utilities (shipped)
 
-| Export | Status |
-|---|---|
+| Export        | Status                       |
+| ------------- | ---------------------------- |
 | `useIsMobile` | Shipped (web implementation) |
-| `cn` | Shipped (web) |
+| `cn`          | Shipped (web)                |

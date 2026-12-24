@@ -2,7 +2,17 @@ import type { Meta, StoryObj } from "@storybook/react-native-web-vite";
 import { View } from "react-native";
 import { CookingPot, Info, TriangleAlert } from "lucide-react-native";
 import { expect, within } from "storybook/test";
-import { Alert, Badge, Button, Card, Empty, Separator, Skeleton, Spinner, Text } from "../../src";
+import {
+  Alert,
+  Badge,
+  Button,
+  Card,
+  Empty,
+  Separator,
+  Skeleton,
+  Spinner,
+  Text,
+} from "../../src";
 
 const meta = {
   title: "Primitives/Surfaces",
@@ -10,7 +20,8 @@ const meta = {
   parameters: {
     docs: {
       description: {
-        component: "Card, Badge, Separator, Spinner, Skeleton, Empty and Alert.",
+        component:
+          "Card, Badge, Separator, Spinner, Skeleton, Empty and Alert.",
       },
     },
   },
@@ -60,7 +71,9 @@ export const SpinnerStory: Story = {
   name: "Spinner",
   render: () => <Spinner label="Loading recipes" />,
   play: async ({ canvasElement }) => {
-    await expect(within(canvasElement).getByLabelText("Loading recipes")).toBeInTheDocument();
+    await expect(
+      within(canvasElement).getByLabelText("Loading recipes"),
+    ).toBeInTheDocument();
   },
 };
 
@@ -78,7 +91,11 @@ export const SkeletonStory: Story = {
 export const EmptyStory: Story = {
   name: "Empty",
   render: () => (
-    <Empty icon={CookingPot} title="No recipes yet" description="Recipes you create show up here.">
+    <Empty
+      icon={CookingPot}
+      title="No recipes yet"
+      description="Recipes you create show up here."
+    >
       <Button>New recipe</Button>
     </Empty>
   ),
@@ -87,7 +104,11 @@ export const EmptyStory: Story = {
 export const Alerts: Story = {
   render: () => (
     <View style={{ gap: 12, maxWidth: 480 }}>
-      <Alert icon={Info} title="Demo mode" description="Sign-in and editing are turned off." />
+      <Alert
+        icon={Info}
+        title="Demo mode"
+        description="Sign-in and editing are turned off."
+      />
       <Alert
         variant="destructive"
         icon={TriangleAlert}
@@ -97,6 +118,8 @@ export const Alerts: Story = {
     </View>
   ),
   play: async ({ canvasElement }) => {
-    await expect(within(canvasElement).getByRole("alert")).toHaveTextContent("Couldn't save the recipe");
+    await expect(within(canvasElement).getByRole("alert")).toHaveTextContent(
+      "Couldn't save the recipe",
+    );
   },
 };

@@ -41,7 +41,13 @@ describe("Checkbox", () => {
     const user = userEvent.setup();
     function Harness() {
       const [checked, setChecked] = React.useState(false);
-      return <Checkbox label="Optional" checked={checked} onCheckedChange={setChecked} />;
+      return (
+        <Checkbox
+          label="Optional"
+          checked={checked}
+          onCheckedChange={setChecked}
+        />
+      );
     }
     await renderWithTheme(<Harness />);
     const box = screen.getByRole("checkbox", { name: "Optional" });
@@ -53,7 +59,13 @@ describe("Checkbox", () => {
 
 describe("Switch", () => {
   it("is named by its label", async () => {
-    await renderWithTheme(<Switch label="Dark mode" value={false} onValueChange={() => undefined} />);
+    await renderWithTheme(
+      <Switch
+        label="Dark mode"
+        value={false}
+        onValueChange={() => undefined}
+      />,
+    );
     expect(screen.getByRole("switch", { name: "Dark mode" })).not.toBeChecked();
   });
 });
@@ -82,10 +94,17 @@ describe("Tabs", () => {
 describe("TextField", () => {
   it("names the input by its label and reads the error as its hint", async () => {
     await renderWithTheme(
-      <TextField label="Title" description="What's the dish called?" error="Enter a title." value="" />,
+      <TextField
+        label="Title"
+        description="What's the dish called?"
+        error="Enter a title."
+        value=""
+      />,
     );
     const input = screen.getByLabelText("Title");
-    expect(input.props.accessibilityHint).toBe("Enter a title. What's the dish called?");
+    expect(input.props.accessibilityHint).toBe(
+      "Enter a title. What's the dish called?",
+    );
     expect(screen.getByText("Enter a title.")).toBeOnTheScreen();
   });
 });
@@ -106,7 +125,9 @@ describe("AlertDialog", () => {
         onConfirm={onConfirm}
       />,
     );
-    expect(screen.getByRole("heading", { name: "Delete recipe?" })).toBeOnTheScreen();
+    expect(
+      screen.getByRole("heading", { name: "Delete recipe?" }),
+    ).toBeOnTheScreen();
     await user.press(screen.getByRole("button", { name: "Delete" }));
     expect(onConfirm).toHaveBeenCalled();
     await user.press(screen.getByRole("button", { name: "Cancel" }));
@@ -132,8 +153,12 @@ describe("Select", () => {
       );
     }
     await renderWithTheme(<Harness />);
-    await user.press(screen.getByRole("button", { name: "Theme: none selected" }));
+    await user.press(
+      screen.getByRole("button", { name: "Theme: none selected" }),
+    );
     await user.press(screen.getByRole("radio", { name: "Dark" }));
-    expect(screen.getByRole("button", { name: "Theme: Dark" })).toBeOnTheScreen();
+    expect(
+      screen.getByRole("button", { name: "Theme: Dark" }),
+    ).toBeOnTheScreen();
   });
 });

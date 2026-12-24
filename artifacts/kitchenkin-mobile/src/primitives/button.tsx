@@ -8,14 +8,28 @@ import {
   type StyleProp,
   type ViewStyle,
 } from "react-native";
-import { useKkdsTheme, withAlpha, type KkdsColors, type KkdsTheme } from "../theme/theme";
+import {
+  useKkdsTheme,
+  withAlpha,
+  type KkdsColors,
+  type KkdsTheme,
+} from "../theme/theme";
 import { Icon, IconHidden, type IconComponent } from "./icon";
 import { Text, type TextSize } from "./text";
 
-export type ButtonVariant = "default" | "destructive" | "outline" | "secondary" | "ghost" | "link";
+export type ButtonVariant =
+  | "default"
+  | "destructive"
+  | "outline"
+  | "secondary"
+  | "ghost"
+  | "link";
 export type ButtonSize = "default" | "sm" | "lg" | "icon";
 
-export interface ButtonProps extends Omit<PressableProps, "children" | "style"> {
+export interface ButtonProps extends Omit<
+  PressableProps,
+  "children" | "style"
+> {
   /** Button text. For icon-only buttons use `size="icon"`, `icon`, and `aria-label`. */
   children?: React.ReactNode;
   variant?: ButtonVariant;
@@ -34,26 +48,62 @@ interface VariantColors {
   pressed: string;
 }
 
-function variantColors(theme: KkdsTheme, variant: ButtonVariant): VariantColors {
+function variantColors(
+  theme: KkdsTheme,
+  variant: ButtonVariant,
+): VariantColors {
   const c = theme.colors;
   switch (variant) {
     case "destructive":
-      return { background: c.destructive, border: c.destructive, text: "destructiveForeground", pressed: withAlpha(c.destructive, 0.85) };
+      return {
+        background: c.destructive,
+        border: c.destructive,
+        text: "destructiveForeground",
+        pressed: withAlpha(c.destructive, 0.85),
+      };
     case "outline":
-      return { background: "transparent", border: c.input, text: "foreground", pressed: c.muted };
+      return {
+        background: "transparent",
+        border: c.input,
+        text: "foreground",
+        pressed: c.muted,
+      };
     case "secondary":
-      return { background: c.secondary, border: c.secondary, text: "secondaryForeground", pressed: withAlpha(c.secondary, 0.8) };
+      return {
+        background: c.secondary,
+        border: c.secondary,
+        text: "secondaryForeground",
+        pressed: withAlpha(c.secondary, 0.8),
+      };
     case "ghost":
-      return { background: "transparent", border: "transparent", text: "foreground", pressed: withAlpha(c.accent, 0.4) };
+      return {
+        background: "transparent",
+        border: "transparent",
+        text: "foreground",
+        pressed: withAlpha(c.accent, 0.4),
+      };
     case "link":
-      return { background: "transparent", border: "transparent", text: "primaryText", pressed: "transparent" };
+      return {
+        background: "transparent",
+        border: "transparent",
+        text: "primaryText",
+        pressed: "transparent",
+      };
     default:
-      return { background: c.primary, border: c.primary, text: "primaryForeground", pressed: withAlpha(c.primary, 0.85) };
+      return {
+        background: c.primary,
+        border: c.primary,
+        text: "primaryForeground",
+        pressed: withAlpha(c.primary, 0.85),
+      };
   }
 }
 
 /** Visual heights; every size keeps a 44pt touch target (WCAG 2.5.5, Apple HIG). */
-const SIZE: Record<ButtonSize, { height: number; paddingHorizontal: number; text: TextSize }> = {
+const SIZE: Record<
+  ButtonSize,
+  { height: number; paddingHorizontal: number; text: TextSize }
+> = {
   default: { height: 44, paddingHorizontal: 16, text: "sm" },
   sm: { height: 36, paddingHorizontal: 12, text: "xs" },
   lg: { height: 48, paddingHorizontal: 32, text: "base" },
@@ -69,7 +119,10 @@ const SIZE: Record<ButtonSize, { height: number; paddingHorizontal: number; text
  * **Accessibility:** Label icon-only buttons with `aria-label`. Small
  * buttons get `hitSlop` so the touch target stays 44pt.
  */
-export const Button = React.forwardRef<React.ComponentRef<typeof View>, ButtonProps>(function Button(
+export const Button = React.forwardRef<
+  React.ComponentRef<typeof View>,
+  ButtonProps
+>(function Button(
   {
     children,
     variant = "default",
@@ -104,7 +157,8 @@ export const Button = React.forwardRef<React.ComponentRef<typeof View>, ButtonPr
           minWidth: size === "icon" ? metrics.height : undefined,
           paddingHorizontal: metrics.paddingHorizontal,
           borderRadius: theme.tokens.radius.md,
-          backgroundColor: pressed && !inactive ? colors.pressed : colors.background,
+          backgroundColor:
+            pressed && !inactive ? colors.pressed : colors.background,
           borderColor: colors.border,
           opacity: disabled ? 0.5 : 1,
         },

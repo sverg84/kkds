@@ -46,7 +46,10 @@ function CardTitle({
   render,
   ...props
 }: useRender.ComponentProps<"div">) {
-  return renderSlot("div", render, mergeProps<"div">(
+  return renderSlot(
+    "div",
+    render,
+    mergeProps<"div">(
       {
         className: cn(
           "text-base leading-normal font-medium group-data-[size=sm]/card:text-sm",
@@ -54,7 +57,9 @@ function CardTitle({
         ),
       },
       props,
-    ), { slot: "card-title" });
+    ),
+    { slot: "card-title" },
+  );
 }
 
 function CardDescription({ className, ...props }: React.ComponentProps<"div">) {

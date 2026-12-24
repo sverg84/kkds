@@ -34,7 +34,9 @@ export const WithError: Story = {
   args: { error: "Enter a title.", value: "" },
 };
 
-export const Optional: Story = { args: { label: "Description", optional: true, multiline: true } };
+export const Optional: Story = {
+  args: { label: "Description", optional: true, multiline: true },
+};
 
 export const BareInputs: Story = {
   render: () => (
@@ -48,14 +50,22 @@ export const BareInputs: Story = {
 
 function CheckboxDemo() {
   const [checked, setChecked] = React.useState(false);
-  return <Checkbox label="Optional ingredient" checked={checked} onCheckedChange={setChecked} />;
+  return (
+    <Checkbox
+      label="Optional ingredient"
+      checked={checked}
+      onCheckedChange={setChecked}
+    />
+  );
 }
 
 export const CheckboxStory: Story = {
   name: "Checkbox",
   render: () => <CheckboxDemo />,
   play: async ({ canvasElement }) => {
-    const box = within(canvasElement).getByRole("checkbox", { name: "Optional ingredient" });
+    const box = within(canvasElement).getByRole("checkbox", {
+      name: "Optional ingredient",
+    });
     await userEvent.click(box);
     await expect(box).toHaveAttribute("aria-checked", "true");
   },
@@ -73,7 +83,10 @@ function SwitchDemo() {
   );
 }
 
-export const SwitchStory: Story = { name: "Switch", render: () => <SwitchDemo /> };
+export const SwitchStory: Story = {
+  name: "Switch",
+  render: () => <SwitchDemo />,
+};
 
 function TabsDemo() {
   const [value, setValue] = React.useState<"mine" | "favorites">("mine");
@@ -96,6 +109,8 @@ export const TabsStory: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await userEvent.click(canvas.getByRole("tab", { name: "Favorites" }));
-    await expect(canvas.getByRole("tab", { name: "Favorites" })).toHaveAttribute("aria-selected", "true");
+    await expect(
+      canvas.getByRole("tab", { name: "Favorites" }),
+    ).toHaveAttribute("aria-selected", "true");
   },
 };

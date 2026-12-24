@@ -1,5 +1,5 @@
-import iconUrl from '../../public/icon.png';
-import logoUrl from '../../public/logo.svg';
+import iconUrl from "../../public/icon.png";
+import logoUrl from "../../public/logo.svg";
 import {
   Badge,
   Button,
@@ -12,45 +12,39 @@ import {
   Input,
   Label,
   Switch,
-} from '@sverg84/kkds-web';
+} from "@sverg84/kkds-web";
 
 const CORE_SWATCHES = [
-  { name: 'Primary', className: 'bg-primary' },
-  { name: 'Secondary', className: 'bg-secondary' },
-  { name: 'Accent', className: 'bg-accent' },
+  { name: "Primary", className: "bg-primary" },
+  { name: "Secondary", className: "bg-secondary" },
+  { name: "Accent", className: "bg-accent" },
 ] as const;
 
 const SUPPORTING_SWATCHES = [
-  { name: 'Background', className: 'border bg-background' },
-  { name: 'Foreground', className: 'bg-foreground' },
-  { name: 'Muted', className: 'bg-muted' },
-  { name: 'Destructive', className: 'bg-destructive' },
-  { name: 'Border', className: 'bg-border' },
+  { name: "Background", className: "border bg-background" },
+  { name: "Foreground", className: "bg-foreground" },
+  { name: "Muted", className: "bg-muted" },
+  { name: "Destructive", className: "bg-destructive" },
+  { name: "Border", className: "bg-border" },
 ] as const;
 
 const TYPE_SCALE = [
-  { label: 'Display', className: 'text-4xl font-bold' },
-  { label: 'Heading', className: 'text-2xl font-semibold' },
-  { label: 'Body', className: 'text-base' },
-  { label: 'Label', className: 'text-sm font-medium' },
-  { label: 'Caption', className: 'text-sm text-muted-foreground' },
+  { label: "Display", className: "text-4xl font-bold" },
+  { label: "Heading", className: "text-2xl font-semibold" },
+  { label: "Body", className: "text-base" },
+  { label: "Label", className: "text-sm font-medium" },
+  { label: "Caption", className: "text-sm text-muted-foreground" },
 ] as const;
 
 const SPACING_SCALE = [
-  { label: '4', className: 'w-4' },
-  { label: '8', className: 'w-8' },
-  { label: '12', className: 'w-12' },
-  { label: '16', className: 'w-16' },
-  { label: '24', className: 'w-24' },
+  { label: "4", className: "w-4" },
+  { label: "8", className: "w-8" },
+  { label: "12", className: "w-12" },
+  { label: "16", className: "w-16" },
+  { label: "24", className: "w-24" },
 ] as const;
 
-function Swatch({
-  name,
-  className,
-}: {
-  name: string;
-  className: string;
-}) {
+function Swatch({ name, className }: { name: string; className: string }) {
   return (
     <div className="space-y-2">
       <div className={`h-16 rounded-lg ${className}`} />
@@ -117,7 +111,10 @@ export function OverviewPage() {
             <CardContent className="space-y-4">
               <div className="space-y-1.5">
                 <Label htmlFor="overview-name">Recipe name</Label>
-                <Input id="overview-name" placeholder="e.g. Spiced tomato soup" />
+                <Input
+                  id="overview-name"
+                  placeholder="e.g. Spiced tomato soup"
+                />
               </div>
               <div className="flex items-center gap-2">
                 <Switch defaultChecked id="overview-notify" />
@@ -222,21 +219,29 @@ export function LogoPage() {
         <div>
           <h2 className="font-semibold">Primary mark</h2>
           <p className="text-sm text-muted-foreground">
-            The KK logomark — two K letterforms cascading diagonally, coral-orange
-            over warm brown, on a warm cream ground. Use it as-is; never
-            redraw, recolor, or change the colors individually.
+            The KK logomark — two K letterforms cascading diagonally,
+            coral-orange over warm brown, on a warm cream ground. Use it as-is;
+            never redraw, recolor, or change the colors individually.
           </p>
         </div>
         <div className="flex flex-wrap gap-8">
           <div className="flex flex-col items-center gap-3">
             <div className="flex h-28 w-28 items-center justify-center rounded-2xl border bg-background shadow-sm">
-              <img src={logoUrl} alt="KitchenKin KK mark on light" className="h-24 w-24 rounded-xl" />
+              <img
+                src={logoUrl}
+                alt="KitchenKin KK mark on light"
+                className="h-24 w-24 rounded-xl"
+              />
             </div>
             <span className="text-xs text-muted-foreground">On light</span>
           </div>
           <div className="flex flex-col items-center gap-3">
             <div className="flex h-28 w-28 items-center justify-center rounded-2xl border bg-foreground shadow-sm">
-              <img src={logoUrl} alt="KitchenKin KK mark on dark" className="h-24 w-24 rounded-xl" />
+              <img
+                src={logoUrl}
+                alt="KitchenKin KK mark on dark"
+                className="h-24 w-24 rounded-xl"
+              />
             </div>
             <span className="text-xs text-muted-foreground">On dark</span>
           </div>
@@ -247,7 +252,8 @@ export function LogoPage() {
         <div>
           <h2 className="font-semibold">Size guide</h2>
           <p className="text-sm text-muted-foreground">
-            The mark is an SVG and scales cleanly from favicon to large display sizes.
+            The mark is an SVG and scales cleanly from favicon to large display
+            sizes.
           </p>
         </div>
         <div className="flex flex-wrap items-end gap-6">
@@ -305,7 +311,9 @@ export function LayoutPage() {
               <span className="w-8 text-xs text-muted-foreground">
                 {space.label}
               </span>
-              <div className={`h-3 rounded-full bg-primary ${space.className}`} />
+              <div
+                className={`h-3 rounded-full bg-primary ${space.className}`}
+              />
             </div>
           ))}
         </div>
@@ -318,10 +326,10 @@ export function LayoutPage() {
         </p>
         <div className="mt-6 grid grid-cols-2 gap-4">
           {[
-            { label: 'Small', className: 'rounded-sm' },
-            { label: 'Medium', className: 'rounded-md' },
-            { label: 'Large', className: 'rounded-lg' },
-            { label: 'Extra large', className: 'rounded-xl' },
+            { label: "Small", className: "rounded-sm" },
+            { label: "Medium", className: "rounded-md" },
+            { label: "Large", className: "rounded-lg" },
+            { label: "Extra large", className: "rounded-xl" },
           ].map((radius) => (
             <div
               key={radius.label}

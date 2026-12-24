@@ -23,7 +23,13 @@ const CUISINES = [
   "Mediterranean",
 ] as const;
 
-const DIETARY = ["Vegetarian", "Vegan", "Gluten-free", "Dairy-free", "Nut-free"] as const;
+const DIETARY = [
+  "Vegetarian",
+  "Vegan",
+  "Gluten-free",
+  "Dairy-free",
+  "Nut-free",
+] as const;
 
 function BasicCombobox() {
   return (

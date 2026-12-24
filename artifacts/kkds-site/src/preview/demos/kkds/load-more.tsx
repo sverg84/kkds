@@ -17,7 +17,9 @@ export function LoadMoreDemo() {
     setLoading(true);
     setTimeout(() => {
       const next = Math.min(count + PAGE, TOTAL);
-      setStatus(`Loaded ${next - count} more recipes. Showing ${next} of ${TOTAL}.`);
+      setStatus(
+        `Loaded ${next - count} more recipes. Showing ${next} of ${TOTAL}.`,
+      );
       setCount(next);
       setLoading(false);
     }, 700);
@@ -42,7 +44,12 @@ export function LoadMoreDemo() {
       <div className="rounded-xl border bg-card p-6">
         <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
           {Array.from({ length: count }, (_, i) => (
-            <RecipeCard key={i} title={`Recipe ${i + 1}`} prepTime="10 min" headingLevel={2} />
+            <RecipeCard
+              key={i}
+              title={`Recipe ${i + 1}`}
+              prepTime="10 min"
+              headingLevel={2}
+            />
           ))}
         </div>
         <LoadMore

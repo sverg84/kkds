@@ -23,7 +23,11 @@ const entries: IngredientEditorEntry[] = [
 describe("ingredient editor rows", () => {
   it("round-trips sections through editor rows", () => {
     const stored = fromIngredientEditorEntries(entries.slice(0, 4));
-    expect(stored.map((i) => i.section)).toEqual([null, "For the sauce", "For the sauce"]);
+    expect(stored.map((i) => i.section)).toEqual([
+      null,
+      "For the sauce",
+      "For the sauce",
+    ]);
     expect(toIngredientEditorEntries(stored)).toEqual(entries.slice(0, 4));
   });
 
@@ -48,7 +52,9 @@ describe("ingredient editor rows", () => {
 
   it("infers the quantity field", () => {
     expect(inferIngredientQuantityField(entries)).toBe("quantity");
-    expect(inferIngredientQuantityField([{ name: "egg", amount: "2" }])).toBe("amount");
+    expect(inferIngredientQuantityField([{ name: "egg", amount: "2" }])).toBe(
+      "amount",
+    );
   });
 });
 

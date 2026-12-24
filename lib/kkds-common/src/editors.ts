@@ -7,7 +7,8 @@ import type { RecipeIngredient } from "./types/recipe";
 
 /** Generates a stable id for a new row. */
 export function createRowId(): string {
-  const cryptoLike = (globalThis as { crypto?: { randomUUID?: () => string } }).crypto;
+  const cryptoLike = (globalThis as { crypto?: { randomUUID?: () => string } })
+    .crypto;
   return cryptoLike?.randomUUID?.() ?? Math.random().toString(36).slice(2);
 }
 
@@ -17,7 +18,10 @@ export function createRowId(): string {
  * An ingredient row being edited. `id` is optional: rows without one get a
  * stable key from the editor, so form schemas that reject extra fields work.
  */
-export type IngredientEditorItem = RecipeIngredient & { id?: string; kind?: undefined };
+export type IngredientEditorItem = RecipeIngredient & {
+  id?: string;
+  kind?: undefined;
+};
 
 /**
  * A section heading row ("For the sauce"). The ingredient rows after it,
@@ -31,10 +35,14 @@ export interface IngredientSectionItem {
 }
 
 /** A row of `IngredientEditor`: an ingredient, or a section heading. */
-export type IngredientEditorEntry = IngredientEditorItem | IngredientSectionItem;
+export type IngredientEditorEntry =
+  | IngredientEditorItem
+  | IngredientSectionItem;
 
 /** True for a section heading row. */
-export function isIngredientSection(entry: IngredientEditorEntry): entry is IngredientSectionItem {
+export function isIngredientSection(
+  entry: IngredientEditorEntry,
+): entry is IngredientSectionItem {
   return entry.kind === "section";
 }
 
@@ -82,7 +90,9 @@ export function fromIngredientEditorEntries(
 }
 
 /** Indexes of section rows with no ingredient row after them (before the next section). */
-export function findEmptyIngredientSections(entries: readonly IngredientEditorEntry[]): number[] {
+export function findEmptyIngredientSections(
+  entries: readonly IngredientEditorEntry[],
+): number[] {
   const empty: number[] = [];
   entries.forEach((entry, index) => {
     if (!isIngredientSection(entry)) return;
@@ -102,7 +112,9 @@ export type IngredientQuantityField = "quantity" | "amount";
 export function inferIngredientQuantityField(
   ingredients: readonly IngredientEditorEntry[],
 ): IngredientQuantityField {
-  return ingredients.some((item) => !isIngredientSection(item) && item.amount !== undefined)
+  return ingredients.some(
+    (item) => !isIngredientSection(item) && item.amount !== undefined,
+  )
     ? "amount"
     : "quantity";
 }
@@ -165,11 +177,15 @@ export function describeIngredientEntryPosition(
   if (isIngredientSection(entry)) return label;
   const section = ingredientSectionAbove(entries, index);
   if (section) return `${label}, in ${section}`;
-  return entries.some(isIngredientSection) ? `${label}, before the first section` : label;
+  return entries.some(isIngredientSection)
+    ? `${label}, before the first section`
+    : label;
 }
 
 /** "3 ingredients": counts ingredient rows only. */
-export function describeIngredientCount(entries: readonly IngredientEditorEntry[]): string {
+export function describeIngredientCount(
+  entries: readonly IngredientEditorEntry[],
+): string {
   const count = entries.filter((item) => !isIngredientSection(item)).length;
   return `${count} ${count === 1 ? "ingredient" : "ingredients"}`;
 }
@@ -183,11 +199,18 @@ export interface StepEditorItem {
 }
 
 /** Wraps plain instruction strings (KitchenKin's `instructions`) as editor rows. */
-export function toStepEditorItems(instructions: readonly string[]): StepEditorItem[] {
-  return instructions.map((instruction) => ({ id: createRowId(), instruction }));
+export function toStepEditorItems(
+  instructions: readonly string[],
+): StepEditorItem[] {
+  return instructions.map((instruction) => ({
+    id: createRowId(),
+    instruction,
+  }));
 }
 
 /** A step's text for button labels: the first 40 characters. */
 export function describeStep(item: StepEditorItem): string {
-  return item.instruction.length > 40 ? `${item.instruction.slice(0, 40)}…` : item.instruction;
+  return item.instruction.length > 40
+    ? `${item.instruction.slice(0, 40)}…`
+    : item.instruction;
 }

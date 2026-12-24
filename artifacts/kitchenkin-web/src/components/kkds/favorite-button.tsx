@@ -109,7 +109,9 @@ export function FavoriteButton({
     <span className="inline-flex">
       <Toggle
         data-slot="favorite-button"
-        aria-label={showLabel ? undefined : (label ?? `Save ${recipeTitle} to favorites`)}
+        aria-label={
+          showLabel ? undefined : (label ?? `Save ${recipeTitle} to favorites`)
+        }
         pressed={pressed}
         onPressedChange={handleChange}
         disabled={disabled}

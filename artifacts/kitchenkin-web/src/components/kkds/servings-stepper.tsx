@@ -99,9 +99,7 @@ export function ServingsStepper({
         </NumberField.Decrement>
         {/* The input's id comes from Root, which keeps the buttons'
             aria-controls pointing at it. */}
-        <NumberField.Input
-          className="h-9 w-14 bg-transparent text-center text-base tabular-nums outline-none focus-visible:ring-3 focus-visible:ring-inset focus-visible:ring-ring/50 md:text-sm"
-        />
+        <NumberField.Input className="h-9 w-14 bg-transparent text-center text-base tabular-nums outline-none focus-visible:ring-3 focus-visible:ring-inset focus-visible:ring-ring/50 md:text-sm" />
         <NumberField.Increment
           aria-label={`Increase ${noun}`}
           className={cn(buttonClassName, "border-l border-input")}

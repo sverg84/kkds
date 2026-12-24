@@ -7,11 +7,13 @@
 import { readFileSync } from "node:fs";
 
 const failures = [];
-const read = (file) => readFileSync(new URL(`../dist/${file}`, import.meta.url), "utf8");
+const read = (file) =>
+  readFileSync(new URL(`../dist/${file}`, import.meta.url), "utf8");
 const directive = /^\s*["']use client["'];?/;
 
 for (const file of ["index.js", "index.cjs"]) {
-  if (!directive.test(read(file))) failures.push(`${file} must start with "use client".`);
+  if (!directive.test(read(file)))
+    failures.push(`${file} must start with "use client".`);
 }
 
 // Specifiers dist/server.* may import. Each is either platform-neutral, or a
@@ -35,7 +37,8 @@ const CLIENT_ONLY =
 
 for (const file of ["server.js", "server.cjs"]) {
   const code = read(file);
-  if (directive.test(code)) failures.push(`${file} must not start with "use client".`);
+  if (directive.test(code))
+    failures.push(`${file} must not start with "use client".`);
 
   const hooks = new Set(code.match(CLIENT_ONLY) ?? []);
   if (hooks.size > 0) {
@@ -68,4 +71,4 @@ if (failures.length > 0) {
   console.error(`check-rsc-boundaries: failed\n  - ${failures.join("\n  - ")}`);
   process.exit(1);
 }
-console.log("check-rsc-boundaries: index is \"use client\"; server is RSC-safe.");
+console.log('check-rsc-boundaries: index is "use client"; server is RSC-safe.');

@@ -21,7 +21,7 @@
  * the nearest Reanimated Easing preset — see docs/mobile-readiness.md.
  */
 
-import tokens from './generated/tokens';
+import tokens from "./generated/tokens";
 
 /** Platform-neutral motion specification: duration in ms + easing curve. */
 export interface MotionSpec {
@@ -33,7 +33,7 @@ export interface MotionSpec {
 
 /** Parses a CSS time string (`"200ms"`) into a numeric millisecond value. */
 function ms(cssTime: string): number {
-  return parseInt(cssTime.replace(/ms$/, ''), 10);
+  return parseInt(cssTime.replace(/ms$/, ""), 10);
 }
 
 const d = tokens.motion.duration;
@@ -60,8 +60,8 @@ export const motion = {
    * Enter is slower than exit so the UI feels responsive when dismissing.
    */
   overlay: {
-    enter: { duration: ms(d.normal), ease: e.enter  } satisfies MotionSpec,
-    exit:  { duration: ms(d.fast),   ease: e.exit   } satisfies MotionSpec,
+    enter: { duration: ms(d.normal), ease: e.enter } satisfies MotionSpec,
+    exit: { duration: ms(d.fast), ease: e.exit } satisfies MotionSpec,
   },
 
   /**
@@ -69,8 +69,8 @@ export const motion = {
    * Longer enter duration gives the user time to read the message.
    */
   toast: {
-    enter: { duration: ms(d.slow),   ease: e.enter  } satisfies MotionSpec,
-    exit:  { duration: ms(d.normal), ease: e.exit   } satisfies MotionSpec,
+    enter: { duration: ms(d.slow), ease: e.enter } satisfies MotionSpec,
+    exit: { duration: ms(d.normal), ease: e.exit } satisfies MotionSpec,
   },
 
   /**

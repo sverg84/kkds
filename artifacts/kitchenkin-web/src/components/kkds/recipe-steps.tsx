@@ -1,7 +1,10 @@
-import { useId, type ReactNode } from 'react';
-import { normalizeRecipeSteps, type RecipeStepInput } from '@sverg84/kkds-common';
-import { cn } from '../../lib/utils';
-import { TitledSection, type HeadingLevel } from './section-heading';
+import { useId, type ReactNode } from "react";
+import {
+  normalizeRecipeSteps,
+  type RecipeStepInput,
+} from "@sverg84/kkds-common";
+import { cn } from "../../lib/utils";
+import { TitledSection, type HeadingLevel } from "./section-heading";
 
 export interface RecipeStepsProps {
   /** Steps as `RecipeStep` objects or plain strings (numbered by position). */
@@ -60,7 +63,7 @@ export function RecipeSteps({
             >
               {step.step}
             </span>
-            <div className={cn('min-w-0 space-y-1.5 pt-1 leading-relaxed')}>
+            <div className={cn("min-w-0 space-y-1.5 pt-1 leading-relaxed")}>
               <p>{step.instruction}</p>
               {step.tip && (
                 <p className="rounded-md bg-muted px-3 py-2 text-muted-foreground">

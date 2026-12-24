@@ -6,6 +6,7 @@ description: Converted hex values from globals.css OKLCH, and dark-mode palette 
 # KitchenKin token decisions
 
 ## Light-mode OKLCH → hex conversions (from apps/web/src/app/globals.css)
+
 - background `oklch(96.48% 0.0224 109.54)` → `#f4f5e4` warm cream
 - foreground `oklch(42.08% 0.0704 53.92)` → `#6b4226` warm brown
 - primary `oklch(72.98% 0.1702 37.21)` → `#ff7b54` coral-orange
@@ -18,7 +19,9 @@ description: Converted hex values from globals.css OKLCH, and dark-mode palette 
 - ring `oklch(0.708 0 0)` → `#a1a1a1`
 
 ## Dark-mode design decisions
+
 **Why:** Task required warm dark brown surfaces (not cold grays). Mobile app dark palette (#000000 bg, #212225 element) used as surface depth cue.
+
 - background: `#1c1208` (very dark warm brown)
 - card: `#241a0d` (elevated surface)
 - border/input: `#3a2614`
@@ -28,12 +31,15 @@ description: Converted hex values from globals.css OKLCH, and dark-mode palette 
 - sidebar mirrors background
 
 ## Typography
+
 - sans: Quicksand (Google Fonts) — task plan overrides Spline Sans from mobile global.css
 - serif: Georgia
 - mono: system monospace stack from mobile global.css
 
 ## Radius
+
 - base: `0.625rem` (matches web app --radius exactly)
 
 ## Brand asset
+
 - `apps/mobile/assets/images/icon.png` → `artifacts/kitchenkin-web/docs/references/logos/icon.png` and `public/icon.png`

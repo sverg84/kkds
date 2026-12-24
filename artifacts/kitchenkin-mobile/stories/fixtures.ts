@@ -27,7 +27,8 @@ export const IMAGES = {
 
 export const CARBONARA = {
   title: "Pasta Carbonara",
-  description: "Guanciale, eggs, pecorino and black pepper. Ready in half an hour.",
+  description:
+    "Guanciale, eggs, pecorino and black pepper. Ready in half an hour.",
   imageUrl: IMAGES.carbonara,
   tags: ["ITALIAN", "WEEKNIGHT"],
   allergens: ["EGGS", "DAIRY", "WHEAT"],
@@ -47,21 +48,51 @@ export const CURRY = {
 
 export const INGREDIENTS: RecipeIngredient[] = [
   { id: "i1", quantity: "400", unit: "g", name: "spaghetti" },
-  { id: "i2", quantity: "150", unit: "g", name: "guanciale", note: "or pancetta" },
+  {
+    id: "i2",
+    quantity: "150",
+    unit: "g",
+    name: "guanciale",
+    note: "or pancetta",
+  },
   { id: "i3", quantity: "4", name: "egg yolks" },
-  { id: "i4", quantity: "1/2", unit: "cup", name: "Pecorino Romano", note: "finely grated", section: "To finish" },
-  { id: "i5", quantity: null, name: "black pepper", note: "to taste", section: "To finish" },
+  {
+    id: "i4",
+    quantity: "1/2",
+    unit: "cup",
+    name: "Pecorino Romano",
+    note: "finely grated",
+    section: "To finish",
+  },
+  {
+    id: "i5",
+    quantity: null,
+    name: "black pepper",
+    note: "to taste",
+    section: "To finish",
+  },
 ];
 
 export const STEPS: RecipeStep[] = [
-  { step: 1, instruction: "Cook the spaghetti in well-salted water until al dente." },
+  {
+    step: 1,
+    instruction: "Cook the spaghetti in well-salted water until al dente.",
+  },
   {
     step: 2,
     instruction: "Crisp the guanciale in a dry pan over medium heat.",
     tip: "Start it in a cold pan so the fat renders slowly.",
   },
-  { step: 3, instruction: "Whisk the yolks and most of the cheese with plenty of pepper." },
-  { step: 4, instruction: "Toss everything off the heat, loosening with pasta water until glossy." },
+  {
+    step: 3,
+    instruction:
+      "Whisk the yolks and most of the cheese with plenty of pepper.",
+  },
+  {
+    step: 4,
+    instruction:
+      "Toss everything off the heat, loosening with pasta water until glossy.",
+  },
 ];
 
 export const TAG_OPTIONS = [

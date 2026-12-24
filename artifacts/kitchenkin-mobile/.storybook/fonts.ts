@@ -12,7 +12,10 @@ export function registerQuicksand(): Promise<unknown> {
   const files = { normal: regular, medium, semibold, bold } as const;
   return Promise.all(
     (Object.keys(files) as (keyof typeof files)[]).map(async (weight) => {
-      const face = new FontFace(QUICKSAND_FONTS[weight], `url(${files[weight]})`);
+      const face = new FontFace(
+        QUICKSAND_FONTS[weight],
+        `url(${files[weight]})`,
+      );
       document.fonts.add(await face.load());
     }),
   );

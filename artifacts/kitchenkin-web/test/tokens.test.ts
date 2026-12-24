@@ -59,7 +59,12 @@ function contrast(scope: string, fg: string, bg: string): number {
 }
 
 /** `overlay` at `alpha` composited over `base`, like `bg-input/30` on a page. */
-function over(scope: string, overlay: string, alpha: number, base: string): number[] {
+function over(
+  scope: string,
+  overlay: string,
+  alpha: number,
+  base: string,
+): number[] {
   const top = hslToRgb(hslVar(scope, overlay));
   const bottom = hslToRgb(hslVar(scope, base));
   return top.map((v, i) => v * alpha + bottom[i]! * (1 - alpha));
@@ -76,11 +81,26 @@ const PAIRS: Array<[string, string, number, string]> = [
   ["muted-foreground", "card", TEXT, "secondary text on cards"],
   ["muted-foreground", "muted", TEXT, "secondary text on muted surfaces"],
   ["primary-foreground", "primary", TEXT, "primary buttons"],
-  ["secondary-foreground", "secondary", TEXT, "secondary buttons, category badges"],
+  [
+    "secondary-foreground",
+    "secondary",
+    TEXT,
+    "secondary buttons, category badges",
+  ],
   ["destructive-foreground", "destructive", TEXT, "destructive buttons"],
-  ["accent-foreground", "accent", TEXT, "highlighted menu, select, and combobox items"],
+  [
+    "accent-foreground",
+    "accent",
+    TEXT,
+    "highlighted menu, select, and combobox items",
+  ],
   ["popover-foreground", "popover", TEXT, "menu and listbox text"],
-  ["muted-foreground", "popover", TEXT, "group labels and shortcuts in popovers"],
+  [
+    "muted-foreground",
+    "popover",
+    TEXT,
+    "group labels and shortcuts in popovers",
+  ],
   ["destructive-text", "background", TEXT, "field errors, destructive alerts"],
   ["destructive-text", "card", TEXT, "errors on cards and popovers"],
   ["primary-text", "background", TEXT, "link buttons, toast actions"],
@@ -109,10 +129,12 @@ describe("dark theme input fill", () => {
     ["card", "a field on a card, or a combobox search field in a popover"],
   ])("muted-foreground on input/30 over %s ≥ 4.5:1 (%s)", (base) => {
     const fill = over(".dark", "input", 0.3, base);
-    expect(ratio(hslToRgb(hslVar(".dark", "muted-foreground")), fill)).toBeGreaterThanOrEqual(
-      TEXT,
-    );
-    expect(ratio(hslToRgb(hslVar(".dark", "foreground")), fill)).toBeGreaterThanOrEqual(TEXT);
+    expect(
+      ratio(hslToRgb(hslVar(".dark", "muted-foreground")), fill),
+    ).toBeGreaterThanOrEqual(TEXT);
+    expect(
+      ratio(hslToRgb(hslVar(".dark", "foreground")), fill),
+    ).toBeGreaterThanOrEqual(TEXT);
   });
 });
 

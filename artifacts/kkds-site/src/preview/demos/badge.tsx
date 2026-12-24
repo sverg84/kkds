@@ -1,5 +1,5 @@
-import { Badge } from '@sverg84/kkds-web';
-import { Row } from '../parts';
+import { Badge } from "@sverg84/kkds-web";
+import { Row } from "../parts";
 
 export function BadgeDemo() {
   return (

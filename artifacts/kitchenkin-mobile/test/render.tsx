@@ -17,7 +17,7 @@ export function renderWithTheme(
 
 /** Messages passed to `AccessibilityInfo.announceForAccessibility`, in order. */
 export function announcements(): string[] {
-  return (AccessibilityInfo.announceForAccessibility as jest.Mock).mock.calls.map(
-    ([message]) => message as string,
-  );
+  return (
+    AccessibilityInfo.announceForAccessibility as jest.Mock
+  ).mock.calls.map(([message]) => message as string);
 }

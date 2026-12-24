@@ -18,7 +18,11 @@
  */
 
 import type { AllergenTag, DietaryTag } from "./allergens";
-import type { RecipeCategory, RecipeIngredient, RecipeStepInput } from "./recipe";
+import type {
+  RecipeCategory,
+  RecipeIngredient,
+  RecipeStepInput,
+} from "./recipe";
 
 // ─── Layer 3: KitchenKin Semantic Components ──────────────────────────────────
 

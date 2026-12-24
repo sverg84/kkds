@@ -18,7 +18,9 @@ import {
 import { expectNoAxeViolations } from "./axe";
 
 const liveText = (container: Element) =>
-  [...container.querySelectorAll("[aria-live]")].map((el) => el.textContent).join(" ");
+  [...container.querySelectorAll("[aria-live]")]
+    .map((el) => el.textContent)
+    .join(" ");
 
 describe("RecipeSearchBar", () => {
   function Harness({ onSubmit }: { onSubmit?: (v: string) => void }) {
@@ -62,11 +64,15 @@ describe("RecipeSearchBar", () => {
 describe("FavoriteButton", () => {
   it("has a constant name and toggles aria-pressed", async () => {
     const { container } = render(<FavoriteButton recipeTitle="Carbonara" />);
-    const button = screen.getByRole("button", { name: "Save Carbonara to favorites" });
+    const button = screen.getByRole("button", {
+      name: "Save Carbonara to favorites",
+    });
     expect(button).toHaveAttribute("aria-pressed", "false");
     await userEvent.click(button);
     expect(button).toHaveAttribute("aria-pressed", "true");
-    expect(screen.getByRole("button", { name: "Save Carbonara to favorites" })).toBe(button);
+    expect(
+      screen.getByRole("button", { name: "Save Carbonara to favorites" }),
+    ).toBe(button);
     expect(liveText(container)).toContain("Saved to favorites");
     await expectNoAxeViolations(container);
   });
@@ -78,7 +84,10 @@ describe("FavoriteButton", () => {
         reject = () => r(new Error("offline"));
       });
     const { container } = render(
-      <FavoriteButton recipeTitle="Carbonara" onPressedChange={onPressedChange} />,
+      <FavoriteButton
+        recipeTitle="Carbonara"
+        onPressedChange={onPressedChange}
+      />,
     );
     const button = screen.getByRole("button");
     await userEvent.click(button);
@@ -96,10 +105,14 @@ describe("ServingsStepper", () => {
       <ServingsStepper defaultValue={4} onValueChange={onValueChange} />,
     );
     expect(screen.getByRole("textbox", { name: "Servings" })).toHaveValue("4");
-    await userEvent.click(screen.getByRole("button", { name: "Increase servings" }));
+    await userEvent.click(
+      screen.getByRole("button", { name: "Increase servings" }),
+    );
     expect(onValueChange).toHaveBeenLastCalledWith(5);
     expect(liveText(container)).toContain("5 servings");
-    await userEvent.click(screen.getByRole("button", { name: "Decrease servings" }));
+    await userEvent.click(
+      screen.getByRole("button", { name: "Decrease servings" }),
+    );
     expect(onValueChange).toHaveBeenLastCalledWith(4);
     await expectNoAxeViolations(container);
   });
@@ -122,7 +135,10 @@ describe("TagPicker", () => {
     expect(screen.getByRole("group", { name: "Tags" })).toBeInTheDocument();
     await userEvent.tab();
     await userEvent.keyboard("{ArrowRight} ");
-    expect(screen.getByRole("button", { name: "Spicy" })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByRole("button", { name: "Spicy" })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
     const data = new FormData(container.querySelector("form")!);
     expect(data.getAll("tags")).toEqual(["SPICY"]);
     await expectNoAxeViolations(container);
@@ -135,50 +151,85 @@ describe("IngredientEditor", () => {
       { id: "a", amount: "400", unit: "g", name: "spaghetti" },
       { id: "b", amount: "4", unit: "", name: "egg yolks" },
     ]);
-    return <IngredientEditor ingredients={items} onIngredientsChange={setItems} />;
+    return (
+      <IngredientEditor ingredients={items} onIngredientsChange={setItems} />
+    );
   }
 
   it("labels every field and names remove buttons", async () => {
     const { container } = render(<Harness />);
-    expect(screen.getByRole("group", { name: "Ingredients" })).toBeInTheDocument();
-    expect(screen.getByRole("textbox", { name: "Amount, ingredient 2" })).toHaveValue("4");
-    expect(screen.getByRole("button", { name: "Remove ingredient 1: spaghetti" })).toBeInTheDocument();
+    expect(
+      screen.getByRole("group", { name: "Ingredients" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("textbox", { name: "Amount, ingredient 2" }),
+    ).toHaveValue("4");
+    expect(
+      screen.getByRole("button", { name: "Remove ingredient 1: spaghetti" }),
+    ).toBeInTheDocument();
     await expectNoAxeViolations(container);
   });
 
   it("manages focus and announces adds and removals", async () => {
     const { container } = render(<Harness />);
 
-    await userEvent.click(screen.getByRole("button", { name: "Add ingredient" }));
+    await userEvent.click(
+      screen.getByRole("button", { name: "Add ingredient" }),
+    );
     await waitFor(() =>
-      expect(screen.getByRole("textbox", { name: "Amount, ingredient 3" })).toHaveFocus(),
+      expect(
+        screen.getByRole("textbox", { name: "Amount, ingredient 3" }),
+      ).toHaveFocus(),
     );
     expect(liveText(container)).toContain("Ingredient 3 added");
 
-    await userEvent.click(screen.getByRole("button", { name: "Remove ingredient 1: spaghetti" }));
-    await waitFor(() =>
-      expect(screen.getByRole("textbox", { name: "Amount, ingredient 1" })).toHaveValue("4"),
+    await userEvent.click(
+      screen.getByRole("button", { name: "Remove ingredient 1: spaghetti" }),
     );
-    expect(screen.getByRole("textbox", { name: "Amount, ingredient 1" })).toHaveFocus();
-    expect(liveText(container)).toContain("Ingredient 1 removed. 2 ingredients.");
+    await waitFor(() =>
+      expect(
+        screen.getByRole("textbox", { name: "Amount, ingredient 1" }),
+      ).toHaveValue("4"),
+    );
+    expect(
+      screen.getByRole("textbox", { name: "Amount, ingredient 1" }),
+    ).toHaveFocus();
+    expect(liveText(container)).toContain(
+      "Ingredient 1 removed. 2 ingredients.",
+    );
 
     // Removing the last row moves focus to the previous row.
-    await userEvent.click(screen.getByRole("button", { name: /^Remove ingredient 2/ }));
+    await userEvent.click(
+      screen.getByRole("button", { name: /^Remove ingredient 2/ }),
+    );
     await waitFor(() =>
-      expect(screen.getByRole("textbox", { name: "Amount, ingredient 1" })).toHaveFocus(),
+      expect(
+        screen.getByRole("textbox", { name: "Amount, ingredient 1" }),
+      ).toHaveFocus(),
     );
     // minItems = 1: the last row cannot be removed.
-    expect(screen.getByRole("button", { name: /^Remove ingredient 1/ })).toBeDisabled();
+    expect(
+      screen.getByRole("button", { name: /^Remove ingredient 1/ }),
+    ).toBeDisabled();
   });
 });
 
 describe("ImageDropzone", () => {
-  const PNG_BYTES = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 0x0d]);
+  const PNG_BYTES = new Uint8Array([
+    0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 0x0d,
+  ]);
   const JPEG_BYTES = new Uint8Array([0xff, 0xd8, 0xff, 0xe0, 0, 0x10]);
 
   function Harness({ accept }: { accept?: string }) {
     const [file, setFile] = React.useState<File | null | undefined>();
-    return <ImageDropzone value={file} onValueChange={setFile} maxSizeMb={1} accept={accept} />;
+    return (
+      <ImageDropzone
+        value={file}
+        onValueChange={setFile}
+        maxSizeMb={1}
+        accept={accept}
+      />
+    );
   }
 
   it("validates, announces, previews, and restores focus on remove", async () => {
@@ -188,12 +239,20 @@ describe("ImageDropzone", () => {
     expect(input).toHaveAttribute("type", "file");
     expect(input).toHaveAccessibleDescription(/up to 1 MB/);
 
-    await user.upload(input, new File(["x"], "notes.txt", { type: "text/plain" }));
+    await user.upload(
+      input,
+      new File(["x"], "notes.txt", { type: "text/plain" }),
+    );
     await waitFor(() => expect(input).toHaveAttribute("aria-invalid", "true"));
-    expect(input).toHaveAccessibleDescription(/notes\.txt isn't a supported image type/);
+    expect(input).toHaveAccessibleDescription(
+      /notes\.txt isn't a supported image type/,
+    );
     expect(liveText(container)).toContain("isn't a supported image type");
 
-    await user.upload(input, new File([PNG_BYTES], "pasta.png", { type: "image/png" }));
+    await user.upload(
+      input,
+      new File([PNG_BYTES], "pasta.png", { type: "image/png" }),
+    );
     await waitFor(() => expect(input).not.toHaveAttribute("aria-invalid"));
     expect(liveText(container)).toContain("pasta.png selected.");
     expect(container.querySelector("img")).toHaveAttribute("alt", "");
@@ -210,9 +269,14 @@ describe("ImageDropzone", () => {
     const input = screen.getByLabelText("Recipe photo");
 
     // A browser types a renamed text file by its new extension.
-    await user.upload(input, new File(["just text"], "pasta.png", { type: "image/png" }));
+    await user.upload(
+      input,
+      new File(["just text"], "pasta.png", { type: "image/png" }),
+    );
     await waitFor(() =>
-      expect(input).toHaveAccessibleDescription(/pasta\.png isn't a supported image type/),
+      expect(input).toHaveAccessibleDescription(
+        /pasta\.png isn't a supported image type/,
+      ),
     );
     expect(container.querySelector("img")).toBeNull();
   });
@@ -222,10 +286,16 @@ describe("ImageDropzone", () => {
     render(<Harness accept=".png,image/webp" />);
     const input = screen.getByLabelText("Recipe photo");
 
-    await user.upload(input, new File([JPEG_BYTES], "pasta.png", { type: "image/png" }));
+    await user.upload(
+      input,
+      new File([JPEG_BYTES], "pasta.png", { type: "image/png" }),
+    );
     await waitFor(() => expect(input).toHaveAttribute("aria-invalid", "true"));
 
-    await user.upload(input, new File([PNG_BYTES], "pasta.png", { type: "image/png" }));
+    await user.upload(
+      input,
+      new File([PNG_BYTES], "pasta.png", { type: "image/png" }),
+    );
     await waitFor(() => expect(input).not.toHaveAttribute("aria-invalid"));
   });
 
@@ -233,10 +303,14 @@ describe("ImageDropzone", () => {
     const user = userEvent.setup({ applyAccept: false });
     render(<Harness />);
     const input = screen.getByLabelText("Recipe photo");
-    const big = new File([PNG_BYTES, new Uint8Array(1024 * 1024)], "big.png", { type: "image/png" });
+    const big = new File([PNG_BYTES, new Uint8Array(1024 * 1024)], "big.png", {
+      type: "image/png",
+    });
 
     await user.upload(input, big);
-    await waitFor(() => expect(input).toHaveAccessibleDescription(/big\.png is larger than 1 MB/));
+    await waitFor(() =>
+      expect(input).toHaveAccessibleDescription(/big\.png is larger than 1 MB/),
+    );
   });
 });
 
@@ -255,10 +329,14 @@ describe("LoadMore", () => {
 
   it("announces pages and keeps focus when the button disappears", async () => {
     const { container } = render(<Harness />);
-    await userEvent.click(screen.getByRole("button", { name: "Load more recipes" }));
+    await userEvent.click(
+      screen.getByRole("button", { name: "Load more recipes" }),
+    );
     expect(screen.queryByRole("button")).toBeNull();
     expect(liveText(container)).toContain("Loaded 12 more recipes");
-    expect(document.activeElement).toHaveTextContent("You've seen every recipe.");
+    expect(document.activeElement).toHaveTextContent(
+      "You've seen every recipe.",
+    );
     await expectNoAxeViolations(container);
   });
 });
@@ -266,7 +344,9 @@ describe("LoadMore", () => {
 describe("Toast", () => {
   function Trigger() {
     const toast = useToast();
-    return <Button onClick={() => toast.add({ title: "Recipe saved" })}>Save</Button>;
+    return (
+      <Button onClick={() => toast.add({ title: "Recipe saved" })}>Save</Button>
+    );
   }
 
   it("shows the message; Dismiss is reachable once focus enters the region", async () => {
@@ -277,12 +357,16 @@ describe("Toast", () => {
     );
     await userEvent.click(screen.getByRole("button", { name: "Save" }));
     expect(await screen.findAllByText("Recipe saved")).not.toHaveLength(0);
-    expect(screen.getByRole("region", { name: "Notifications" })).toBeInTheDocument();
+    expect(
+      screen.getByRole("region", { name: "Notifications" }),
+    ).toBeInTheDocument();
     // Base UI hides the close button from AT until focus is in the toasts,
     // so "Dismiss" is not read with every announcement. F6 moves focus there.
     await userEvent.keyboard("{F6}");
     await waitFor(() =>
-      expect(screen.getByRole("button", { name: "Dismiss notification" })).toBeInTheDocument(),
+      expect(
+        screen.getByRole("button", { name: "Dismiss notification" }),
+      ).toBeInTheDocument(),
     );
   });
 });

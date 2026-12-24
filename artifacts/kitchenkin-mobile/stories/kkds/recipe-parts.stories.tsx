@@ -18,7 +18,8 @@ const meta = {
   parameters: {
     docs: {
       description: {
-        component: "RecipeImage, RecipeMetadata, RecipeAuthor, and the category, allergen and dietary badges.",
+        component:
+          "RecipeImage, RecipeMetadata, RecipeAuthor, and the category, allergen and dietary badges.",
       },
     },
   },
@@ -28,16 +29,26 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Metadata: Story = {
-  args: { prepMinutes: 15, cookMinutes: 75, servings: 4, yieldLabel: "24 cookies" },
+  args: {
+    prepMinutes: 15,
+    cookMinutes: 75,
+    servings: 4,
+    yieldLabel: "24 cookies",
+  },
   play: async ({ canvasElement }) => {
-    await expect(within(canvasElement).getByLabelText("Cook: 1 hr 15 min")).toBeInTheDocument();
+    await expect(
+      within(canvasElement).getByLabelText("Cook: 1 hr 15 min"),
+    ).toBeInTheDocument();
   },
 };
 
 export const Image: Story = {
   render: () => (
     <View style={{ gap: 16, maxWidth: 380 }}>
-      <RecipeImage src={IMAGES.carbonara} alt="Pasta carbonara in a white bowl" />
+      <RecipeImage
+        src={IMAGES.carbonara}
+        alt="Pasta carbonara in a white bowl"
+      />
       <RecipeImage alt="" />
     </View>
   ),
@@ -46,7 +57,11 @@ export const Image: Story = {
 export const Author: Story = {
   render: () => (
     <View style={{ gap: 12 }}>
-      <RecipeAuthor name="Maria Rossi" avatarUrl={IMAGES.portrait} subtitle="Home cook · 42 recipes" />
+      <RecipeAuthor
+        name="Maria Rossi"
+        avatarUrl={IMAGES.portrait}
+        subtitle="Home cook · 42 recipes"
+      />
       <RecipeAuthor name={null} size="sm" />
       <RecipeAuthor name="Maria Rossi" onPress={() => undefined} />
     </View>
@@ -71,10 +86,19 @@ export const Allergens: Story = {
     <View style={{ gap: 16 }}>
       <AllergenList allergens={["EGGS", "DAIRY", "WHEAT"]} headingLevel={2} />
       <AllergenList allergens={["PEANUTS"]} variant="inline" />
-      <AllergenList allergens={[]} headingLevel={2} title="Allergens" emptyText="No common allergens." />
+      <AllergenList
+        allergens={[]}
+        headingLevel={2}
+        title="Allergens"
+        emptyText="No common allergens."
+      />
     </View>
   ),
   play: async ({ canvasElement }) => {
-    await expect(within(canvasElement).getByRole("list", { name: "Contains: Eggs, Dairy, Wheat" })).toBeInTheDocument();
+    await expect(
+      within(canvasElement).getByRole("list", {
+        name: "Contains: Eggs, Dairy, Wheat",
+      }),
+    ).toBeInTheDocument();
   },
 };

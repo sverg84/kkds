@@ -7,8 +7,15 @@ export function AlertDemo() {
     <div className="space-y-6">
       <DocBlock
         purpose="Inline message for notices, banners, and form-level errors."
-        whenToUse={["Page banners (e.g. demo mode)", "A form submission error summary", "Status after an action that stays on screen"]}
-        whenNotToUse={["Brief confirmations that can disappear — use Toast", "Field-level validation — use FieldError"]}
+        whenToUse={[
+          "Page banners (e.g. demo mode)",
+          "A form submission error summary",
+          "Status after an action that stays on screen",
+        ]}
+        whenNotToUse={[
+          "Brief confirmations that can disappear — use Toast",
+          "Field-level validation — use FieldError",
+        ]}
         composition="Icon (optional) + AlertTitle + AlertDescription. destructive for errors."
         accessibility="live='off' (default) for messages present on load; live='polite' (role=status) for messages that appear after an action; live='assertive' (role=alert) only for errors needing immediate attention. Always pair the destructive colour with an icon or title."
         example={`<Alert variant="destructive" live="assertive">
@@ -29,7 +36,9 @@ export function AlertDemo() {
           <Alert variant="destructive">
             <CircleAlert />
             <AlertTitle>Couldn't save recipe</AlertTitle>
-            <AlertDescription>Check your connection and try again.</AlertDescription>
+            <AlertDescription>
+              Check your connection and try again.
+            </AlertDescription>
           </Alert>
         </Stack>
       </div>

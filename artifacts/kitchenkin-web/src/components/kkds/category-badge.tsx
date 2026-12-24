@@ -1,6 +1,6 @@
-import { Badge } from '../ui/badge';
-import { categoryLabel } from '@sverg84/kkds-common';
-import { cn } from '../../lib/utils';
+import { Badge } from "../ui/badge";
+import { categoryLabel } from "@sverg84/kkds-common";
+import { cn } from "../../lib/utils";
 
 export interface CategoryBadgeProps {
   /**

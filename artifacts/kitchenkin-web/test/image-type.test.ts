@@ -3,12 +3,20 @@ import { detectImageFormat, formatMatchesAccept } from "../src/lib/image-type";
 
 const bytes = (...parts: (number[] | string)[]) =>
   new Uint8Array(
-    parts.flatMap((p) => (typeof p === "string" ? [...p].map((c) => c.charCodeAt(0)) : p)),
+    parts.flatMap((p) =>
+      typeof p === "string" ? [...p].map((c) => c.charCodeAt(0)) : p,
+    ),
   );
 
 /** An ISO-BMFF `ftyp` box: size, "ftyp", major brand, minor version, compatible brands. */
 const ftyp = (major: string, ...compatible: string[]) =>
-  bytes([0, 0, 0, 16 + 4 * compatible.length], "ftyp", major, [0, 0, 0, 0], ...compatible);
+  bytes(
+    [0, 0, 0, 16 + 4 * compatible.length],
+    "ftyp",
+    major,
+    [0, 0, 0, 0],
+    ...compatible,
+  );
 
 describe("detectImageFormat", () => {
   it.each([
@@ -19,8 +27,22 @@ describe("detectImageFormat", () => {
     ["HEIC", ftyp("heic", "mif1", "heic"), "image/heic"],
     ["HEIF", ftyp("mif1", "mif1"), "image/heic"],
     ["AVIF", ftyp("avif", "mif1", "avif"), "image/avif"],
-    ["AVIF with a mif1 major brand", ftyp("mif1", "avif", "mif1"), "image/avif"],
-    ["BMP", bytes("BM", [0x36, 0, 0, 0], [0, 0, 0, 0], [0x36, 0, 0, 0], [40, 0, 0, 0]), "image/bmp"],
+    [
+      "AVIF with a mif1 major brand",
+      ftyp("mif1", "avif", "mif1"),
+      "image/avif",
+    ],
+    [
+      "BMP",
+      bytes(
+        "BM",
+        [0x36, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0x36, 0, 0, 0],
+        [40, 0, 0, 0],
+      ),
+      "image/bmp",
+    ],
   ])("recognises %s", (_name, input, expected) => {
     expect(detectImageFormat(input)).toBe(expected);
   });
@@ -42,7 +64,9 @@ describe("formatMatchesAccept", () => {
     expect(formatMatchesAccept("Pasta.PNG", "image/png", ".png")).toBe(true);
     expect(formatMatchesAccept("pasta.png", "image/jpeg", ".png")).toBe(false);
     expect(formatMatchesAccept("pasta.jpg", "image/png", ".png")).toBe(false);
-    expect(formatMatchesAccept("pasta.heif", "image/heic", ".heic,.heif")).toBe(true);
+    expect(formatMatchesAccept("pasta.heif", "image/heic", ".heic,.heif")).toBe(
+      true,
+    );
   });
 
   it("matches MIME rules, and their aliases, on the contents", () => {

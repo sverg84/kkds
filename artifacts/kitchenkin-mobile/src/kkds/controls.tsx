@@ -8,7 +8,10 @@ import {
   type ViewStyle,
 } from "react-native";
 import { Check, Heart, Minus, Plus, Search, X } from "lucide-react-native";
-import { useServingsStepper, useTagSelection } from "@sverg84/kkds-common/react";
+import {
+  useServingsStepper,
+  useTagSelection,
+} from "@sverg84/kkds-common/react";
 import { useKkdsTheme, withAlpha } from "../theme/theme";
 import { announce, useAnnounce } from "../primitives/announce";
 import { Button } from "../primitives/button";
@@ -80,7 +83,11 @@ export function FavoriteButton({
       settle(false);
       return;
     }
-    if (result instanceof Promise) result.then(() => settle(true), () => settle(false));
+    if (result instanceof Promise)
+      result.then(
+        () => settle(true),
+        () => settle(false),
+      );
     else settle(true);
   };
 
@@ -159,7 +166,14 @@ export function ServingsStepper({
   style,
 }: ServingsStepperProps) {
   const theme = useKkdsTheme();
-  const stepper = useServingsStepper({ value, defaultValue, onValueChange, min, max, formatAnnouncement });
+  const stepper = useServingsStepper({
+    value,
+    defaultValue,
+    onValueChange,
+    min,
+    max,
+    formatAnnouncement,
+  });
   useAnnounce(stepper.announcement);
   const noun = label.toLowerCase();
   const border = { borderColor: theme.colors.input };
@@ -171,7 +185,13 @@ export function ServingsStepper({
           {label}
         </Text>
       )}
-      <View style={[styles.stepper, border, { borderRadius: theme.tokens.radius.md, opacity: disabled ? 0.5 : 1 }]}>
+      <View
+        style={[
+          styles.stepper,
+          border,
+          { borderRadius: theme.tokens.radius.md, opacity: disabled ? 0.5 : 1 },
+        ]}
+      >
         <Pressable
           role="button"
           aria-label={`Decrease ${noun}`}
@@ -180,7 +200,10 @@ export function ServingsStepper({
           onPress={stepper.decrement}
           style={[styles.stepperButton, border, { borderRightWidth: 1 }]}
         >
-          <Icon icon={Minus} color={stepper.canDecrement ? "foreground" : "mutedForeground"} />
+          <Icon
+            icon={Minus}
+            color={stepper.canDecrement ? "foreground" : "mutedForeground"}
+          />
         </Pressable>
         <View
           accessibilityRole="adjustable"
@@ -192,8 +215,10 @@ export function ServingsStepper({
           aria-valuetext={String(stepper.value)}
           accessibilityActions={[{ name: "increment" }, { name: "decrement" }]}
           onAccessibilityAction={(event) => {
-            if (event.nativeEvent.actionName === "increment") stepper.increment();
-            if (event.nativeEvent.actionName === "decrement") stepper.decrement();
+            if (event.nativeEvent.actionName === "increment")
+              stepper.increment();
+            if (event.nativeEvent.actionName === "decrement")
+              stepper.decrement();
           }}
           style={styles.stepperValue}
         >
@@ -209,7 +234,10 @@ export function ServingsStepper({
           onPress={stepper.increment}
           style={[styles.stepperButton, border, { borderLeftWidth: 1 }]}
         >
-          <Icon icon={Plus} color={stepper.canIncrement ? "foreground" : "mutedForeground"} />
+          <Icon
+            icon={Plus}
+            color={stepper.canIncrement ? "foreground" : "mutedForeground"}
+          />
         </Pressable>
       </View>
     </View>
@@ -280,14 +308,24 @@ export function TagPicker({
                 styles.chip,
                 {
                   borderRadius: theme.tokens.radius.full,
-                  borderColor: checked ? theme.colors.secondary : theme.colors.input,
-                  backgroundColor: checked ? theme.colors.secondary : "transparent",
+                  borderColor: checked
+                    ? theme.colors.secondary
+                    : theme.colors.input,
+                  backgroundColor: checked
+                    ? theme.colors.secondary
+                    : "transparent",
                   opacity: disabled ? 0.5 : 1,
                 },
               ]}
             >
-              {checked ? <Icon icon={Check} size={14} color="secondaryForeground" /> : null}
-              <Text size="sm" weight="medium" color={checked ? "secondaryForeground" : "foreground"}>
+              {checked ? (
+                <Icon icon={Check} size={14} color="secondaryForeground" />
+              ) : null}
+              <Text
+                size="sm"
+                weight="medium"
+                color={checked ? "secondaryForeground" : "foreground"}
+              >
                 {option.label}
               </Text>
             </Pressable>
@@ -406,7 +444,11 @@ export function RecipeSearchBar({
         enterKeyHint="search"
         inputMode="search"
         onSubmitEditing={() => onSubmit?.(value)}
-        style={[textStyle(theme, "base"), styles.searchInput, { color: theme.colors.foreground }]}
+        style={[
+          textStyle(theme, "base"),
+          styles.searchInput,
+          { color: theme.colors.foreground },
+        ]}
       />
       {value ? (
         <Pressable
@@ -438,9 +480,23 @@ const styles = StyleSheet.create({
     gap: 6,
   },
   stepperRoot: { gap: 6, alignItems: "flex-start" },
-  stepper: { flexDirection: "row", alignItems: "stretch", borderWidth: 1, overflow: "hidden" },
-  stepperButton: { width: 44, height: 44, alignItems: "center", justifyContent: "center" },
-  stepperValue: { minWidth: 52, alignItems: "center", justifyContent: "center" },
+  stepper: {
+    flexDirection: "row",
+    alignItems: "stretch",
+    borderWidth: 1,
+    overflow: "hidden",
+  },
+  stepperButton: {
+    width: 44,
+    height: 44,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  stepperValue: {
+    minWidth: 52,
+    alignItems: "center",
+    justifyContent: "center",
+  },
   tagPicker: { gap: 10 },
   tagLegend: { gap: 2 },
   chips: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
@@ -453,7 +509,18 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
   },
   loadMore: { alignItems: "center", paddingVertical: 16 },
-  search: { flexDirection: "row", alignItems: "center", gap: 8, borderWidth: 1, paddingLeft: 12 },
+  search: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 8,
+    borderWidth: 1,
+    paddingLeft: 12,
+  },
   searchInput: { flex: 1, minHeight: 44, paddingVertical: 10 },
-  searchClear: { width: 44, height: 44, alignItems: "center", justifyContent: "center" },
+  searchClear: {
+    width: 44,
+    height: 44,
+    alignItems: "center",
+    justifyContent: "center",
+  },
 });

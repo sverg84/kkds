@@ -35,8 +35,8 @@ import {
   CategoryBadge,
   AllergenBadge,
   RecipeSearchBar,
-} from "@sverg84/kkds-web"
-import "@sverg84/kkds-web/styles.css"
+} from "@sverg84/kkds-web";
+import "@sverg84/kkds-web/styles.css";
 ```
 
 Published entry points (from kkds-web `package.json`):

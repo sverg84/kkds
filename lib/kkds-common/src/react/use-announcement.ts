@@ -12,9 +12,13 @@ export interface Announcement {
  * `AccessibilityInfo.announceForAccessibility` whenever `id` changes.
  */
 export function useAnnouncement(): [Announcement, (text: string) => void] {
-  const [announcement, setAnnouncement] = useState<Announcement>({ text: "", id: 0 });
+  const [announcement, setAnnouncement] = useState<Announcement>({
+    text: "",
+    id: 0,
+  });
   const announce = useCallback(
-    (text: string) => setAnnouncement((previous) => ({ text, id: previous.id + 1 })),
+    (text: string) =>
+      setAnnouncement((previous) => ({ text, id: previous.id + 1 })),
     [],
   );
   return [announcement, announce];

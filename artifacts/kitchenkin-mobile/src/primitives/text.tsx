@@ -1,5 +1,9 @@
 import * as React from "react";
-import { Text as RNText, type TextProps as RNTextProps, type TextStyle } from "react-native";
+import {
+  Text as RNText,
+  type TextProps as RNTextProps,
+  type TextStyle,
+} from "react-native";
 import { useKkdsTheme, type KkdsColors, type KkdsTheme } from "../theme/theme";
 
 export type TextSize = "xs" | "sm" | "base" | "lg" | "xl" | "2xl" | "3xl";
@@ -45,8 +49,18 @@ export interface TextProps extends RNTextProps {
  * the font file by family, so `weight` selects the family rather than
  * setting `fontWeight`.
  */
-export const Text = React.forwardRef<React.ComponentRef<typeof RNText>, TextProps>(function Text(
-  { size = "base", weight = "normal", tone = "default", color, style, ...props },
+export const Text = React.forwardRef<
+  React.ComponentRef<typeof RNText>,
+  TextProps
+>(function Text(
+  {
+    size = "base",
+    weight = "normal",
+    tone = "default",
+    color,
+    style,
+    ...props
+  },
   ref,
 ) {
   const theme = useKkdsTheme();
@@ -83,10 +97,10 @@ export interface HeadingProps extends Omit<TextProps, "role"> {
 }
 
 /** Heading: `role="heading"`, semibold, sized by level unless `size` is set. */
-export const Heading = React.forwardRef<React.ComponentRef<typeof RNText>, HeadingProps>(function Heading(
-  { level = 2, size, weight = "semibold", ...props },
-  ref,
-) {
+export const Heading = React.forwardRef<
+  React.ComponentRef<typeof RNText>,
+  HeadingProps
+>(function Heading({ level = 2, size, weight = "semibold", ...props }, ref) {
   // aria-level isn't in React Native's types; react-native-web renders it.
   const levelProps = { "aria-level": level } as Record<string, unknown>;
   return (

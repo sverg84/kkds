@@ -18,7 +18,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Prep, cook, and servings row. A description list (`<dl>`) pairs each value with its label; icons are decorative and differ per item. Renders nothing when every value is missing. Pass `prepMinutes` / `cookMinutes` to format durations (\"1 hr 15 min\") with a matching `<time dateTime>`, or ISO 8601 `prepDateTime` / `cookDateTime` alongside the string props. `yieldLabel` adds \"Makes 24 cookies\".",
+          'Prep, cook, and servings row. A description list (`<dl>`) pairs each value with its label; icons are decorative and differ per item. Renders nothing when every value is missing. Pass `prepMinutes` / `cookMinutes` to format durations ("1 hr 15 min") with a matching `<time dateTime>`, or ISO 8601 `prepDateTime` / `cookDateTime` alongside the string props. `yieldLabel` adds "Makes 24 cookies".',
       },
     },
   },

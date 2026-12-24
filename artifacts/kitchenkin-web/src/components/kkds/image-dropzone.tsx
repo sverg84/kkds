@@ -81,7 +81,9 @@ export function ImageDropzone({
   const descriptionId = `${inputId}-description`;
   const errorId = `${inputId}-error`;
   const inputRef = React.useRef<HTMLInputElement>(null);
-  const [validationError, setValidationError] = React.useState<string | null>(null);
+  const [validationError, setValidationError] = React.useState<string | null>(
+    null,
+  );
   const [announcement, setAnnouncement] = React.useState("");
   const [dragging, setDragging] = React.useState(false);
   const [previewUrl, setPreviewUrl] = React.useState<string | null>(null);
@@ -143,7 +145,10 @@ export function ImageDropzone({
   };
 
   return (
-    <div data-slot="image-dropzone" className={cn("flex flex-col gap-2", className)}>
+    <div
+      data-slot="image-dropzone"
+      className={cn("flex flex-col gap-2", className)}
+    >
       <span id={`${inputId}-label`} className="text-sm font-medium">
         {label}
       </span>
@@ -205,7 +210,9 @@ export function ImageDropzone({
           accept={accept}
           disabled={disabled}
           aria-labelledby={`${inputId}-label`}
-          aria-describedby={[descriptionId, error ? errorId : null].filter(Boolean).join(" ")}
+          aria-describedby={[descriptionId, error ? errorId : null]
+            .filter(Boolean)
+            .join(" ")}
           aria-invalid={error ? true : undefined}
           className="sr-only"
           onChange={(e) => void chooseFile(e.target.files?.[0])}

@@ -72,10 +72,10 @@ import { cn } from "@sverg84/kkds-web";
 ```ts
 import { tokens } from "@sverg84/kkds-web/tokens";
 
-tokens.color.light.primary    // "#ff7b54"
-tokens.color.dark.background  // "#1c1208"
-tokens.fontFamily.sans        // ["Quicksand", ...]
-tokens.radius                 // "0.625rem"
+tokens.color.light.primary; // "#ff7b54"
+tokens.color.dark.background; // "#1c1208"
+tokens.fontFamily.sans; // ["Quicksand", ...]
+tokens.radius; // "0.625rem"
 ```
 
 ### 4. Raw token JSON
@@ -88,15 +88,15 @@ import tokensJson from "@sverg84/kkds-web/tokens.json" assert { type: "json" };
 
 ## Package entry points
 
-| Import                             | Description                                   |
-|------------------------------------|-----------------------------------------------|
-| `@sverg84/kkds-web`                    | All components, hooks, and utilities (ESM/CJS) |
-| `@sverg84/kkds-web/server`             | React Server Component–safe subset            |
-| `@sverg84/kkds-web/theme-script`       | `getThemeScript()` for build tooling (no React) |
-| `@sverg84/kkds-web/tokens`             | Portable hex token object (ESM/CJS + types)   |
-| `@sverg84/kkds-web/tokens.json`        | Raw DTCG token JSON                           |
-| `@sverg84/kkds-web/styles.css`         | Pre-compiled browser-ready stylesheet          |
-| `@sverg84/kkds-web/package.json`       | Package manifest                              |
+| Import                           | Description                                     |
+| -------------------------------- | ----------------------------------------------- |
+| `@sverg84/kkds-web`              | All components, hooks, and utilities (ESM/CJS)  |
+| `@sverg84/kkds-web/server`       | React Server Component–safe subset              |
+| `@sverg84/kkds-web/theme-script` | `getThemeScript()` for build tooling (no React) |
+| `@sverg84/kkds-web/tokens`       | Portable hex token object (ESM/CJS + types)     |
+| `@sverg84/kkds-web/tokens.json`  | Raw DTCG token JSON                             |
+| `@sverg84/kkds-web/styles.css`   | Pre-compiled browser-ready stylesheet           |
+| `@sverg84/kkds-web/package.json` | Package manifest                                |
 
 ---
 
@@ -115,10 +115,10 @@ import "@sverg84/kkds-web/styles.css";
 
 The package has two entry points:
 
-| Entry | Marked `"use client"`? | Use it from |
-|---|---|---|
-| `@sverg84/kkds-web` | Yes, the whole bundle | Client Components, or Server Components that only render KKDS with serialisable props |
-| `@sverg84/kkds-web/server` | No | Server Components that render the RSC-safe subset, call helpers, or pass functions such as `renderLink` |
+| Entry                      | Marked `"use client"`? | Use it from                                                                                             |
+| -------------------------- | ---------------------- | ------------------------------------------------------------------------------------------------------- |
+| `@sverg84/kkds-web`        | Yes, the whole bundle  | Client Components, or Server Components that only render KKDS with serialisable props                   |
+| `@sverg84/kkds-web/server` | No                     | Server Components that render the RSC-safe subset, call helpers, or pass functions such as `renderLink` |
 
 Importing the main entry from a Server Component gives you client references:
 you can render them with plain props, but you can't call its helpers
@@ -173,12 +173,12 @@ when `<html>` has `class="dark"`, and each theme sets `color-scheme`, so
 scrollbars and native form controls match. KKDS ships a Light / Dark / System
 theme switcher that needs no extra dependency:
 
-| Export          | Kind                       | Job                                                        |
-|-----------------|----------------------------|------------------------------------------------------------|
-| `ThemeScript`   | Server Component           | Applies the stored theme in `<head>` before first paint    |
-| `ThemeProvider` | Client component           | Stores the choice in `localStorage`, follows the OS for System, syncs tabs |
-| `ThemeToggle`   | Client component           | Sun/moon icon button with a Light / Dark / System menu      |
-| `useTheme()`    | Client hook                | `{ theme, resolvedTheme, systemTheme, setTheme, themes }`  |
+| Export          | Kind             | Job                                                                        |
+| --------------- | ---------------- | -------------------------------------------------------------------------- |
+| `ThemeScript`   | Server Component | Applies the stored theme in `<head>` before first paint                    |
+| `ThemeProvider` | Client component | Stores the choice in `localStorage`, follows the OS for System, syncs tabs |
+| `ThemeToggle`   | Client component | Sun/moon icon button with a Light / Dark / System menu                     |
+| `useTheme()`    | Client hook      | `{ theme, resolvedTheme, systemTheme, setTheme, themes }`                  |
 
 ```tsx
 // app/layout.tsx (Next.js App Router, a Server Component)
@@ -253,20 +253,20 @@ Any other theme manager works too, as long as it toggles `.dark` on `<html>`.
 
 These are the primary exports KKDS is designed around:
 
-| Component            | In `/server`? | Description                            |
-|----------------------|---------------|----------------------------------------|
-| `RecipeCard`         | Yes           | Composite recipe card with image, metadata, badges |
-| `RecipeImage`        | Yes           | Aspect-ratio image wrapper             |
-| `RecipeMetadata`     | Yes           | Prep time, cook time, servings, and yield row (times as strings or whole minutes) |
-| `RecipeAuthor`       | Yes           | Avatar + author name                   |
-| `CategoryBadge`      | Yes           | Pill badge for a recipe category       |
-| `AllergenBadge`      | Yes           | Pill badge for an allergen             |
-| `IngredientList`     | Yes           | Ingredients with sections, notes, optional items, scaling (ranges too) and an optional checklist |
-| `RecipeSteps`        | Yes           | Numbered method steps                  |
-| `RecipeCardSkeleton` | Yes           | Loading skeleton matching `RecipeCard` |
-| `RecipeSearchBar`    | No            | Search input with clear button         |
-| `FavoriteButton`     | No            | Optimistic favourite toggle            |
-| `IngredientEditor` / `StepEditor` | No | Add/remove row editors for forms, with optional reordering; IngredientEditor also takes sections, notes and an Optional checkbox |
+| Component                         | In `/server`? | Description                                                                                                                      |
+| --------------------------------- | ------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| `RecipeCard`                      | Yes           | Composite recipe card with image, metadata, badges                                                                               |
+| `RecipeImage`                     | Yes           | Aspect-ratio image wrapper                                                                                                       |
+| `RecipeMetadata`                  | Yes           | Prep time, cook time, servings, and yield row (times as strings or whole minutes)                                                |
+| `RecipeAuthor`                    | Yes           | Avatar + author name                                                                                                             |
+| `CategoryBadge`                   | Yes           | Pill badge for a recipe category                                                                                                 |
+| `AllergenBadge`                   | Yes           | Pill badge for an allergen                                                                                                       |
+| `IngredientList`                  | Yes           | Ingredients with sections, notes, optional items, scaling (ranges too) and an optional checklist                                 |
+| `RecipeSteps`                     | Yes           | Numbered method steps                                                                                                            |
+| `RecipeCardSkeleton`              | Yes           | Loading skeleton matching `RecipeCard`                                                                                           |
+| `RecipeSearchBar`                 | No            | Search input with clear button                                                                                                   |
+| `FavoriteButton`                  | No            | Optimistic favourite toggle                                                                                                      |
+| `IngredientEditor` / `StepEditor` | No            | Add/remove row editors for forms, with optional reordering; IngredientEditor also takes sections, notes and an Optional checkbox |
 
 ---
 

@@ -60,10 +60,17 @@ export function TagPicker({
 }: TagPickerProps) {
   const legendId = React.useId();
   const descriptionId = `${legendId}-description`;
-  const { selected, setSelected } = useTagSelection({ value, defaultValue, onValueChange });
+  const { selected, setSelected } = useTagSelection({
+    value,
+    defaultValue,
+    onValueChange,
+  });
 
   return (
-    <div data-slot="tag-picker" className={cn("flex flex-col gap-3", className)}>
+    <div
+      data-slot="tag-picker"
+      className={cn("flex flex-col gap-3", className)}
+    >
       <div className="flex flex-col gap-1">
         <span id={legendId} className="text-sm font-medium">
           {legend}

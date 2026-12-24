@@ -1,5 +1,5 @@
-import { Textarea } from '@sverg84/kkds-web';
-import { Stack } from '../parts';
+import { Textarea } from "@sverg84/kkds-web";
+import { Stack } from "../parts";
 
 export function TextareaDemo() {
   return (

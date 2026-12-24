@@ -1,25 +1,62 @@
 "use client";
 
 import * as React from "react";
-import { IngredientList, ServingsStepper, type RecipeIngredient } from "@sverg84/kkds-web";
+import {
+  IngredientList,
+  ServingsStepper,
+  type RecipeIngredient,
+} from "@sverg84/kkds-web";
 import { DocBlock, Stack } from "../../parts";
 
 const BASE_SERVINGS = 4;
 const INGREDIENTS: RecipeIngredient[] = [
   { id: "1", amount: "400", unit: "g", name: "spaghetti" },
-  { id: "2", amount: "150", unit: "g", name: "guanciale", note: "cut into strips" },
+  {
+    id: "2",
+    amount: "150",
+    unit: "g",
+    name: "guanciale",
+    note: "cut into strips",
+  },
   { quantity: "a pinch", name: "salt", note: "for the pasta water" },
   { id: "3", amount: "4", name: "egg yolks", section: "For the sauce" },
-  { id: "4", amount: "1/2", unit: "cup", name: "Pecorino Romano", note: "finely grated", section: "For the sauce" },
-  { id: "5", amount: "1-1 1/2", unit: "tsp", name: "black pepper", note: "freshly ground", section: "For the sauce" },
-  { id: "6", amount: "2", unit: "tbsp", name: "parsley", note: "chopped", optional: true, section: "To serve" },
+  {
+    id: "4",
+    amount: "1/2",
+    unit: "cup",
+    name: "Pecorino Romano",
+    note: "finely grated",
+    section: "For the sauce",
+  },
+  {
+    id: "5",
+    amount: "1-1 1/2",
+    unit: "tsp",
+    name: "black pepper",
+    note: "freshly ground",
+    section: "For the sauce",
+  },
+  {
+    id: "6",
+    amount: "2",
+    unit: "tbsp",
+    name: "parsley",
+    note: "chopped",
+    optional: true,
+    section: "To serve",
+  },
 ];
 
 function ScaledDemo() {
   const [servings, setServings] = React.useState(BASE_SERVINGS);
   return (
     <div className="space-y-4">
-      <ServingsStepper value={servings} onValueChange={setServings} min={1} max={24} />
+      <ServingsStepper
+        value={servings}
+        onValueChange={setServings}
+        min={1}
+        max={24}
+      />
       <IngredientList
         title="Ingredients"
         ingredients={INGREDIENTS}

@@ -37,15 +37,20 @@ function Badge({
   render,
   ...props
 }: useRender.ComponentProps<"span"> & VariantProps<typeof badgeVariants>) {
-  return renderSlot("span", render, mergeProps<"span">(
+  return renderSlot(
+    "span",
+    render,
+    mergeProps<"span">(
       {
         className: cn(badgeVariants({ variant }), className),
       },
       props,
-    ), {
+    ),
+    {
       slot: "badge",
       variant,
-    });
+    },
+  );
 }
 
 export { Badge, badgeVariants };

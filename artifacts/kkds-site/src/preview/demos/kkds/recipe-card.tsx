@@ -85,9 +85,10 @@ export function RecipeCardDemo() {
 
         <Stack label="With href + action (separate interactive elements)">
           <p className="text-xs text-muted-foreground max-w-prose">
-            The favorite control uses the <code className="rounded bg-muted px-1">action</code>{" "}
-            slot above the navigation surface. Do not nest buttons inside the card
-            body when <code className="rounded bg-muted px-1">href</code> is set.
+            The favorite control uses the{" "}
+            <code className="rounded bg-muted px-1">action</code> slot above the
+            navigation surface. Do not nest buttons inside the card body when{" "}
+            <code className="rounded bg-muted px-1">href</code> is set.
           </p>
           <div className="max-w-sm">
             <RecipeCard {...SAMPLE_RECIPES[1]} href="#recipe-2" />
@@ -97,9 +98,9 @@ export function RecipeCardDemo() {
         <Stack label="renderLink escape hatch (framework Link stand-in)">
           <p className="text-xs text-muted-foreground max-w-prose">
             Swap the default anchor for Next.js{" "}
-            <code className="rounded bg-muted px-1">Link</code> (or similar) while
-            KKDS keeps the inset focus ring and hit target. This demo adds a data
-            attribute to prove the hatch is used.
+            <code className="rounded bg-muted px-1">Link</code> (or similar)
+            while KKDS keeps the inset focus ring and hit target. This demo adds
+            a data attribute to prove the hatch is used.
           </p>
           <div className="max-w-sm">
             <RecipeCard

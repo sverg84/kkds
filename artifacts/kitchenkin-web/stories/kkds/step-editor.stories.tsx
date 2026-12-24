@@ -184,7 +184,9 @@ export const Reorder: Story = {
       ),
     );
     await waitFor(() =>
-      expect(canvas.getByRole("button", { name: /^Move step 1 up/ })).toHaveFocus(),
+      expect(
+        canvas.getByRole("button", { name: /^Move step 1 up/ }),
+      ).toHaveFocus(),
     );
     await waitFor(() =>
       expect(liveText(canvasElement)).toMatch(/Moved .* up to step 1\./),

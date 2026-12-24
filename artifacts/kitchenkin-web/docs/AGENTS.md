@@ -28,7 +28,7 @@ its theme and components directly.
   - `RecipeAuthor` — Avatar + name identity row in default and sm sizes
   - `RecipeCard` — primary recipe content unit (image + title + tags + metadata)
   - `RecipeCardSkeleton` — loading placeholder matching RecipeCard dimensions exactly
-  - `RecipeSearchBar` *(client)* — controlled search input with icon prefix and clear button
+  - `RecipeSearchBar` _(client)_ — controlled search input with icon prefix and clear button
 - `src/lib/` (`cn`) and `src/hooks/` (`useIsMobile`) — re-exported from the
   package barrel.
 - Dark mode — `src/components/ui/theme.tsx` (`ThemeProvider`, `useTheme`,
@@ -88,6 +88,7 @@ Import components, hooks, and `cn` from the package root barrel
 (`@sverg84/kkds-web`). The barrel inventory lives in `src/index.ts`.
 
 Import KitchenKin semantic components from the barrel export:
+
 ```ts
 import {
   RecipeCard,
@@ -98,7 +99,7 @@ import {
   CategoryBadge,
   AllergenBadge,
   RecipeSearchBar,
-} from '@sverg84/kkds-web';
+} from "@sverg84/kkds-web";
 ```
 
 Components import each other with relative paths internally. Never use a `@/`

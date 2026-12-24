@@ -51,7 +51,10 @@ export function ImagePickerField({
 }: ImagePickerFieldProps) {
   const hasImage = Boolean(imageUri);
   const [busy, setBusy] = React.useState<"library" | "camera" | null>(null);
-  const run = async (which: "library" | "camera", action?: () => void | Promise<void>) => {
+  const run = async (
+    which: "library" | "camera",
+    action?: () => void | Promise<void>,
+  ) => {
     if (!action) return;
     setBusy(which);
     try {
@@ -86,7 +89,11 @@ export function ImagePickerField({
           icon={ImagePlus}
           loading={busy === "library" || (loading && busy === null)}
           disabled={inactive}
-          aria-label={hasImage ? `Replace ${label.toLowerCase()} from library` : `Choose ${label.toLowerCase()} from library`}
+          aria-label={
+            hasImage
+              ? `Replace ${label.toLowerCase()} from library`
+              : `Choose ${label.toLowerCase()} from library`
+          }
           onPress={() => run("library", onPickFromLibrary)}
         >
           {hasImage ? "Replace" : "Choose photo"}

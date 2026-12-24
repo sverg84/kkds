@@ -10,11 +10,11 @@ React Native components for [KitchenKin](https://github.com/sverg84/kitchenkin),
 npx expo install @sverg84/kkds-mobile react-native-svg lucide-react-native @expo-google-fonts/quicksand expo-font
 ```
 
-| Peer | Why |
-| --- | --- |
-| `react` ≥ 19, `react-native` ≥ 0.81 | Expo SDK 54+ |
-| `react-native-svg` ≥ 15 | Icons. In Expo Go. |
-| `lucide-react-native` ≥ 1 | The same icon set as kkds-web |
+| Peer                                | Why                           |
+| ----------------------------------- | ----------------------------- |
+| `react` ≥ 19, `react-native` ≥ 0.81 | Expo SDK 54+                  |
+| `react-native-svg` ≥ 15             | Icons. In Expo Go.            |
+| `lucide-react-native` ≥ 1           | The same icon set as kkds-web |
 
 ## Set up
 
@@ -39,7 +39,10 @@ export default function RootLayout() {
   if (!fontsLoaded) return null;
 
   return (
-    <KkdsThemeProvider preference={preference} onPreferenceChange={setPreference}>
+    <KkdsThemeProvider
+      preference={preference}
+      onPreferenceChange={setPreference}
+    >
       <Stack />
     </KkdsThemeProvider>
   );
@@ -62,23 +65,35 @@ import { Image } from "expo-image";
   prepMinutes={recipe.prepTime}
   cookMinutes={recipe.cookTime}
   onPress={() => router.push(`/recipe/${recipe.id}`)}
-  action={<FavoriteButton recipeTitle={recipe.title} pressed={recipe.isFavorited} onPressedChange={save} />}
+  action={
+    <FavoriteButton
+      recipeTitle={recipe.title}
+      pressed={recipe.isFavorited}
+      onPressedChange={save}
+    />
+  }
   renderImage={(p) => (
-    <Image source={p.uri} style={p.style} contentFit="cover" accessibilityLabel={p.alt} onError={p.onError} />
+    <Image
+      source={p.uri}
+      style={p.style}
+      contentFit="cover"
+      accessibilityLabel={p.alt}
+      onError={p.onError}
+    />
   )}
-/>
+/>;
 ```
 
 Props follow the web components' names. Navigation is `onPress`, not `href`, and images go through `renderImage`.
 
 ## What's in it
 
-| Layer | Components |
-| --- | --- |
-| Theme | `KkdsThemeProvider`, `useKkdsTheme`, `useThemedStyles`, `motionToAnimated` |
-| Primitives | `Text`, `Heading`, `Icon`, `Button`, `Card`, `Badge`, `Separator`, `Spinner`, `Skeleton`, `Empty`, `Alert`, `Input`, `Textarea`, `Field`, `TextField`, `Checkbox`, `Switch`, `Tabs`, `Dialog`, `AlertDialog`, `Select`, `Avatar` |
-| KitchenKin | `RecipeCard`, `RecipeCardSkeleton`, `RecipeImage`, `RecipeMetadata`, `RecipeAuthor`, `CategoryBadge`, `AllergenBadge`, `DietaryBadge`, `AllergenList`, `SectionHeading`, `IngredientList`, `RecipeSteps`, `FavoriteButton`, `ServingsStepper`, `TagPicker`, `LoadMore`, `RecipeSearchBar`, `RepeatableFieldList`, `IngredientEditor`, `StepEditor`, `ImagePickerField` |
-| From kkds-common | `tokens`, `nativeTokens`, `motion`, domain types and helpers, editor row helpers (`toIngredientEditorEntries`, …) |
+| Layer            | Components                                                                                                                                                                                                                                                                                                                                                             |
+| ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Theme            | `KkdsThemeProvider`, `useKkdsTheme`, `useThemedStyles`, `motionToAnimated`                                                                                                                                                                                                                                                                                             |
+| Primitives       | `Text`, `Heading`, `Icon`, `Button`, `Card`, `Badge`, `Separator`, `Spinner`, `Skeleton`, `Empty`, `Alert`, `Input`, `Textarea`, `Field`, `TextField`, `Checkbox`, `Switch`, `Tabs`, `Dialog`, `AlertDialog`, `Select`, `Avatar`                                                                                                                                       |
+| KitchenKin       | `RecipeCard`, `RecipeCardSkeleton`, `RecipeImage`, `RecipeMetadata`, `RecipeAuthor`, `CategoryBadge`, `AllergenBadge`, `DietaryBadge`, `AllergenList`, `SectionHeading`, `IngredientList`, `RecipeSteps`, `FavoriteButton`, `ServingsStepper`, `TagPicker`, `LoadMore`, `RecipeSearchBar`, `RepeatableFieldList`, `IngredientEditor`, `StepEditor`, `ImagePickerField` |
+| From kkds-common | `tokens`, `nativeTokens`, `motion`, domain types and helpers, editor row helpers (`toIngredientEditorEntries`, …)                                                                                                                                                                                                                                                      |
 
 ## Shared with the web package
 

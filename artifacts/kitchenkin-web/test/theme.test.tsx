@@ -62,16 +62,21 @@ describe("ThemeToggle", () => {
 
     await openMenu(user);
     const items = screen.getAllByRole("menuitemradio");
-    expect(items.map((item) => item.textContent)).toEqual(["Light", "Dark", "System"]);
+    expect(items.map((item) => item.textContent)).toEqual([
+      "Light",
+      "Dark",
+      "System",
+    ]);
     expect(screen.getByRole("menuitemradio", { name: "Dark" })).toHaveAttribute(
       "aria-checked",
       "true",
     );
-    expect(screen.getByRole("menuitemradio", { name: "Light" })).toHaveAttribute(
-      "aria-checked",
-      "false",
-    );
-    expect(screen.getByRole("group", { name: "Color theme" })).toBeInTheDocument();
+    expect(
+      screen.getByRole("menuitemradio", { name: "Light" }),
+    ).toHaveAttribute("aria-checked", "false");
+    expect(
+      screen.getByRole("group", { name: "Color theme" }),
+    ).toBeInTheDocument();
     await expectNoAxeViolations(document.body);
   });
 
@@ -145,7 +150,10 @@ describe("ThemeProvider", () => {
     act(() => {
       window.localStorage.setItem(THEME_STORAGE_KEY, "dark");
       window.dispatchEvent(
-        new StorageEvent("storage", { key: THEME_STORAGE_KEY, newValue: "dark" }),
+        new StorageEvent("storage", {
+          key: THEME_STORAGE_KEY,
+          newValue: "dark",
+        }),
       );
     });
     expect(root).toHaveClass("dark");
@@ -182,13 +190,16 @@ describe("getThemeScript / ThemeScript", () => {
     ["system", false, false],
     [null, true, true],
     ["bogus", false, false],
-  ] as const)("stored %s with OS dark=%s → dark class %s", (stored, osDark, dark) => {
-    if (stored) window.localStorage.setItem(THEME_STORAGE_KEY, stored);
-    setPrefersDark(osDark);
-    run(getThemeScript());
-    expect(root.classList.contains("dark")).toBe(dark);
-    expect(root.style.colorScheme).toBe(dark ? "dark" : "light");
-  });
+  ] as const)(
+    "stored %s with OS dark=%s → dark class %s",
+    (stored, osDark, dark) => {
+      if (stored) window.localStorage.setItem(THEME_STORAGE_KEY, stored);
+      setPrefersDark(osDark);
+      run(getThemeScript());
+      expect(root.classList.contains("dark")).toBe(dark);
+      expect(root.style.colorScheme).toBe(dark ? "dark" : "light");
+    },
+  );
 
   it("uses the custom key and default theme", () => {
     run(getThemeScript({ storageKey: "kk", defaultTheme: "dark" }));
@@ -199,7 +210,9 @@ describe("getThemeScript / ThemeScript", () => {
   });
 
   it("cannot break out of the script element", () => {
-    const script = getThemeScript({ storageKey: '"</script><script>alert(1)//' });
+    const script = getThemeScript({
+      storageKey: '"</script><script>alert(1)//',
+    });
     expect(script).not.toContain("</script>");
     expect(() => run(script)).not.toThrow();
   });

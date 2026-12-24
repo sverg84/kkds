@@ -8,16 +8,16 @@ The root entry has **zero framework dependencies**: no React, no React Native, n
 
 ## What lives here
 
-| Module | Contents |
-|---|---|
-| `tokens` | Color (hex), typography, spacing, radius, and motion tokens — one source of truth for every platform |
-| `nativeTokens` | The same sizes and timings as numbers for React Native: radius/spacing/font sizes in dp, durations in ms, easing as bezier points |
-| Editor rows | `toIngredientEditorEntries`, `fromIngredientEditorEntries`, labels and announcements for ingredient and step editors |
-| Theme preference | `ThemePreference`, `ResolvedTheme`, `isThemePreference` |
-| `./react` | `useRepeatableList`, `useServingsStepper`, `useTagSelection`, `useControllableState`, `useAnnouncement` — behaviour the web and native components share |
-| `motion` | Semantic motion intents (`overlay.enter`, `feedback.fast`, etc.) composed from token primitives |
-| Domain types | `RecipeSummary`, `RecipeDetail`, `AllergenTag` (contains), `DietaryTag` (suitable for / free from), `RecipeCategory`, etc. |
-| Component contracts | Platform-neutral prop interfaces that web and mobile implementations extend |
+| Module              | Contents                                                                                                                                                |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `tokens`            | Color (hex), typography, spacing, radius, and motion tokens — one source of truth for every platform                                                    |
+| `nativeTokens`      | The same sizes and timings as numbers for React Native: radius/spacing/font sizes in dp, durations in ms, easing as bezier points                       |
+| Editor rows         | `toIngredientEditorEntries`, `fromIngredientEditorEntries`, labels and announcements for ingredient and step editors                                    |
+| Theme preference    | `ThemePreference`, `ResolvedTheme`, `isThemePreference`                                                                                                 |
+| `./react`           | `useRepeatableList`, `useServingsStepper`, `useTagSelection`, `useControllableState`, `useAnnouncement` — behaviour the web and native components share |
+| `motion`            | Semantic motion intents (`overlay.enter`, `feedback.fast`, etc.) composed from token primitives                                                         |
+| Domain types        | `RecipeSummary`, `RecipeDetail`, `AllergenTag` (contains), `DietaryTag` (suitable for / free from), `RecipeCategory`, etc.                              |
+| Component contracts | Platform-neutral prop interfaces that web and mobile implementations extend                                                                             |
 
 ## What does NOT live here
 

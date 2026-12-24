@@ -14,15 +14,18 @@ import {
 import { expectNoAxeViolations } from "./axe";
 
 /** Stands in for a router link such as next/link: renders an <a> and forwards props. */
-const RouterLink = React.forwardRef<HTMLAnchorElement, React.ComponentProps<"a">>(
-  function RouterLink(props, ref) {
-    return <a data-router-link="" ref={ref} {...props} />;
-  },
-);
+const RouterLink = React.forwardRef<
+  HTMLAnchorElement,
+  React.ComponentProps<"a">
+>(function RouterLink(props, ref) {
+  return <a data-router-link="" ref={ref} {...props} />;
+});
 
 describe("ButtonLink", () => {
   it("is a link, not a button, with button styling", async () => {
-    const { container } = render(<ButtonLink href="/recipes/new">New recipe</ButtonLink>);
+    const { container } = render(
+      <ButtonLink href="/recipes/new">New recipe</ButtonLink>,
+    );
     const link = screen.getByRole("link", { name: "New recipe" });
     expect(link.tagName).toBe("A");
     expect(link).toHaveAttribute("href", "/recipes/new");
@@ -35,7 +38,12 @@ describe("ButtonLink", () => {
 
   it("renders a router link via render and merges classes", async () => {
     const { container } = render(
-      <ButtonLink variant="outline" size="sm" className="w-full" render={<RouterLink href="/r/1" />}>
+      <ButtonLink
+        variant="outline"
+        size="sm"
+        className="w-full"
+        render={<RouterLink href="/r/1" />}
+      >
         View recipe
       </ButtonLink>,
     );
@@ -67,7 +75,11 @@ describe("Button with a link render", () => {
 
   it("warns in development and points to ButtonLink", () => {
     const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
-    render(<Button render={<RouterLink href="/x" />} nativeButton={false}>Go</Button>);
+    render(
+      <Button render={<RouterLink href="/x" />} nativeButton={false}>
+        Go
+      </Button>,
+    );
     expect(warn).toHaveBeenCalledWith(expect.stringContaining("ButtonLink"));
   });
 
@@ -80,7 +92,9 @@ describe("Button with a link render", () => {
 
 describe("FavoriteButton showLabel", () => {
   it("shows constant visible text; state is aria-pressed and the icon", async () => {
-    const { container } = render(<FavoriteButton recipeTitle="Carbonara" showLabel />);
+    const { container } = render(
+      <FavoriteButton recipeTitle="Carbonara" showLabel />,
+    );
     const button = screen.getByRole("button", { name: "Favorite Carbonara" });
     expect(button).toHaveAttribute("aria-pressed", "false");
     expect(button).not.toHaveAttribute("aria-label");
@@ -103,10 +117,12 @@ describe("FavoriteButton showLabel", () => {
         <FavoriteButton recipeTitle="Stew" />
       </>,
     );
-    expect(screen.getByRole("button", { name: "Save Soup" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Save Stew to favorites" })).toHaveAttribute(
-      "aria-label",
-    );
+    expect(
+      screen.getByRole("button", { name: "Save Soup" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "Save Stew to favorites" }),
+    ).toHaveAttribute("aria-label");
   });
 });
 

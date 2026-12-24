@@ -9,8 +9,9 @@
 - **Tree shaking:** Works because each icon is a separate named export.
 
 Example:
+
 ```tsx
-import { Clock, Heart, Search, X } from 'lucide-react';
+import { Clock, Heart, Search, X } from "lucide-react";
 ```
 
 ---
@@ -77,7 +78,7 @@ export function RecipeSearchBar() { ... }
 
 ```typescript
 // ❌ Breaks mobile — ReactElement is web-specific and cannot render in RN
-export { SearchIcon } from 'lucide-react'; // in kkds-common — WRONG
+export { SearchIcon } from "lucide-react"; // in kkds-common — WRONG
 ```
 
 ---

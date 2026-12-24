@@ -33,7 +33,11 @@ For React Navigation's own theme (headers, tab bars), build it from
 ## Use components, not copies
 
 ```tsx
-import { RecipeCard, IngredientList, ServingsStepper } from "@sverg84/kkds-mobile";
+import {
+  RecipeCard,
+  IngredientList,
+  ServingsStepper,
+} from "@sverg84/kkds-mobile";
 ```
 
 - Props follow the web components' names. Navigation is `onPress`; there's no

@@ -37,7 +37,13 @@ const SECTIONED: IngredientEditorEntry[] = [
   { kind: "section", title: "For the sauce" },
   { amount: "1", unit: "can", name: "crushed tomatoes", note: "" },
   { amount: "2-3", unit: "", name: "garlic cloves", note: "grated" },
-  { amount: "", unit: "", name: "basil leaves", note: "to finish", optional: true },
+  {
+    amount: "",
+    unit: "",
+    name: "basil leaves",
+    note: "to finish",
+    optional: true,
+  },
 ];
 
 function ingredientErrors(

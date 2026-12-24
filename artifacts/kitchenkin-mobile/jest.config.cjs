@@ -14,6 +14,7 @@ module.exports = {
     "^react$": "<rootDir>/node_modules/react",
     "^react/(.*)$": "<rootDir>/node_modules/react/$1",
     "^@sverg84/kkds-common$": "<rootDir>/../../lib/kkds-common/src/index.ts",
-    "^@sverg84/kkds-common/react$": "<rootDir>/../../lib/kkds-common/src/react/index.ts",
+    "^@sverg84/kkds-common/react$":
+      "<rootDir>/../../lib/kkds-common/src/react/index.ts",
   },
 };

@@ -6,13 +6,13 @@ This is a **pnpm + TypeScript monorepo** for the KitchenKin Design System (KKDS)
 
 ### Products
 
-| Product | Package | Dev / build command | Port |
-|---|---|---|---|
-| Standalone docs site | `@workspace/kkds-site` | `PORT=19573 pnpm --filter @workspace/kkds-site run dev` | 19573 |
-| Design-system library | `@sverg84/kkds-web` | `pnpm --filter @sverg84/kkds-web run build:lib` | — |
-| Storybook (component workbench) | `@sverg84/kkds-web` | `pnpm --filter @sverg84/kkds-web run storybook` | 6006 |
-| React Native library (Expo) | `@sverg84/kkds-mobile` | `pnpm --filter @sverg84/kkds-mobile run build:lib` | — |
-| Native Storybook (react-native-web) | `@sverg84/kkds-mobile` | `pnpm --filter @sverg84/kkds-mobile run storybook` | 6007 |
+| Product                             | Package                | Dev / build command                                     | Port  |
+| ----------------------------------- | ---------------------- | ------------------------------------------------------- | ----- |
+| Standalone docs site                | `@workspace/kkds-site` | `PORT=19573 pnpm --filter @workspace/kkds-site run dev` | 19573 |
+| Design-system library               | `@sverg84/kkds-web`    | `pnpm --filter @sverg84/kkds-web run build:lib`         | —     |
+| Storybook (component workbench)     | `@sverg84/kkds-web`    | `pnpm --filter @sverg84/kkds-web run storybook`         | 6006  |
+| React Native library (Expo)         | `@sverg84/kkds-mobile` | `pnpm --filter @sverg84/kkds-mobile run build:lib`      | —     |
+| Native Storybook (react-native-web) | `@sverg84/kkds-mobile` | `pnpm --filter @sverg84/kkds-mobile run storybook`      | 6007  |
 
 Artifact run definition for the docs site: `artifacts/kkds-site/.replit-artifact/artifact.toml`.
 
