@@ -1,0 +1,12 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "printWidth": 80,
+  "sortPackageJson": false,
+  "ignorePatterns": [
+    ".claude/**",
+    "**/src/generated/**",
+    "artifacts/kitchenkin-web/src/index.css",
+    "artifacts/kitchenkin-web/tokens.json",
+    "**/CHANGELOG.md"
+  ]
+}
