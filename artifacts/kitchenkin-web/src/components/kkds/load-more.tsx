@@ -63,11 +63,13 @@ export function LoadMore({
   const endRef = React.useRef<HTMLDivElement>(null);
   const restoreFocusRef = React.useRef(false);
   const loadRef = React.useRef(onLoadMore);
+  // oxlint-disable-next-line react/refs -- the observer calls the latest handler
   loadRef.current = onLoadMore;
 
   // When the last page arrives the button unmounts. Check during the render
   // that removes it (it is still in the DOM and focused) — by the time an
   // effect runs, removal has already moved focus to <body>.
+  /* oxlint-disable react/refs */
   if (
     !hasMore &&
     typeof document !== "undefined" &&
@@ -76,6 +78,7 @@ export function LoadMore({
   ) {
     restoreFocusRef.current = true;
   }
+  /* oxlint-enable react/refs */
 
   React.useEffect(() => {
     if (!hasMore && restoreFocusRef.current) {

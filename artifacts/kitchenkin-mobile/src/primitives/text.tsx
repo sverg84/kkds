@@ -92,6 +92,7 @@ export const Heading = React.forwardRef<React.ComponentRef<typeof RNText>, Headi
   return (
     <Text
       ref={ref}
+      // oxlint-disable-next-line jsx-a11y/role-has-required-aria-props -- aria-level is in levelProps
       role="heading"
       size={size ?? HEADING_SIZE[level]}
       weight={weight}

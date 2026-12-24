@@ -1,4 +1,4 @@
-import { Guidelines, Row, Stack } from '../../parts';
+import { Guidelines, Row } from '../../parts';
 
 const VOICE_TRAITS = [
   {

@@ -151,6 +151,7 @@ export interface SkeletonProps {
  */
 export function Skeleton({ width, height = 16, radius, style }: SkeletonProps) {
   const theme = useKkdsTheme();
+  // oxlint-disable-next-line react/refs -- a stable Animated.Value, never reassigned
   const opacity = React.useRef(new Animated.Value(1)).current;
 
   React.useEffect(() => {

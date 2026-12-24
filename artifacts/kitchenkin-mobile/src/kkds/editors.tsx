@@ -196,6 +196,7 @@ export function RepeatableFieldList<T>({
         ) : null}
       </View>
       <View role="list" aria-label={legend} style={styles.rows}>
+        {/* oxlint-disable-next-line react/refs -- fieldRef runs when an input mounts, not while rendering */}
         {list.rows.map((row) => (
           <View key={row.key} role="listitem" style={[styles.row, getRowStyle?.(row.item, row.index)]}>
             <View style={styles.rowBody}>

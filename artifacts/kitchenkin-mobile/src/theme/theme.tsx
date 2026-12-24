@@ -106,7 +106,7 @@ export function KkdsThemeProvider({
   const theme = React.useMemo(
     () => createKkdsTheme(scheme, { preference: current, setPreference, fonts }),
     // `fonts` is compared by value so an inline object doesn't rebuild the theme.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // oxlint-disable-next-line react/exhaustive-deps
     [scheme, current, setPreference, fontKey],
   );
 
