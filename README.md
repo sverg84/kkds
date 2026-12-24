@@ -112,6 +112,7 @@ Releases are versioned with [Changesets](https://github.com/changesets/changeset
 1. A pull request includes a changeset describing the bump.
 2. Merging to `main` opens or updates a **Version Packages** PR.
 3. Merging that PR publishes the packages to npm. They share a version line.
+4. Once all of them are on npm, [`bump-consumers.yml`](.github/workflows/bump-consumers.yml) starts Dependabot in [KitchenKin](https://github.com/sverg84/kitchenkin), which opens a PR with the new version.
 
 Publishing uses **npm trusted publishing (OIDC)**: there is no `NPM_TOKEN` secret in the repository. Every release since `0.2.0` has an npm **provenance attestation** linking the package to the workflow run that built it. Contributor steps are in [`.changeset/README.md`](.changeset/README.md).
 

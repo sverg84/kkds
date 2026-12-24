@@ -18,6 +18,16 @@ version line). Private `@workspace/*` packages are listed in `config.json`
 Merging to `main` opens or updates a **Version Packages** PR. Merging that PR
 publishes to npm via GitHub Actions. Feature merges alone never publish.
 
+## KitchenKin bump
+
+After a publish, `bump-consumers.yml` waits until all three packages have the
+new version on npm, then starts Dependabot in `sverg84/kitchenkin`. It opens one
+PR bumping them together. A failed or partial publish skips this.
+
+If you finish a partial publish by hand, run it yourself: Actions → **Bump
+consumers** → Run workflow, on `main`. Running it again is safe. If KitchenKin
+already has the version, it ends with a warning and no PR.
+
 ## One-time repo setup
 
 - On npmjs.com, configure a **Trusted publisher** for each of `@sverg84/kkds-common`,
@@ -29,3 +39,9 @@ publishes to npm via GitHub Actions. Feature merges alone never publish.
 - Allow Actions read/write permission so the Version Packages PR can be created.
 - Do not set `NPM_TOKEN` / `NODE_AUTH_TOKEN` on the Release workflow — publishing
   uses OIDC via `id-token: write`. Delete any leftover `NPM_TOKEN` secret if unused.
+- For the KitchenKin bump, create a private GitHub App with the repository
+  permission **Contents: Read and write** (the lowest that can start Dependabot)
+  and no webhook, and install it on `sverg84/kitchenkin` only. In this repo's
+  Actions settings, add its client ID as the variable
+  `KK_DEPENDABOT_APP_CLIENT_ID` and a private key as the secret
+  `KK_DEPENDABOT_APP_PRIVATE_KEY`.
