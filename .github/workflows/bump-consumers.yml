@@ -1,0 +1,43 @@
+name: Bump consumers
+
+# Opens a Dependabot PR in sverg84/kitchenkin for the KKDS version on this
+# commit, once all the packages are on npm. Release calls this after it
+# publishes. Run it by hand after publishing a package manually, or to retry.
+on:
+  workflow_call:
+    secrets:
+      KK_DEPENDABOT_APP_PRIVATE_KEY:
+        required: true
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  kitchenkin:
+    name: Open a KKDS bump in KitchenKin
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # GITHUB_TOKEN only reaches this repository. The App is installed on
+      # kitchenkin alone, and starting Dependabot needs Contents: write there.
+      - name: Create a token for kitchenkin
+        id: app-token
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ vars.KK_DEPENDABOT_APP_CLIENT_ID }}
+          private-key: ${{ secrets.KK_DEPENDABOT_APP_PRIVATE_KEY }}
+          owner: sverg84
+          repositories: kitchenkin
+          permission-contents: write
+
+      - name: Check npm, then start Dependabot
+        run: node .github/scripts/bump-consumers.mjs
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}

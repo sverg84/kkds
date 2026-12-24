@@ -34,6 +34,9 @@ jobs:
       # Oxfmt, over every supported file (.oxfmtrc.json).
       - run: pnpm run format:check
 
+      # The release step that opens KitchenKin's Dependabot PR.
+      - run: node --test .github/scripts/*.test.mjs
+
       # Builds kkds-common, kkds-web and kkds-mobile, then typechecks every
       # workspace package.
       - run: pnpm run typecheck

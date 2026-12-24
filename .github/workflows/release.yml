@@ -17,6 +17,8 @@ jobs:
       contents: write
       pull-requests: write
       id-token: write
+    outputs:
+      published: ${{ steps.changesets.outputs.published }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -43,6 +45,7 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Create release PR or publish to npm
+        id: changesets
         uses: changesets/action@v1
         with:
           title: "chore: version packages"
@@ -54,3 +57,15 @@ jobs:
           publish: pnpm ci:publish
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  # `published` is also true when only some packages were published, but that
+  # fails the release job, which skips this one.
+  bump-consumers:
+    name: Bump consumers
+    needs: release
+    if: needs.release.outputs.published == 'true'
+    uses: ./.github/workflows/bump-consumers.yml
+    permissions:
+      contents: read
+    secrets:
+      KK_DEPENDABOT_APP_PRIVATE_KEY: ${{ secrets.KK_DEPENDABOT_APP_PRIVATE_KEY }}
